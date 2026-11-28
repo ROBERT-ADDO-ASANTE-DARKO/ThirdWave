@@ -159,7 +159,7 @@ export function EncroachmentTrend() {
     <>
       <TopBar
         title="Multi-Year Encroachment Trend"
-        subtitle="Mean NDBI within 100m of mapped waterways, 2019–2026 — a direction, not a forecast"
+        subtitle="Mean NDBI within 100m of mapped waterways, 2016–2026 — a direction, not a forecast"
         search={{ value: query, onChange: setQuery, placeholder: "Search by assembly name…" }}
       />
 
@@ -199,7 +199,7 @@ export function EncroachmentTrend() {
           {totals.sensitive > 0 && (
             <div className="et-warning-banner">
               <strong>{totals.sensitive} cell(s)</strong> only get their Worsening/Stable/Improving label from
-              including 2019 — refit on 2020–2026 alone and the label changes. 2019 reads anomalously high
+              including 2019 — drop 2019 from the fit and the label changes. 2019 reads anomalously high
               basin-wide; treat these cells' direction as uncertain and check the excl.-2019 slope before acting
               on them.
             </div>

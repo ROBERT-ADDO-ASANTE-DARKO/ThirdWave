@@ -253,10 +253,10 @@ def channel_encroachment_timeseries() -> dict:
 
 # Thresholds on slope_per_year (NDBI units/year) for a 3-way trend
 # label -- a judgment call on top of real per-cell linear-fit slopes
-# (all 272 "ok" pilot cells have the full 8 requested years, 2019-2026,
+# (all 272 "ok" pilot cells have the full 11 requested years, 2016-2026,
 # so this isn't fighting a thin-sample problem), NOT a validated
 # ecological cutoff. Chosen from this project's own real distribution
-# (272 cells: median slope -0.019, only 14 are positive at all) so
+# (272 cells: median slope -0.012, only 14 are positive at all) so
 # "Worsening" isn't triggered by measurement noise around zero.
 _ENCROACHMENT_WORSENING_SLOPE = 0.01
 _ENCROACHMENT_IMPROVING_SLOPE = -0.01

@@ -18,6 +18,16 @@ Usage
 ─────
     python3 export_raster_overlays.py
     python3 export_raster_overlays.py --scenes 20   # faster, fewer SAR scenes
+    python3 export_raster_overlays.py --boundary data/lower_volta_district_boundary.geojson \
+        --out-dir data/overlays_lower_volta
+
+Manifest shape: {"scenes_used": N, "tiles": [{"bounds": [[s,w],[n,e]], "layers": {...}}]}
+-- a list of one tile here (one boundary -> one bbox -> one Planetary
+Computer fetch), but the SAME shape export_extended_raster_overlays.py
+produces with several tiles (Extended coverage splits into 3
+geographically disjoint clusters, each needing its own fetch/bbox).
+Keeping one schema for both means the frontend has one rendering path
+regardless of how many disjoint areas a scope's overlay actually covers.
 """
 
 from __future__ import annotations
@@ -144,8 +154,8 @@ def export_worldcover_overlay(wc_int: np.ndarray, out_dir: Path):
     }
 
 
-def run(max_scenes: int = 40):
-    bounds_gdf = gpd.read_file(PILOT_BOUNDARY)
+def run(boundary_path: Path = PILOT_BOUNDARY, out_dir: Path = OUT_DIR, max_scenes: int = 40) -> dict:
+    bounds_gdf = gpd.read_file(boundary_path)
     minlon, minlat, maxlon, maxlat = bounds_gdf.total_bounds
     pad = 0.01
     bbox = (minlon - pad, minlat - pad, maxlon + pad, maxlat + pad)
@@ -158,29 +168,33 @@ def run(max_scenes: int = 40):
     )
     water_occ, elev, wc_int, scenes_used = fetch_pilot_rasters(bbox, shape, catalog, max_scenes)
 
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    sar_meta = export_sar_overlay(water_occ, OUT_DIR)
-    dem_meta = export_dem_overlay(elev, OUT_DIR)
-    wc_meta = export_worldcover_overlay(wc_int, OUT_DIR)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    sar_meta = export_sar_overlay(water_occ, out_dir)
+    dem_meta = export_dem_overlay(elev, out_dir)
+    wc_meta = export_worldcover_overlay(wc_int, out_dir)
 
-    # folium.raster_layers.ImageOverlay wants bounds as [[south, west], [north, east]].
-    # Must be the PADDED bbox actually rasterized (not the unpadded boundary bounds),
-    # or the overlay will be visibly offset from the risk-zone polygons on the map.
-    manifest = {
+    # folium.raster_layers.ImageOverlay (and Leaflet's ImageOverlay) want
+    # bounds as [[south, west], [north, east]]. Must be the PADDED bbox
+    # actually rasterized (not the unpadded boundary bounds), or the
+    # overlay will be visibly offset from the risk-zone polygons on the map.
+    tile = {
         "bounds": [[bbox[1], bbox[0]], [bbox[3], bbox[2]]],
-        "scenes_used": scenes_used,
         "layers": {
             "sar_water_occurrence": {"file": "sar_water_occurrence.png", **sar_meta},
             "dem_elevation": {"file": "dem_elevation.png", **dem_meta},
             "worldcover": {"file": "worldcover.png", **wc_meta},
         },
     }
-    (OUT_DIR / "manifest.json").write_text(json.dumps(manifest, indent=2))
-    log.info("Saved -> %s", OUT_DIR / "manifest.json")
+    manifest = {"scenes_used": scenes_used, "tiles": [tile]}
+    (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2))
+    log.info("Saved -> %s", out_dir / "manifest.json")
+    return manifest
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Export raw geospatial layers as map overlay PNGs")
+    parser.add_argument("--boundary", type=Path, default=PILOT_BOUNDARY)
+    parser.add_argument("--out-dir", type=Path, default=OUT_DIR)
     parser.add_argument("--scenes", type=int, default=40, help="Max S1 scenes to process (default 40)")
     args = parser.parse_args()
-    run(max_scenes=args.scenes)
+    run(boundary_path=args.boundary, out_dir=args.out_dir, max_scenes=args.scenes)

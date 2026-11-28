@@ -49,13 +49,19 @@ EVIDENCE_DIR = Path(__file__).parent.parent / "risk_engine" / "data" / "evidence
 app.mount("/evidence", StaticFiles(directory=EVIDENCE_DIR), name="evidence")
 
 # Raster evidence-layer overlays (SAR water occurrence, DEM elevation, ESA
-# WorldCover) for District Vulnerability's pilot-scope-only overlay toggle --
-# exported once by risk_engine/export_raster_overlays.py, not served live.
-# Same "its own dedicated directory, not risk_engine/data/ itself" reasoning
-# as EVIDENCE_DIR above; manifest.json lives alongside the PNGs in here too,
-# so it's served the same static way, no dedicated endpoint needed for it.
-OVERLAYS_DIR = Path(__file__).parent.parent / "risk_engine" / "data" / "overlays"
-app.mount("/overlays", StaticFiles(directory=OVERLAYS_DIR), name="overlays")
+# WorldCover) for District Vulnerability's overlay toggle -- exported once
+# by risk_engine/export_raster_overlays.py (pilot, Lower Volta) /
+# export_extended_raster_overlays.py (Extended, 3 disjoint clusters), not
+# served live. Same "its own dedicated directory, not risk_engine/data/
+# itself" reasoning as EVIDENCE_DIR above; each manifest.json lives
+# alongside its own PNGs, so it's served the same static way, no dedicated
+# endpoint needed for any of them.
+RISK_DATA_DIR = Path(__file__).parent.parent / "risk_engine" / "data"
+for _overlay_dir in ("overlays", "overlays_extended", "overlays_lower_volta"):
+    (RISK_DATA_DIR / _overlay_dir).mkdir(parents=True, exist_ok=True)
+app.mount("/overlays", StaticFiles(directory=RISK_DATA_DIR / "overlays"), name="overlays")
+app.mount("/overlays-extended", StaticFiles(directory=RISK_DATA_DIR / "overlays_extended"), name="overlays-extended")
+app.mount("/overlays-lower-volta", StaticFiles(directory=RISK_DATA_DIR / "overlays_lower_volta"), name="overlays-lower-volta")
 
 app.include_router(reports.router)
 app.include_router(incidents.router)

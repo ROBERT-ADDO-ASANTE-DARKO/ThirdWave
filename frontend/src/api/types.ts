@@ -335,14 +335,26 @@ export interface OverlayWorldCoverClass {
   color_rgb: [number, number, number];
 }
 
-export interface OverlayManifest {
+// A scope's overlay can span several geographically disjoint areas --
+// Extended coverage splits into 3 clusters (export_extended_raster_
+// overlays.py), pilot/Lower Volta are always exactly one -- so every
+// scope's manifest is a list of tiles, each independently bounded and
+// positioned, rendered with the same code path regardless of count.
+export interface OverlayTileLayers {
+  sar_water_occurrence?: { file: string; min: number; max: number; legend: string };
+  dem_elevation?: { file: string; min_m: number; max_m: number; legend: string };
+  worldcover?: { file: string; legend: string; classes_present: OverlayWorldCoverClass[] };
+}
+
+export interface OverlayTile {
   bounds: [[number, number], [number, number]];
+  districts?: string[];
+  layers: OverlayTileLayers;
+}
+
+export interface OverlayManifest {
   scenes_used: number;
-  layers: {
-    sar_water_occurrence?: { file: string; min: number; max: number; legend: string };
-    dem_elevation?: { file: string; min_m: number; max_m: number; legend: string };
-    worldcover?: { file: string; legend: string; classes_present: OverlayWorldCoverClass[] };
-  };
+  tiles: OverlayTile[];
 }
 
 export interface Cluster {
