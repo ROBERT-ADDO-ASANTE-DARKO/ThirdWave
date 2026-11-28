@@ -1,0 +1,325 @@
+{
+  "scenes_used": 40,
+  "tiles": [
+    {
+      "bounds": [
+        [
+          5.459726562000119,
+          -0.530202636999954
+        ],
+        [
+          5.759694824000073,
+          -0.165109862999818
+        ]
+      ],
+      "districts": [
+        "Ablekuma Central Municipal",
+        "Ablekuma North Municipal",
+        "Ablekuma West Municipal",
+        "Accra Metropolis",
+        "Ayawaso Central Municipal",
+        "Ga South Municipal",
+        "Korle Klottey Municipal",
+        "Weija Gbawe Municipal"
+      ],
+      "layers": {
+        "sar_water_occurrence": {
+          "file": "cluster_0/sar_water_occurrence.png",
+          "min": 0.0,
+          "max": 1.0,
+          "legend": "Sentinel-1 SAR water occurrence, 2020-2024 (darker blue = more frequently water-like)"
+        },
+        "dem_elevation": {
+          "file": "cluster_0/dem_elevation.png",
+          "min_m": 0.0,
+          "max_m": 153.4,
+          "legend": "Copernicus DEM 30m elevation (green = low-lying/flood-prone, brown = higher ground)"
+        },
+        "worldcover": {
+          "file": "cluster_0/worldcover.png",
+          "legend": "ESA WorldCover 2021 land cover",
+          "classes_present": [
+            {
+              "code": 10,
+              "name": "tree_cover",
+              "color_rgb": [
+                0,
+                100,
+                0
+              ]
+            },
+            {
+              "code": 20,
+              "name": "shrubland",
+              "color_rgb": [
+                255,
+                187,
+                34
+              ]
+            },
+            {
+              "code": 30,
+              "name": "grassland",
+              "color_rgb": [
+                255,
+                255,
+                76
+              ]
+            },
+            {
+              "code": 40,
+              "name": "cropland",
+              "color_rgb": [
+                240,
+                150,
+                255
+              ]
+            },
+            {
+              "code": 50,
+              "name": "built_up",
+              "color_rgb": [
+                250,
+                0,
+                0
+              ]
+            },
+            {
+              "code": 60,
+              "name": "bare_sparse_veg",
+              "color_rgb": [
+                180,
+                180,
+                180
+              ]
+            },
+            {
+              "code": 80,
+              "name": "permanent_water",
+              "color_rgb": [
+                0,
+                100,
+                200
+              ]
+            },
+            {
+              "code": 90,
+              "name": "herbaceous_wetland",
+              "color_rgb": [
+                0,
+                150,
+                160
+              ]
+            },
+            {
+              "code": 95,
+              "name": "mangroves",
+              "color_rgb": [
+                0,
+                207,
+                117
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "bounds": [
+        [
+          5.6004736330000835,
+          -0.069814452999888
+        ],
+        [
+          5.733083496000015,
+          0.041921387000182005
+        ]
+      ],
+      "districts": [
+        "Ashaiman Municipal",
+        "Tema Metropolitan"
+      ],
+      "layers": {
+        "sar_water_occurrence": {
+          "file": "cluster_1/sar_water_occurrence.png",
+          "min": 0.0,
+          "max": 1.0,
+          "legend": "Sentinel-1 SAR water occurrence, 2020-2024 (darker blue = more frequently water-like)"
+        },
+        "dem_elevation": {
+          "file": "cluster_1/dem_elevation.png",
+          "min_m": 0.0,
+          "max_m": 50.4,
+          "legend": "Copernicus DEM 30m elevation (green = low-lying/flood-prone, brown = higher ground)"
+        },
+        "worldcover": {
+          "file": "cluster_1/worldcover.png",
+          "legend": "ESA WorldCover 2021 land cover",
+          "classes_present": [
+            {
+              "code": 10,
+              "name": "tree_cover",
+              "color_rgb": [
+                0,
+                100,
+                0
+              ]
+            },
+            {
+              "code": 20,
+              "name": "shrubland",
+              "color_rgb": [
+                255,
+                187,
+                34
+              ]
+            },
+            {
+              "code": 30,
+              "name": "grassland",
+              "color_rgb": [
+                255,
+                255,
+                76
+              ]
+            },
+            {
+              "code": 40,
+              "name": "cropland",
+              "color_rgb": [
+                240,
+                150,
+                255
+              ]
+            },
+            {
+              "code": 50,
+              "name": "built_up",
+              "color_rgb": [
+                250,
+                0,
+                0
+              ]
+            },
+            {
+              "code": 60,
+              "name": "bare_sparse_veg",
+              "color_rgb": [
+                180,
+                180,
+                180
+              ]
+            },
+            {
+              "code": 80,
+              "name": "permanent_water",
+              "color_rgb": [
+                0,
+                100,
+                200
+              ]
+            },
+            {
+              "code": 90,
+              "name": "herbaceous_wetland",
+              "color_rgb": [
+                0,
+                150,
+                160
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "bounds": [
+        [
+          5.588083496000129,
+          -0.231984862999932
+        ],
+        [
+          5.677297363000045,
+          -0.123178710999971
+        ]
+      ],
+      "districts": [
+        "Ayawaso West Municipal"
+      ],
+      "layers": {
+        "sar_water_occurrence": {
+          "file": "cluster_2/sar_water_occurrence.png",
+          "min": 0.0,
+          "max": 1.0,
+          "legend": "Sentinel-1 SAR water occurrence, 2020-2024 (darker blue = more frequently water-like)"
+        },
+        "dem_elevation": {
+          "file": "cluster_2/dem_elevation.png",
+          "min_m": 12.8,
+          "max_m": 90.9,
+          "legend": "Copernicus DEM 30m elevation (green = low-lying/flood-prone, brown = higher ground)"
+        },
+        "worldcover": {
+          "file": "cluster_2/worldcover.png",
+          "legend": "ESA WorldCover 2021 land cover",
+          "classes_present": [
+            {
+              "code": 10,
+              "name": "tree_cover",
+              "color_rgb": [
+                0,
+                100,
+                0
+              ]
+            },
+            {
+              "code": 20,
+              "name": "shrubland",
+              "color_rgb": [
+                255,
+                187,
+                34
+              ]
+            },
+            {
+              "code": 30,
+              "name": "grassland",
+              "color_rgb": [
+                255,
+                255,
+                76
+              ]
+            },
+            {
+              "code": 40,
+              "name": "cropland",
+              "color_rgb": [
+                240,
+                150,
+                255
+              ]
+            },
+            {
+              "code": 50,
+              "name": "built_up",
+              "color_rgb": [
+                250,
+                0,
+                0
+              ]
+            },
+            {
+              "code": 60,
+              "name": "bare_sparse_veg",
+              "color_rgb": [
+                180,
+                180,
+                180
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
