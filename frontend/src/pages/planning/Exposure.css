@@ -1,0 +1,47 @@
+.ex-source-note {
+  margin: 2px 0 0;
+}
+
+.ex-chart-row {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.ex-chart-row > * {
+  flex: 1;
+  min-width: 340px;
+}
+
+.ex-table-scroll {
+  max-height: 520px;
+  overflow-y: auto;
+  margin-top: 10px;
+}
+
+.ex-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.ex-table th {
+  text-align: left;
+  font-weight: 700;
+  color: var(--text-secondary);
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--surface-border);
+  position: sticky;
+  top: 0;
+  background: var(--surface-card);
+}
+
+.ex-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--surface-border-soft);
+  color: var(--text-primary);
+}
+
+.ex-table-caption {
+  margin-top: 12px;
+}

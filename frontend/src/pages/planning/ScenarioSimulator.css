@@ -1,0 +1,137 @@
+.ss-warning-banner {
+  display: flex;
+  gap: 8px;
+  background: #fff8e8;
+  border: 1px solid #eedfb8;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 11.5px;
+  color: #6b5a1f;
+  line-height: 1.5;
+}
+
+.ss-zone-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--text-primary);
+  max-width: 480px;
+}
+
+.ss-zone-picker select {
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--surface-input-border);
+  font-size: 12.5px;
+  font-family: inherit;
+  color: var(--text-primary);
+  background: var(--surface-card);
+}
+
+.ss-zone-caption {
+  margin: 0;
+}
+
+.ss-body {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.ss-panel {
+  flex: 1;
+  min-width: 340px;
+  display: flex;
+  flex-direction: column;
+}
+
+.ss-metric-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.ss-metric-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ss-metric-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.ss-metric-value {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.ss-not-adjustable {
+  margin: -2px 0 0;
+}
+
+.ss-score-block {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--surface-border-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ss-slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.ss-slider-row:first-of-type {
+  margin-top: 10px;
+}
+
+.ss-slider-control {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ss-slider-control input[type="range"] {
+  flex: 1;
+}
+
+.ss-slider-value {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--text-primary);
+  min-width: 48px;
+  text-align: right;
+}
+
+.ss-sim-level {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.ss-caveat-list {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--text-primary);
+  line-height: 1.5;
+}

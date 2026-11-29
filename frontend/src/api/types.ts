@@ -357,6 +357,39 @@ export interface OverlayManifest {
   tiles: OverlayTile[];
 }
 
+// backend/routers/exposure.py -- Feature 4 (govt dashboard): WorldPop
+// Ghana 2020 gridded population + a clean, non-double-counted OSM
+// building count per pilot grid cell. See the API's source_note (and
+// geo_data.population_exposure()'s docstring) for the real
+// building-double-counting bug this fixed before shipping.
+export interface ExposureZone {
+  zone_id: string;
+  estimated_population: number;
+  n_buildings: number;
+  score: number;
+  level: Level;
+  assembly: string;
+}
+
+export interface ExposureResponse {
+  source_note: string;
+  zones: ExposureZone[];
+}
+
+// backend/routers/scenario.py -- Feature 9 (govt dashboard): each pilot
+// grid cell's CURRENT real component values. The what-if math itself
+// (same 0.45/0.35/0.20 weighted formula as geospatial_vulnerability.py)
+// runs client-side -- see scoreAndLevel() in ScenarioSimulator.tsx.
+export interface ScenarioZone {
+  zone_id: string;
+  assembly: string;
+  score: number;
+  level: Level;
+  water_occ_pct: number;
+  low_elev_frac_pct: number;
+  impervious_pct: number;
+}
+
 export interface Cluster {
   reports: PendingReport[];
   n_reports: number;

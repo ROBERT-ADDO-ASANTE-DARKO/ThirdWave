@@ -50,6 +50,18 @@ def risk_zones() -> list[dict]:
 
 
 @lru_cache(maxsize=1)
+def pilot_risk_grid() -> list[dict]:
+    """The full 1013-cell pilot grid with each component score as a flat
+    numeric field (water_occ_pct/low_elev_frac_pct/impervious_pct/...) --
+    same file streamlit_app/data_loader.load_risk_grid_gdf() reads. Unlike
+    risk_zones()'s contributing_factors (human-readable text + value,
+    with impervious carrying no numeric value of its own, only a text
+    description), this file has what Feature 9's what-if simulator needs
+    directly, with no text-parsing required."""
+    return json.loads((DATA_DIR / "pilot_risk_grid.geojson").read_text())["features"]
+
+
+@lru_cache(maxsize=1)
 def obstruction_height() -> dict:
     """Copernicus DEM minus FABDEM, per pilot grid cell -- a free, real
     height-above-ground proxy (r=0.83 correlated with impervious land
