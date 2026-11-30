@@ -390,6 +390,75 @@ export interface ScenarioZone {
   impervious_pct: number;
 }
 
+// backend/routers/geocode.py -- plain address -> (lat, lon), no
+// zone/score attached.
+export interface GeocodeResult {
+  lat: number;
+  lon: number;
+  resolved_address: string;
+}
+export interface GeocodeError {
+  error: string;
+}
+
+// backend/routers/pluvial.py -- Pluvial Flood (Inundation) Simulator. A
+// transparent rainfall x runoff-coefficient proxy, NOT a hydraulic
+// model -- see that module's docstring. Computed live per request
+// (~2-4s), not precomputed, since rainfall_mm has no fixed scenario set.
+export interface PluvialPoint {
+  depth_m: number;
+  elevation_m: number;
+}
+
+export interface PluvialSimulation {
+  bounds: [[number, number], [number, number]];
+  image_data_uri: string;
+  area_gt_2cm_pct: number;
+  max_depth_m: number;
+  point: PluvialPoint | null;
+}
+
+// backend/routers/flood3d.py -- 3D Flood View. Water here is the EXACT
+// SAME simulate_ponding() output as PluvialSimulation, just cropped to a
+// small local window and classified into 3 depth bins for a deck.gl
+// scene. Keep DEPTH_BINS colors/labels in sync with that module.
+export interface Flood3DBounds {
+  minlon: number;
+  minlat: number;
+  maxlon: number;
+  maxlat: number;
+}
+
+export interface Flood3DBuilding {
+  polygon: [number, number][];
+  elevation: number;
+}
+
+export interface Flood3DRoad {
+  path: [[number, number], [number, number]];
+}
+
+export interface Flood3DWaterPolygon {
+  polygon: number[][][];
+  elevation: number;
+  color: [number, number, number, number];
+}
+
+export interface Flood3DResponse {
+  bounds: Flood3DBounds;
+  buildings: Flood3DBuilding[];
+  roads: Flood3DRoad[];
+  water: Flood3DWaterPolygon[];
+  n_buildings: number;
+}
+
+// backend/routers/flood3d.py's GET /flood-3d/frames -- the "Play rise"
+// animation. One water-layer record set per CA snapshot; ground/buildings/
+// roads don't change between frames so they aren't repeated here.
+export interface Flood3DFramesResponse {
+  frames: Flood3DWaterPolygon[][];
+}
+
 export interface Cluster {
   reports: PendingReport[];
   n_reports: number;

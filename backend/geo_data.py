@@ -30,6 +30,7 @@ from functools import lru_cache
 from pathlib import Path
 
 import geopandas as gpd
+import numpy as np
 import requests
 from shapely.geometry import Point, shape
 
@@ -59,6 +60,20 @@ def pilot_risk_grid() -> list[dict]:
     description), this file has what Feature 9's what-if simulator needs
     directly, with no text-parsing required."""
     return json.loads((DATA_DIR / "pilot_risk_grid.geojson").read_text())["features"]
+
+
+@lru_cache(maxsize=1)
+def inundation_inputs() -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Precomputed pilot-area DEM + ESA WorldCover rasters (182x303, same
+    bbox/resolution as every other pilot raster product) for Feature 9's
+    Pluvial Flood Simulator -- built once by
+    risk_engine/precompute_inundation_inputs.py, not fetched live.
+    Returns (dem, worldcover, bbox), same shape
+    streamlit_app/features/govt_inundation_simulator.py's load_inputs()
+    returns (that file also carries dem_unburned/channel_mask arrays,
+    unused by the simulator itself -- not loaded here either)."""
+    d = np.load(DATA_DIR / "inundation_inputs.npz")
+    return d["dem"], d["worldcover"], d["bbox"]
 
 
 @lru_cache(maxsize=1)

@@ -1,0 +1,155 @@
+.f3-warning-banner {
+  display: flex;
+  gap: 8px;
+  background: #fff8e8;
+  border: 1px solid #eedfb8;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 11.5px;
+  color: #6b5a1f;
+  line-height: 1.5;
+}
+
+.f3-controls {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.f3-address-row,
+.f3-radius-row,
+.f3-rainfall-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.f3-address-row {
+  flex: 2;
+  min-width: 260px;
+}
+
+.f3-radius-row,
+.f3-rainfall-row {
+  flex: 1;
+  min-width: 160px;
+}
+
+.f3-address-control {
+  display: flex;
+  gap: 8px;
+}
+
+.f3-address-control input,
+.f3-radius-row select {
+  flex: 1;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--surface-input-border);
+  font-size: 12.5px;
+  font-family: inherit;
+  color: var(--text-primary);
+  background: var(--surface-card);
+}
+
+.f3-address-control button {
+  padding: 9px 16px;
+  border-radius: 10px;
+  border: none;
+  background: var(--ink-navy);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.f3-address-control button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.f3-geocode-error {
+  margin: 0;
+}
+
+.f3-slider-control {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.f3-slider-control input[type="range"] {
+  flex: 1;
+}
+
+.f3-slider-value {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--text-primary);
+  min-width: 48px;
+  text-align: right;
+}
+
+.f3-play-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.f3-play-button {
+  padding: 9px 16px;
+  border-radius: 10px;
+  border: none;
+  background: var(--signal-teal);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.f3-play-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.f3-play-caption {
+  margin: 0;
+  flex: 1;
+  min-width: 220px;
+}
+
+.f3-scene-wrap {
+  position: relative;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  width: 100%;
+  height: 520px;
+  background: #e7e2d4;
+}
+
+.f3-scene-wrap:fullscreen {
+  border-radius: 0;
+  height: 100%;
+}
+
+.f3-scene-legend {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  background: #ffffffee;
+  border-radius: 10px;
+  padding: 8px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #3c4a57;
+  z-index: 500;
+}

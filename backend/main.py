@@ -19,7 +19,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
 from db import init_db
-from routers import analytics, assistant, briefings, config, devices, districts, drain_priority, encroachment_trend, exposure, forecast, geocode, incidents, reports, resource_allocation, routing, scenario, zones
+from routers import analytics, assistant, briefings, config, devices, districts, drain_priority, encroachment_trend, exposure, flood3d, forecast, geocode, incidents, pluvial, reports, resource_allocation, routing, scenario, zones
 
 
 @asynccontextmanager
@@ -80,6 +80,8 @@ app.include_router(districts.router)
 app.include_router(drain_priority.router)
 app.include_router(exposure.router)
 app.include_router(scenario.router)
+app.include_router(pluvial.router)
+app.include_router(flood3d.router)
 
 
 @app.get("/health")
