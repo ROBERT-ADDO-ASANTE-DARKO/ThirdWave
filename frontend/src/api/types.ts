@@ -459,6 +459,28 @@ export interface Flood3DFramesResponse {
   frames: Flood3DWaterPolygon[][];
 }
 
+// backend/routers/assistant.py's POST /assistant/chat -- Tide, the Claude
+// tool-calling assistant. Stateless: the client owns the full message
+// history and resends it every turn (ai_tools.py/claude_chat.py do the
+// actual tool loop server-side). Mirrors citizen_app's assistant_screen.dart
+// and streamlit_app/features/ai_assistant.py's shapes exactly.
+export interface AssistantMessage {
+  role: "user" | "assistant";
+  content: string;
+}
+
+export interface AssistantToolCall {
+  tool: string;
+  input: Record<string, unknown>;
+  result: unknown;
+}
+
+export interface AssistantChatResponse {
+  reply?: string;
+  tool_log?: AssistantToolCall[];
+  error?: string;
+}
+
 export interface Cluster {
   reports: PendingReport[];
   n_reports: number;
