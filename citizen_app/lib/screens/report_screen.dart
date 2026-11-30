@@ -16,6 +16,7 @@ import '../services/push_service.dart';
 import '../theme.dart';
 import '../widgets/address_autocomplete_field.dart';
 import '../widgets/citizen_app_bar.dart';
+import '../widgets/full_screen_image_viewer.dart';
 
 const _hazardTypes = ['flash_flood', 'urban_flood', 'river_flood'];
 
@@ -226,7 +227,10 @@ class _ReportScreenState extends State<ReportScreen> {
           ]),
           if (_photoBytes != null) ...[
             const SizedBox(height: 12),
-            Image.memory(_annotatedBytes ?? _photoBytes!, height: 220, fit: BoxFit.contain),
+            ExpandableImage(
+              image: MemoryImage(_annotatedBytes ?? _photoBytes!),
+              child: Image.memory(_annotatedBytes ?? _photoBytes!, height: 220, fit: BoxFit.contain),
+            ),
             const SizedBox(height: 8),
             OutlinedButton.icon(
               onPressed: _draftLoading ? null : _draftWithAI,

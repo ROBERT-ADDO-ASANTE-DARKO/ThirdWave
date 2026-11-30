@@ -48,6 +48,10 @@
   color: var(--text-primary);
 }
 
+.topbar-bell-wrap {
+  position: relative;
+}
+
 .topbar-bell {
   width: 38px;
   height: 38px;
@@ -61,12 +65,98 @@
   cursor: pointer;
 }
 
-.topbar-bell-dot {
+.topbar-bell-badge {
   position: absolute;
-  top: 6px;
-  right: 7px;
-  width: 7px;
-  height: 7px;
+  top: -5px;
+  right: -5px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
   border-radius: var(--radius-pill);
   background: var(--level-very-high);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 17px;
+  text-align: center;
+  border: 2px solid var(--surface-page);
+}
+
+.topbar-notif-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 320px;
+  max-height: 420px;
+  background: var(--surface-card);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-card);
+  box-shadow: 0 12px 32px rgba(11, 37, 69, 0.18);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.topbar-notif-head {
+  padding: 14px 16px 10px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink-navy);
+  border-bottom: 1px solid var(--surface-border-soft);
+}
+
+.topbar-notif-empty {
+  margin: 0;
+  padding: 16px;
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.topbar-notif-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+}
+
+.topbar-notif-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--surface-border-soft);
+  text-decoration: none;
+}
+
+.topbar-notif-item:hover {
+  background: var(--surface-page);
+}
+
+.topbar-notif-hazard {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.topbar-notif-location {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.topbar-notif-time {
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.topbar-notif-footer-link {
+  display: block;
+  padding: 10px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--signal-teal);
+  border-top: 1px solid var(--surface-border-soft);
+  background: var(--surface-page);
 }

@@ -1,5 +1,6 @@
 import { backendAsset } from "../api/client";
 import type { Cluster, PendingReport } from "../api/types";
+import { ExpandableImage } from "./ImageLightbox";
 import { ConfidenceBadge, ZoneBadge } from "./ReportBadges";
 import { Card } from "./ui";
 import "./PendingQueue.css";
@@ -33,7 +34,7 @@ export function ReportCard({
     <div className="rq-report-card">
       <div className="rq-report-photo">
         {photo ? (
-          <img src={photo} alt={report.annotated_photo_url ? "AI-annotated submission" : "Submitted photo"} />
+          <ExpandableImage src={photo} alt={report.annotated_photo_url ? "AI-annotated submission" : "Submitted photo"} />
         ) : (
           <span className="rq-report-photo-empty">{report.has_photo ? "Photo pending AI annotation" : "No photo submitted"}</span>
         )}
