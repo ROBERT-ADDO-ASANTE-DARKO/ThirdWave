@@ -21,6 +21,7 @@ import 'services/identity_service.dart';
 import 'services/profile_controller.dart';
 import 'services/push_service.dart';
 import 'services/theme_controller.dart';
+import 'services/tide_action_bus.dart';
 import 'theme.dart';
 
 Future<void> main() async {
@@ -37,10 +38,12 @@ Future<void> main() async {
   await themeController.load();
   final profileController = ProfileController();
   await profileController.load();
+  final tideActionBus = TideActionBus();
 
   runApp(CitizenApp(
     reporterRef: reporterRef, pushService: pushService, apiClient: apiClient,
     themeController: themeController, profileController: profileController,
+    tideActionBus: tideActionBus,
   ));
 }
 
@@ -50,6 +53,7 @@ class CitizenApp extends StatelessWidget {
   final ApiClient apiClient;
   final ThemeController themeController;
   final ProfileController profileController;
+  final TideActionBus tideActionBus;
 
   const CitizenApp({
     super.key,
@@ -58,6 +62,7 @@ class CitizenApp extends StatelessWidget {
     required this.apiClient,
     required this.themeController,
     required this.profileController,
+    required this.tideActionBus,
   });
 
   @override
@@ -72,6 +77,7 @@ class CitizenApp extends StatelessWidget {
         home: _NavShell(
           reporterRef: reporterRef, pushService: pushService, apiClient: apiClient,
           themeController: themeController, profileController: profileController,
+          tideActionBus: tideActionBus,
         ),
       ),
     );
@@ -84,10 +90,11 @@ class _NavShell extends StatefulWidget {
   final ApiClient apiClient;
   final ThemeController themeController;
   final ProfileController profileController;
+  final TideActionBus tideActionBus;
 
   const _NavShell({
     required this.reporterRef, required this.pushService, required this.apiClient,
-    required this.themeController, required this.profileController,
+    required this.themeController, required this.profileController, required this.tideActionBus,
   });
 
   @override
@@ -110,12 +117,19 @@ class _NavShellState extends State<_NavShell> {
       reporterRef: widget.reporterRef, pushService: widget.pushService, apiClient: widget.apiClient,
       onNavigate: _goTo, themeController: widget.themeController, profileController: widget.profileController,
     ),
-    AddressVulnerabilityScreen(apiClient: widget.apiClient, pushService: widget.pushService),
-    ReportScreen(apiClient: widget.apiClient, reporterRef: widget.reporterRef, pushService: widget.pushService),
+    AddressVulnerabilityScreen(
+      apiClient: widget.apiClient, pushService: widget.pushService, tideActionBus: widget.tideActionBus,
+    ),
+    ReportScreen(
+      apiClient: widget.apiClient, reporterRef: widget.reporterRef, pushService: widget.pushService,
+      tideActionBus: widget.tideActionBus,
+    ),
     RainfallScreen(apiClient: widget.apiClient),
-    AlertScreen(apiClient: widget.apiClient, pushService: widget.pushService),
-    RoutingScreen(apiClient: widget.apiClient, pushService: widget.pushService),
-    AssistantScreen(apiClient: widget.apiClient, profileController: widget.profileController),
+    AlertScreen(apiClient: widget.apiClient, pushService: widget.pushService, tideActionBus: widget.tideActionBus),
+    RoutingScreen(apiClient: widget.apiClient, pushService: widget.pushService, tideActionBus: widget.tideActionBus),
+    AssistantScreen(
+      apiClient: widget.apiClient, profileController: widget.profileController, tideActionBus: widget.tideActionBus,
+    ),
   ];
 
   void _goTo(int index) => setState(() => _index = index);
@@ -133,6 +147,7 @@ class _NavShellState extends State<_NavShell> {
   @override
   void initState() {
     super.initState();
+    widget.tideActionBus.bindNavigator(_goTo);
     _pushSub = widget.pushService.onForegroundMessage.listen(_showPushBanner);
     WidgetsBinding.instance.addPostFrameCallback((_) => _maybeShowOnboarding());
   }

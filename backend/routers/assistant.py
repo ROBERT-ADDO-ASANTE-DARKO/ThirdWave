@@ -32,12 +32,25 @@ class ChatMessage(BaseModel):
 
 class ChatBody(BaseModel):
     messages: list[ChatMessage]
-    # Defaults to "citizen" so the Flutter app's existing calls (which never
-    # send this field) are completely unaffected -- same tool list, actions
-    # always []. The React government dashboard sends "dashboard" to also get
-    # ai_tools.DASHBOARD_ACTION_TOOLS (see that module for why those are a
-    # separate, client-executed category).
+    # Picks which client-executed action tools (see ai_tools.py) are offered
+    # alongside the lookup tools every client gets: "dashboard" for the React
+    # government dashboard, "citizen" for the Flutter app. Defaults to
+    # "citizen" so any caller that forgets to send this field still gets a
+    # working (if citizen-flavored) action set rather than an error.
     client: Literal["dashboard", "citizen"] = "citizen"
+
+
+# Per-client action-tool list + system-prompt addendum -- see ai_tools.py's
+# own comments on DASHBOARD_ACTION_TOOLS/CITIZEN_ACTION_TOOLS for why these
+# are client-executed rather than run here like everything in ai_tools.TOOLS.
+_ACTION_TOOLS: dict[str, list[dict]] = {
+    "dashboard": ai_tools.DASHBOARD_ACTION_TOOLS,
+    "citizen": ai_tools.CITIZEN_ACTION_TOOLS,
+}
+_ACTION_ADDENDA: dict[str, str] = {
+    "dashboard": ai_tools.DASHBOARD_ACTION_TOOLS_ADDENDUM,
+    "citizen": ai_tools.CITIZEN_ACTION_TOOLS_ADDENDUM,
+}
 
 
 @router.post("/chat")
@@ -48,10 +61,10 @@ def chat(body: ChatBody, session: Session = Depends(get_session)) -> dict:
     tool_functions = ai_tools.build_tool_functions(session)
     messages = [{"role": m.role, "content": m.content} for m in body.messages]
 
-    is_dashboard = body.client == "dashboard"
-    tools = ai_tools.TOOLS + ai_tools.DASHBOARD_ACTION_TOOLS if is_dashboard else ai_tools.TOOLS
-    system = ai_tools.SYSTEM_PROMPT + ai_tools.DASHBOARD_ACTION_TOOLS_ADDENDUM if is_dashboard else ai_tools.SYSTEM_PROMPT
-    client_tool_names = frozenset(t["name"] for t in ai_tools.DASHBOARD_ACTION_TOOLS) if is_dashboard else frozenset()
+    action_tools = _ACTION_TOOLS[body.client]
+    tools = ai_tools.TOOLS + action_tools
+    system = ai_tools.SYSTEM_PROMPT + _ACTION_ADDENDA[body.client]
+    client_tool_names = frozenset(t["name"] for t in action_tools)
 
     try:
         final_text, tool_log, actions = claude_chat.run_tool_loop(

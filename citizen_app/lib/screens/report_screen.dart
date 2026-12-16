@@ -13,6 +13,7 @@ import 'package:image_picker/image_picker.dart';
 
 import '../services/api_client.dart';
 import '../services/push_service.dart';
+import '../services/tide_action_bus.dart';
 import '../theme.dart';
 import '../widgets/address_autocomplete_field.dart';
 import '../widgets/citizen_app_bar.dart';
@@ -24,7 +25,11 @@ class ReportScreen extends StatefulWidget {
   final ApiClient apiClient;
   final String reporterRef;
   final PushService pushService;
-  const ReportScreen({super.key, required this.apiClient, required this.reporterRef, required this.pushService});
+  final TideActionBus tideActionBus;
+  const ReportScreen({
+    super.key, required this.apiClient, required this.reporterRef, required this.pushService,
+    required this.tideActionBus,
+  });
 
   @override
   State<ReportScreen> createState() => _ReportScreenState();
@@ -49,6 +54,23 @@ class _ReportScreenState extends State<ReportScreen> {
   bool _submitting = false;
   String? _statusMessage;
   bool _statusIsError = false;
+
+  void Function()? _unregisterTideHandler;
+
+  @override
+  void initState() {
+    super.initState();
+    _unregisterTideHandler = widget.tideActionBus.registerHandler('start_flood_report', (action) {
+      _addressController.text = action['address'] as String? ?? '';
+      _findAddress();
+    });
+  }
+
+  @override
+  void dispose() {
+    _unregisterTideHandler?.call();
+    super.dispose();
+  }
 
   Future<void> _pickPhoto(ImageSource source) async {
     final file = await _picker.pickImage(source: source, imageQuality: 85);

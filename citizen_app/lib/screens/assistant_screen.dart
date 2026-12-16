@@ -33,6 +33,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../services/api_client.dart';
 import '../services/profile_controller.dart';
+import '../services/tide_action_bus.dart';
 import '../theme.dart';
 import '../widgets/citizen_app_bar.dart';
 
@@ -115,7 +116,10 @@ const _glossary = [
 class AssistantScreen extends StatefulWidget {
   final ApiClient apiClient;
   final ProfileController profileController;
-  const AssistantScreen({super.key, required this.apiClient, required this.profileController});
+  final TideActionBus tideActionBus;
+  const AssistantScreen({
+    super.key, required this.apiClient, required this.profileController, required this.tideActionBus,
+  });
 
   @override
   State<AssistantScreen> createState() => _AssistantScreenState();
@@ -198,6 +202,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
     try {
       final resp = await widget.apiClient.postJson('/assistant/chat', {
         'messages': _messages.map((m) => {'role': m.role, 'content': m.content}).toList(),
+        'client': 'citizen',
       });
       final body = jsonDecode(resp.body) as Map<String, dynamic>;
       if (body['error'] != null) {
@@ -211,6 +216,10 @@ class _AssistantScreenState extends State<AssistantScreen> {
           toolLog: (body['tool_log'] as List?)?.cast<Map<String, dynamic>>(),
         ));
       });
+      final actions = (body['actions'] as List?)?.cast<Map<String, dynamic>>() ?? [];
+      for (final action in actions) {
+        widget.tideActionBus.dispatch(action);
+      }
     } catch (e) {
       setState(() => _error = 'Could not reach backend: $e');
     } finally {

@@ -300,17 +300,19 @@ TOOLS = [
 ]
 
 
-# Client-executed tools -- offered only to the React government dashboard
-# (routers/assistant.py's ChatBody.client == "dashboard"), never to the
-# citizen app. Unlike every tool above, these aren't executed here: a UI
-# action (panning a Leaflet map, flipping a filter) only makes sense in
-# the browser, so claude_chat.run_tool_loop() records the call instead of
-# running a python function -- see that module's client_tool_names
-# param. Kept deliberately small and tightly constrained (enums of real
-# route paths / known districts / known overlay layers, never free text)
-# so Claude can't target a screen or filter that doesn't exist. Nothing
-# here mutates data -- verifying a report, dispatching a resource, etc.
-# stay button-driven, never chat-driven.
+# Client-executed tools -- two separate lists, one offered to the React
+# government dashboard (routers/assistant.py's ChatBody.client ==
+# "dashboard") and one to the Flutter citizen app ("citizen"), each only
+# ever seeing its own list. Unlike every tool above, these aren't executed
+# here: a UI action (panning a Leaflet map, filling and running a
+# citizen-app screen's search) only makes sense on the client, so
+# claude_chat.run_tool_loop() records the call instead of running a
+# python function -- see that module's client_tool_names param. Kept
+# deliberately small and tightly constrained (enums of real route paths /
+# screens / known districts, never free text where an enum will do) so
+# Claude can't target a screen or filter that doesn't exist. Nothing here
+# mutates data -- verifying a report, dispatching a resource, submitting a
+# citizen's flood report, etc. stay button-driven, never chat-driven.
 DASHBOARD_ACTION_TOOLS_ADDENDUM = """
 
 You can also control the dashboard's UI directly with the tools below, in \
@@ -364,6 +366,77 @@ DASHBOARD_ACTION_TOOLS = [
                 "description": "Which layer to show, or null to clear it back to the plain score view",
             }},
             "required": ["layer"]},
+    },
+]
+
+
+# Citizen-app action tools -- mirror of DASHBOARD_ACTION_TOOLS above, but
+# scoped to what the citizen app's own screens actually have: each one
+# switches the bottom-nav tab AND fills + runs that screen's existing
+# address-driven lookup (My Zone's search, Alert's check, Routing's find
+# routes), rather than requiring a separate navigate call first -- the
+# citizen app's nav shell keeps every screen mounted at once (see
+# citizen_app's main.dart _NavShell), so there's no "wrong screen is
+# open" case to sequence around the way the dashboard's floating panel
+# has. start_flood_report deliberately stops at filling in the location --
+# it never drafts a description or presses Submit, same no-data-mutation
+# rule as the dashboard tools.
+CITIZEN_ACTION_TOOLS_ADDENDUM = """
+
+You can also control the app's screens directly with the tools below, in \
+addition to the lookup tools above. Use one of these -- instead of, or \
+alongside, a plain lookup tool -- whenever the user's request implies \
+moving around the app itself: naming a screen/tab (My Zone, Alert, Report, \
+Routing), or asking you to check/pull up/show/open something, take them \
+somewhere, or start a report. A plain lookup tool only fetches data for \
+your reply -- it cannot move the user to a screen, so don't let it stand in \
+for an action tool just because it would return the same data. For an \
+ordinary factual question with no such request (e.g. "what's the flood risk \
+near Osu?" with nothing about a screen), answer with the lookup tools and \
+plain text as always. After calling an action tool, briefly confirm in your \
+reply what you did (e.g. "Done -- I've pulled up Osu on the My Zone \
+screen.")."""
+
+CITIZEN_ACTION_TOOLS = [
+    {
+        "name": "navigate_to_tab",
+        "description": "Switch the app to a different bottom-nav tab, with no other action.",
+        "input_schema": {"type": "object", "properties": {
+            "tab": {
+                "type": "string",
+                "description": "The tab to switch to.",
+                "enum": ["home", "my_zone", "report", "rainfall", "alert", "routing", "assistant"],
+            }},
+            "required": ["tab"]},
+    },
+    {
+        "name": "check_zone_vulnerability",
+        "description": "Switch to the My Zone screen, look up an address there, and run the vulnerability search -- same as the user typing it into that screen themselves.",
+        "input_schema": {"type": "object", "properties": {
+            "address": {"type": "string", "description": "An address or landmark, e.g. 'Kwame Nkrumah Circle'"}},
+            "required": ["address"]},
+    },
+    {
+        "name": "check_high_risk_alert",
+        "description": "Switch to the Alert screen and run its on-demand high-risk-zone check (vulnerability + live rainfall + nearby verified incidents) for an address.",
+        "input_schema": {"type": "object", "properties": {
+            "address": {"type": "string", "description": "An address or landmark, e.g. 'Weija'"}},
+            "required": ["address"]},
+    },
+    {
+        "name": "start_flood_report",
+        "description": "Switch to the Report screen and fill in the location for a new flood report from an address. Only sets the location -- never adds a photo, description, or submits; the user still has to do that themselves.",
+        "input_schema": {"type": "object", "properties": {
+            "address": {"type": "string", "description": "An address or landmark for where the flooding is"}},
+            "required": ["address"]},
+    },
+    {
+        "name": "find_route",
+        "description": "Switch to the Routing screen and find a route (fastest vs. safer, side by side) between two addresses.",
+        "input_schema": {"type": "object", "properties": {
+            "origin": {"type": "string", "description": "Starting address or landmark"},
+            "destination": {"type": "string", "description": "Destination address or landmark"}},
+            "required": ["origin", "destination"]},
     },
 ]
 

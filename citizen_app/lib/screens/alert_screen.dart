@@ -24,6 +24,7 @@ import 'package:geolocator/geolocator.dart';
 import '../risk_colors.dart';
 import '../services/api_client.dart';
 import '../services/push_service.dart';
+import '../services/tide_action_bus.dart';
 import '../theme.dart';
 import '../widgets/address_autocomplete_field.dart';
 import '../widgets/citizen_app_bar.dart';
@@ -45,7 +46,8 @@ const _genericGuidance = 'Avoid the area. Do not attempt to walk or drive throug
 class AlertScreen extends StatefulWidget {
   final ApiClient apiClient;
   final PushService pushService;
-  const AlertScreen({super.key, required this.apiClient, required this.pushService});
+  final TideActionBus tideActionBus;
+  const AlertScreen({super.key, required this.apiClient, required this.pushService, required this.tideActionBus});
 
   @override
   State<AlertScreen> createState() => _AlertScreenState();
@@ -61,6 +63,23 @@ class _AlertScreenState extends State<AlertScreen> {
   double? _next6hRain;
   double? _warnMm;
   List<Map<String, dynamic>> _nearbyIncidents = [];
+
+  void Function()? _unregisterTideHandler;
+
+  @override
+  void initState() {
+    super.initState();
+    _unregisterTideHandler = widget.tideActionBus.registerHandler('check_high_risk_alert', (action) {
+      _addressController.text = action['address'] as String? ?? '';
+      _checkAddress();
+    });
+  }
+
+  @override
+  void dispose() {
+    _unregisterTideHandler?.call();
+    super.dispose();
+  }
 
   Future<void> _checkAddress() async {
     final address = _addressController.text.trim();

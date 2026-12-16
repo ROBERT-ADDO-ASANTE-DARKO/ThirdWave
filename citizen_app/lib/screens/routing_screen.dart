@@ -38,6 +38,7 @@ import 'package:latlong2/latlong.dart';
 
 import '../services/api_client.dart';
 import '../services/push_service.dart';
+import '../services/tide_action_bus.dart';
 import '../widgets/address_autocomplete_field.dart';
 import '../widgets/citizen_app_bar.dart';
 import '../widgets/map_style_control.dart';
@@ -51,7 +52,10 @@ const _safeColor = Color(0xFF1B7A9E);
 class RoutingScreen extends StatefulWidget {
   final ApiClient apiClient;
   final PushService pushService;
-  const RoutingScreen({super.key, required this.apiClient, required this.pushService});
+  final TideActionBus tideActionBus;
+  const RoutingScreen({
+    super.key, required this.apiClient, required this.pushService, required this.tideActionBus,
+  });
 
   @override
   State<RoutingScreen> createState() => _RoutingScreenState();
@@ -149,6 +153,8 @@ class _RoutingScreenState extends State<RoutingScreen> {
     _fullscreenRebuild?.call(() {});
   }
 
+  void Function()? _unregisterTideHandler;
+
   @override
   void initState() {
     super.initState();
@@ -161,6 +167,12 @@ class _RoutingScreenState extends State<RoutingScreen> {
     fetchMapboxToken(widget.apiClient).then((token) {
       if (mounted) setState(() => _mapboxToken = token);
     });
+    _unregisterTideHandler = widget.tideActionBus.registerHandler('find_route', (action) {
+      setState(() => _originMode = _OriginMode.address);
+      _originController.text = action['origin'] as String? ?? '';
+      _destController.text = action['destination'] as String? ?? '';
+      _findRoutes();
+    });
   }
 
   void _changeMapStyle(MapStyleKind style) {
@@ -170,6 +182,7 @@ class _RoutingScreenState extends State<RoutingScreen> {
 
   @override
   void dispose() {
+    _unregisterTideHandler?.call();
     _positionSub?.cancel();
     _tts.stop();
     super.dispose();
