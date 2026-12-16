@@ -16,7 +16,7 @@ tools that say plainly what they are and aren't.
 
 ```
 Sentinel-1 SAR ──┐
-Copernicus DEM ──┼──► Fusion engine ──► Risk zones (1013 cells) ──┬──► Government console
+GEM-15 DTM ──────┼──► Fusion engine ──► Risk zones (1013 cells) ──┬──► Government console
 ESA WorldCover ──┤     (offline,          score + factors        │      dashboard · simulators · AI chat
 OSM ─────────────┘      precomputed)                             └──► Citizen app
                                                                         alerts · routing · reporting
@@ -105,8 +105,10 @@ runs immediately — no satellite API calls happen at runtime.
 ### Regenerating the data (optional)
 
 The `risk_engine/` scripts that produced `risk_engine/data/*.json`/`*.geojson`
-pull from Microsoft Planetary Computer (Sentinel-1, Copernicus DEM, ESA
-WorldCover) and OpenStreetMap/Overpass. They're not needed to run the app,
+pull from Microsoft Planetary Computer (Sentinel-1, ESA WorldCover), Google's
+public GEM-15 v1.1 DTM COGs (elevation -- see `geospatial_vulnerability.py`'s
+docstring for why this replaced Copernicus DEM GLO-30), and OpenStreetMap/
+Overpass. They're not needed to run the app,
 only to recompute it. They need a few extra packages not in
 `requirements.txt`: `pystac-client`, `planetary-computer`, `torch` (for the
 SAR2SAR despeckling step), `matplotlib` (diagnostics), and for the Amsterdam rehearsal

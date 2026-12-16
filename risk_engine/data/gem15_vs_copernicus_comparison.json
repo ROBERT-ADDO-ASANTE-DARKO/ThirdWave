@@ -1,0 +1,208 @@
+{
+  "per_zone": {
+    "Ablekuma Central Municipal": {
+      "naive_independent_nodata": {
+        "copernicus_glo30": {
+          "low_elev_frac_pct": 7.09,
+          "median_elev_m": 19.8,
+          "nodata_pct": 0.0
+        },
+        "gem15_v1_1": {
+          "low_elev_frac_pct": 15.22,
+          "median_elev_m": 18.4,
+          "nodata_pct": 0.9
+        }
+      },
+      "consistent_nodata_mask": {
+        "copernicus_glo30": {
+          "low_elev_frac_pct": 6.24,
+          "median_elev_m": 19.8,
+          "nodata_pct": 0.9
+        },
+        "gem15_v1_1": {
+          "low_elev_frac_pct": 15.22,
+          "median_elev_m": 18.4,
+          "nodata_pct": 0.9
+        },
+        "common_nodata_pct": 0.9
+      }
+    },
+    "Ablekuma North Municipal": {
+      "naive_independent_nodata": {
+        "copernicus_glo30": {
+          "low_elev_frac_pct": 2.64,
+          "median_elev_m": 28.4,
+          "nodata_pct": 0.0
+        },
+        "gem15_v1_1": {
+          "low_elev_frac_pct": 4.2,
+          "median_elev_m": 26.9,
+          "nodata_pct": 0.4
+        }
+      },
+      "consistent_nodata_mask": {
+        "copernicus_glo30": {
+          "low_elev_frac_pct": 2.28,
+          "median_elev_m": 28.5,
+          "nodata_pct": 0.4
+        },
+        "gem15_v1_1": {
+          "low_elev_frac_pct": 4.2,
+          "median_elev_m": 26.9,
+          "nodata_pct": 0.4
+        },
+        "common_nodata_pct": 0.4
+      }
+    },
+    "Ablekuma West Municipal": {
+      "naive_independent_nodata": {
+        "copernicus_glo30": {
+          "low_elev_frac_pct": 20.52,
+          "median_elev_m": 13.1,
+          "nodata_pct": 0.0
+        },
+        "gem15_v1_1": {
+          "low_elev_frac_pct": 22.52,
+          "median_elev_m": 12.0,
+          "nodata_pct": 1.6
+        }
+      },
+      "consistent_nodata_mask": {
+        "copernicus_glo30": {
+          "low_elev_frac_pct": 19.25,
+          "median_elev_m": 13.2,
+          "nodata_pct": 1.6
+        },
+        "gem15_v1_1": {
+          "low_elev_frac_pct": 22.52,
+          "median_elev_m": 12.0,
+          "nodata_pct": 1.6
+        },
+        "common_nodata_pct": 1.6
+      }
+    },
+    "Accra Metropolis": {
+      "naive_independent_nodata": {
+        "copernicus_glo30": {
+          "low_elev_frac_pct": 10.62,
+          "median_elev_m": 12.8,
+          "nodata_pct": 0.0
+        },
+        "gem15_v1_1": {
+          "low_elev_frac_pct": 17.12,
+          "median_elev_m": 11.4,
+          "nodata_pct": 1.8
+        }
+      },
+      "consistent_nodata_mask": {
+        "copernicus_glo30": {
+          "low_elev_frac_pct": 9.55,
+          "median_elev_m": 13.0,
+          "nodata_pct": 1.8
+        },
+        "gem15_v1_1": {
+          "low_elev_frac_pct": 17.12,
+          "median_elev_m": 11.4,
+          "nodata_pct": 1.8
+        },
+        "common_nodata_pct": 1.8
+      }
+    },
+    "Ayawaso Central Municipal": {
+      "naive_independent_nodata": {
+        "copernicus_glo30": {
+          "low_elev_frac_pct": 0.0,
+          "median_elev_m": 27.2,
+          "nodata_pct": 0.0
+        },
+        "gem15_v1_1": {
+          "low_elev_frac_pct": 0.0,
+          "median_elev_m": 26.2,
+          "nodata_pct": 0.0
+        }
+      },
+      "consistent_nodata_mask": {
+        "copernicus_glo30": {
+          "low_elev_frac_pct": 0.0,
+          "median_elev_m": 27.2,
+          "nodata_pct": 0.0
+        },
+        "gem15_v1_1": {
+          "low_elev_frac_pct": 0.0,
+          "median_elev_m": 26.2,
+          "nodata_pct": 0.0
+        },
+        "common_nodata_pct": 0.0
+      }
+    },
+    "Korle Klottey Municipal": {
+      "naive_independent_nodata": {
+        "copernicus_glo30": {
+          "low_elev_frac_pct": 2.01,
+          "median_elev_m": 22.4,
+          "nodata_pct": 0.0
+        },
+        "gem15_v1_1": {
+          "low_elev_frac_pct": 2.83,
+          "median_elev_m": 20.4,
+          "nodata_pct": 0.3
+        }
+      },
+      "consistent_nodata_mask": {
+        "copernicus_glo30": {
+          "low_elev_frac_pct": 1.82,
+          "median_elev_m": 22.4,
+          "nodata_pct": 0.3
+        },
+        "gem15_v1_1": {
+          "low_elev_frac_pct": 2.83,
+          "median_elev_m": 20.4,
+          "nodata_pct": 0.3
+        },
+        "common_nodata_pct": 0.3
+      }
+    },
+    "Weija Gbawe Municipal": {
+      "naive_independent_nodata": {
+        "copernicus_glo30": {
+          "low_elev_frac_pct": 19.72,
+          "median_elev_m": 18.5,
+          "nodata_pct": 0.0
+        },
+        "gem15_v1_1": {
+          "low_elev_frac_pct": 19.73,
+          "median_elev_m": 22.3,
+          "nodata_pct": 16.0
+        }
+      },
+      "consistent_nodata_mask": {
+        "copernicus_glo30": {
+          "low_elev_frac_pct": 17.77,
+          "median_elev_m": 23.0,
+          "nodata_pct": 16.0
+        },
+        "gem15_v1_1": {
+          "low_elev_frac_pct": 19.73,
+          "median_elev_m": 22.3,
+          "nodata_pct": 16.0
+        },
+        "common_nodata_pct": 16.0
+      }
+    }
+  },
+  "circle_point_check": {
+    "lat": 5.5694954,
+    "lon": -0.2157619,
+    "copernicus_elev_m": 6.01953649520874,
+    "gem15_elev_m": 5.322835922241211
+  },
+  "pixelwise_diff_where_both_valid": {
+    "n_pixels": 35622,
+    "total_pixels": 55146,
+    "both_valid_pct": 64.6,
+    "mean_diff_gem_minus_cop_m": -0.97,
+    "mean_abs_diff_m": 0.99,
+    "rmse_m": 1.28,
+    "correlation": 1.0
+  }
+}

@@ -73,11 +73,11 @@
     "zone_id": "ext_c0_r2_c26",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 28.5,
-    "rainfall_6h_warning_mm": 52.3,
-    "rainfall_6h_critical_mm": 95.9,
-    "river_level_warning_m": 3.66,
-    "river_level_critical_m": 4.57
+    "vulnerability_score": 29.9,
+    "rainfall_6h_warning_mm": 51.9,
+    "rainfall_6h_critical_mm": 95.2,
+    "river_level_warning_m": 3.64,
+    "river_level_critical_m": 4.55
   },
   "ext_c0_r2_c27": {
     "zone_id": "ext_c0_r2_c27",
@@ -93,11 +93,11 @@
     "zone_id": "ext_c0_r2_c28",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 23.2,
-    "rainfall_6h_warning_mm": 53.7,
-    "rainfall_6h_critical_mm": 98.5,
-    "river_level_warning_m": 3.72,
-    "river_level_critical_m": 4.65
+    "vulnerability_score": 26.0,
+    "rainfall_6h_warning_mm": 53.0,
+    "rainfall_6h_critical_mm": 97.1,
+    "river_level_warning_m": 3.69,
+    "river_level_critical_m": 4.61
   },
   "ext_c0_r2_c29": {
     "zone_id": "ext_c0_r2_c29",
@@ -153,11 +153,11 @@
     "zone_id": "ext_c0_r3_c30",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 17.2,
-    "rainfall_6h_warning_mm": 55.4,
-    "rainfall_6h_critical_mm": 101.5,
-    "river_level_warning_m": 3.79,
-    "river_level_critical_m": 4.74
+    "vulnerability_score": 20.0,
+    "rainfall_6h_warning_mm": 54.6,
+    "rainfall_6h_critical_mm": 100.1,
+    "river_level_warning_m": 3.76,
+    "river_level_critical_m": 4.7
   },
   "ext_c0_r3_c31": {
     "zone_id": "ext_c0_r3_c31",
@@ -183,11 +183,11 @@
     "zone_id": "ext_c0_r4_c27",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 19.4,
-    "rainfall_6h_warning_mm": 54.8,
-    "rainfall_6h_critical_mm": 100.4,
-    "river_level_warning_m": 3.77,
-    "river_level_critical_m": 4.71
+    "vulnerability_score": 20.8,
+    "rainfall_6h_warning_mm": 54.4,
+    "rainfall_6h_critical_mm": 99.7,
+    "river_level_warning_m": 3.75,
+    "river_level_critical_m": 4.69
   },
   "ext_c0_r4_c28": {
     "zone_id": "ext_c0_r4_c28",
@@ -243,31 +243,31 @@
     "zone_id": "ext_c0_r4_c33",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 32.2,
-    "rainfall_6h_warning_mm": 51.3,
-    "rainfall_6h_critical_mm": 94.1,
-    "river_level_warning_m": 3.61,
-    "river_level_critical_m": 4.52
+    "vulnerability_score": 35.0,
+    "rainfall_6h_warning_mm": 50.6,
+    "rainfall_6h_critical_mm": 92.7,
+    "river_level_warning_m": 3.58,
+    "river_level_critical_m": 4.47
   },
   "ext_c0_r5_c26": {
     "zone_id": "ext_c0_r5_c26",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 28.8,
-    "rainfall_6h_warning_mm": 52.2,
-    "rainfall_6h_critical_mm": 95.7,
-    "river_level_warning_m": 3.65,
-    "river_level_critical_m": 4.57
+    "vulnerability_score": 31.6,
+    "rainfall_6h_warning_mm": 51.5,
+    "rainfall_6h_critical_mm": 94.4,
+    "river_level_warning_m": 3.62,
+    "river_level_critical_m": 4.53
   },
   "ext_c0_r5_c27": {
     "zone_id": "ext_c0_r5_c27",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 5.4,
-    "rainfall_6h_warning_mm": 58.5,
-    "rainfall_6h_critical_mm": 107.3,
-    "river_level_warning_m": 3.94,
-    "river_level_critical_m": 4.92
+    "vulnerability_score": 6.8,
+    "rainfall_6h_warning_mm": 58.2,
+    "rainfall_6h_critical_mm": 106.6,
+    "river_level_warning_m": 3.92,
+    "river_level_critical_m": 4.9
   },
   "ext_c0_r5_c28": {
     "zone_id": "ext_c0_r5_c28",
@@ -323,31 +323,31 @@
     "zone_id": "ext_c0_r5_c33",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 18.7,
-    "rainfall_6h_warning_mm": 55.0,
-    "rainfall_6h_critical_mm": 100.7,
-    "river_level_warning_m": 3.78,
-    "river_level_critical_m": 4.72
+    "vulnerability_score": 20.1,
+    "rainfall_6h_warning_mm": 54.6,
+    "rainfall_6h_critical_mm": 100.1,
+    "river_level_warning_m": 3.76,
+    "river_level_critical_m": 4.7
   },
   "ext_c0_r5_c34": {
     "zone_id": "ext_c0_r5_c34",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 34.7,
-    "rainfall_6h_warning_mm": 50.6,
-    "rainfall_6h_critical_mm": 92.8,
-    "river_level_warning_m": 3.58,
-    "river_level_critical_m": 4.48
+    "vulnerability_score": 37.5,
+    "rainfall_6h_warning_mm": 49.9,
+    "rainfall_6h_critical_mm": 91.4,
+    "river_level_warning_m": 3.55,
+    "river_level_critical_m": 4.44
   },
   "ext_c0_r6_c26": {
     "zone_id": "ext_c0_r6_c26",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 7.3,
-    "rainfall_6h_warning_mm": 58.0,
-    "rainfall_6h_critical_mm": 106.4,
-    "river_level_warning_m": 3.91,
-    "river_level_critical_m": 4.89
+    "vulnerability_score": 5.9,
+    "rainfall_6h_warning_mm": 58.4,
+    "rainfall_6h_critical_mm": 107.1,
+    "river_level_warning_m": 3.93,
+    "river_level_critical_m": 4.91
   },
   "ext_c0_r6_c27": {
     "zone_id": "ext_c0_r6_c27",
@@ -423,21 +423,21 @@
     "zone_id": "ext_c0_r6_c34",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 18.8,
-    "rainfall_6h_warning_mm": 54.9,
-    "rainfall_6h_critical_mm": 100.7,
-    "river_level_warning_m": 3.77,
-    "river_level_critical_m": 4.72
+    "vulnerability_score": 21.6,
+    "rainfall_6h_warning_mm": 54.2,
+    "rainfall_6h_critical_mm": 99.3,
+    "river_level_warning_m": 3.74,
+    "river_level_critical_m": 4.68
   },
   "ext_c0_r6_c35": {
     "zone_id": "ext_c0_r6_c35",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 23.0,
-    "rainfall_6h_warning_mm": 53.8,
-    "rainfall_6h_critical_mm": 98.6,
-    "river_level_warning_m": 3.72,
-    "river_level_critical_m": 4.66
+    "vulnerability_score": 25.8,
+    "rainfall_6h_warning_mm": 53.0,
+    "rainfall_6h_critical_mm": 97.2,
+    "river_level_warning_m": 3.69,
+    "river_level_critical_m": 4.61
   },
   "ext_c0_r6_c36": {
     "zone_id": "ext_c0_r6_c36",
@@ -453,21 +453,21 @@
     "zone_id": "ext_c0_r6_c37",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 32.7,
-    "rainfall_6h_warning_mm": 51.2,
-    "rainfall_6h_critical_mm": 93.8,
-    "river_level_warning_m": 3.61,
-    "river_level_critical_m": 4.51
+    "vulnerability_score": 35.5,
+    "rainfall_6h_warning_mm": 50.4,
+    "rainfall_6h_critical_mm": 92.4,
+    "river_level_warning_m": 3.57,
+    "river_level_critical_m": 4.47
   },
   "ext_c0_r7_c25": {
     "zone_id": "ext_c0_r7_c25",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 18.5,
-    "rainfall_6h_warning_mm": 55.0,
-    "rainfall_6h_critical_mm": 100.8,
-    "river_level_warning_m": 3.78,
-    "river_level_critical_m": 4.72
+    "vulnerability_score": 21.3,
+    "rainfall_6h_warning_mm": 54.2,
+    "rainfall_6h_critical_mm": 99.5,
+    "river_level_warning_m": 3.74,
+    "river_level_critical_m": 4.68
   },
   "ext_c0_r7_c26": {
     "zone_id": "ext_c0_r7_c26",
@@ -593,11 +593,11 @@
     "zone_id": "ext_c0_r7_c38",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 25.4,
-    "rainfall_6h_warning_mm": 53.1,
-    "rainfall_6h_critical_mm": 97.4,
-    "river_level_warning_m": 3.7,
-    "river_level_critical_m": 4.62
+    "vulnerability_score": 26.8,
+    "rainfall_6h_warning_mm": 52.8,
+    "rainfall_6h_critical_mm": 96.7,
+    "river_level_warning_m": 3.68,
+    "river_level_critical_m": 4.6
   },
   "ext_c0_r7_c39": {
     "zone_id": "ext_c0_r7_c39",
@@ -783,21 +783,21 @@
     "zone_id": "ext_c0_r8_c40",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 25.8,
-    "rainfall_6h_warning_mm": 53.0,
-    "rainfall_6h_critical_mm": 97.2,
-    "river_level_warning_m": 3.69,
-    "river_level_critical_m": 4.61
+    "vulnerability_score": 28.6,
+    "rainfall_6h_warning_mm": 52.3,
+    "rainfall_6h_critical_mm": 95.8,
+    "river_level_warning_m": 3.66,
+    "river_level_critical_m": 4.57
   },
   "ext_c0_r8_c41": {
     "zone_id": "ext_c0_r8_c41",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 35.6,
-    "rainfall_6h_warning_mm": 50.4,
-    "rainfall_6h_critical_mm": 92.4,
-    "river_level_warning_m": 3.57,
-    "river_level_critical_m": 4.47
+    "vulnerability_score": 43.8,
+    "rainfall_6h_warning_mm": 48.2,
+    "rainfall_6h_critical_mm": 88.3,
+    "river_level_warning_m": 3.47,
+    "river_level_critical_m": 4.34
   },
   "ext_c0_r8_c42": {
     "zone_id": "ext_c0_r8_c42",
@@ -1003,21 +1003,21 @@
     "zone_id": "ext_c0_r9_c41",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 22.1,
-    "rainfall_6h_warning_mm": 54.0,
-    "rainfall_6h_critical_mm": 99.1,
-    "river_level_warning_m": 3.73,
-    "river_level_critical_m": 4.67
+    "vulnerability_score": 23.2,
+    "rainfall_6h_warning_mm": 53.7,
+    "rainfall_6h_critical_mm": 98.5,
+    "river_level_warning_m": 3.72,
+    "river_level_critical_m": 4.65
   },
   "ext_c0_r9_c42": {
     "zone_id": "ext_c0_r9_c42",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 24.9,
-    "rainfall_6h_warning_mm": 53.3,
-    "rainfall_6h_critical_mm": 97.7,
-    "river_level_warning_m": 3.7,
-    "river_level_critical_m": 4.63
+    "vulnerability_score": 26.3,
+    "rainfall_6h_warning_mm": 52.9,
+    "rainfall_6h_critical_mm": 97.0,
+    "river_level_warning_m": 3.68,
+    "river_level_critical_m": 4.61
   },
   "ext_c0_r9_c43": {
     "zone_id": "ext_c0_r9_c43",
@@ -1263,11 +1263,11 @@
     "zone_id": "ext_c0_r10_c42",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 38.7,
-    "rainfall_6h_warning_mm": 49.6,
-    "rainfall_6h_critical_mm": 90.8,
-    "river_level_warning_m": 3.54,
-    "river_level_critical_m": 4.42
+    "vulnerability_score": 41.5,
+    "rainfall_6h_warning_mm": 48.8,
+    "rainfall_6h_critical_mm": 89.5,
+    "river_level_warning_m": 3.5,
+    "river_level_critical_m": 4.38
   },
   "ext_c0_r10_c43": {
     "zone_id": "ext_c0_r10_c43",
@@ -1573,11 +1573,11 @@
     "zone_id": "ext_c0_r11_c42",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 31.6,
-    "rainfall_6h_warning_mm": 51.5,
-    "rainfall_6h_critical_mm": 94.4,
-    "river_level_warning_m": 3.62,
-    "river_level_critical_m": 4.53
+    "vulnerability_score": 34.4,
+    "rainfall_6h_warning_mm": 50.7,
+    "rainfall_6h_critical_mm": 93.0,
+    "river_level_warning_m": 3.59,
+    "river_level_critical_m": 4.48
   },
   "ext_c0_r11_c43": {
     "zone_id": "ext_c0_r11_c43",
@@ -1693,11 +1693,11 @@
     "zone_id": "ext_c0_r11_c54",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 48.9,
-    "rainfall_6h_warning_mm": 46.8,
-    "rainfall_6h_critical_mm": 85.8,
-    "river_level_warning_m": 3.41,
-    "river_level_critical_m": 4.27
+    "vulnerability_score": 53.1,
+    "rainfall_6h_warning_mm": 45.7,
+    "rainfall_6h_critical_mm": 83.7,
+    "river_level_warning_m": 3.36,
+    "river_level_critical_m": 4.2
   },
   "ext_c0_r11_c55": {
     "zone_id": "ext_c0_r11_c55",
@@ -1723,11 +1723,11 @@
     "zone_id": "ext_c0_r11_c57",
     "assembly": "Ablekuma West Municipal",
     "cluster": 0,
-    "vulnerability_score": 39.0,
-    "rainfall_6h_warning_mm": 49.5,
-    "rainfall_6h_critical_mm": 90.7,
-    "river_level_warning_m": 3.53,
-    "river_level_critical_m": 4.42
+    "vulnerability_score": 43.2,
+    "rainfall_6h_warning_mm": 48.3,
+    "rainfall_6h_critical_mm": 88.6,
+    "river_level_warning_m": 3.48,
+    "river_level_critical_m": 4.35
   },
   "ext_c0_r11_c58": {
     "zone_id": "ext_c0_r11_c58",
@@ -1943,11 +1943,11 @@
     "zone_id": "ext_c0_r12_c43",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 44.4,
-    "rainfall_6h_warning_mm": 48.0,
-    "rainfall_6h_critical_mm": 88.0,
-    "river_level_warning_m": 3.47,
-    "river_level_critical_m": 4.33
+    "vulnerability_score": 45.8,
+    "rainfall_6h_warning_mm": 47.6,
+    "rainfall_6h_critical_mm": 87.3,
+    "river_level_warning_m": 3.45,
+    "river_level_critical_m": 4.31
   },
   "ext_c0_r12_c44": {
     "zone_id": "ext_c0_r12_c44",
@@ -2063,51 +2063,51 @@
     "zone_id": "ext_c0_r12_c55",
     "assembly": "Ablekuma West Municipal",
     "cluster": 0,
-    "vulnerability_score": 51.4,
-    "rainfall_6h_warning_mm": 46.1,
-    "rainfall_6h_critical_mm": 84.6,
-    "river_level_warning_m": 3.38,
-    "river_level_critical_m": 4.23
+    "vulnerability_score": 55.6,
+    "rainfall_6h_warning_mm": 45.0,
+    "rainfall_6h_critical_mm": 82.5,
+    "river_level_warning_m": 3.33,
+    "river_level_critical_m": 4.17
   },
   "ext_c0_r12_c56": {
     "zone_id": "ext_c0_r12_c56",
     "assembly": "Ablekuma West Municipal",
     "cluster": 0,
-    "vulnerability_score": 38.1,
-    "rainfall_6h_warning_mm": 49.7,
-    "rainfall_6h_critical_mm": 91.1,
-    "river_level_warning_m": 3.54,
-    "river_level_critical_m": 4.43
+    "vulnerability_score": 40.9,
+    "rainfall_6h_warning_mm": 49.0,
+    "rainfall_6h_critical_mm": 89.8,
+    "river_level_warning_m": 3.51,
+    "river_level_critical_m": 4.39
   },
   "ext_c0_r12_c57": {
     "zone_id": "ext_c0_r12_c57",
     "assembly": "Ablekuma West Municipal",
     "cluster": 0,
-    "vulnerability_score": 34.1,
-    "rainfall_6h_warning_mm": 50.8,
-    "rainfall_6h_critical_mm": 93.1,
-    "river_level_warning_m": 3.59,
-    "river_level_critical_m": 4.49
+    "vulnerability_score": 36.9,
+    "rainfall_6h_warning_mm": 50.0,
+    "rainfall_6h_critical_mm": 91.7,
+    "river_level_warning_m": 3.56,
+    "river_level_critical_m": 4.45
   },
   "ext_c0_r12_c58": {
     "zone_id": "ext_c0_r12_c58",
     "assembly": "Ablekuma West Municipal",
     "cluster": 0,
-    "vulnerability_score": 37.2,
-    "rainfall_6h_warning_mm": 50.0,
-    "rainfall_6h_critical_mm": 91.6,
-    "river_level_warning_m": 3.55,
-    "river_level_critical_m": 4.44
+    "vulnerability_score": 41.4,
+    "rainfall_6h_warning_mm": 48.8,
+    "rainfall_6h_critical_mm": 89.5,
+    "river_level_warning_m": 3.5,
+    "river_level_critical_m": 4.38
   },
   "ext_c0_r12_c59": {
     "zone_id": "ext_c0_r12_c59",
     "assembly": "Ablekuma West Municipal",
     "cluster": 0,
-    "vulnerability_score": 38.0,
-    "rainfall_6h_warning_mm": 49.7,
-    "rainfall_6h_critical_mm": 91.2,
-    "river_level_warning_m": 3.54,
-    "river_level_critical_m": 4.43
+    "vulnerability_score": 40.8,
+    "rainfall_6h_warning_mm": 49.0,
+    "rainfall_6h_critical_mm": 89.8,
+    "river_level_warning_m": 3.51,
+    "river_level_critical_m": 4.39
   },
   "ext_c0_r12_c60": {
     "zone_id": "ext_c0_r12_c60",
@@ -2353,11 +2353,11 @@
     "zone_id": "ext_c0_r13_c43",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 34.3,
-    "rainfall_6h_warning_mm": 50.7,
-    "rainfall_6h_critical_mm": 93.0,
-    "river_level_warning_m": 3.59,
-    "river_level_critical_m": 4.49
+    "vulnerability_score": 35.7,
+    "rainfall_6h_warning_mm": 50.4,
+    "rainfall_6h_critical_mm": 92.3,
+    "river_level_warning_m": 3.57,
+    "river_level_critical_m": 4.46
   },
   "ext_c0_r13_c44": {
     "zone_id": "ext_c0_r13_c44",
@@ -2463,11 +2463,11 @@
     "zone_id": "ext_c0_r13_c54",
     "assembly": "Ablekuma West Municipal",
     "cluster": 0,
-    "vulnerability_score": 47.2,
-    "rainfall_6h_warning_mm": 47.3,
-    "rainfall_6h_critical_mm": 86.6,
-    "river_level_warning_m": 3.43,
-    "river_level_critical_m": 4.29
+    "vulnerability_score": 52.8,
+    "rainfall_6h_warning_mm": 45.7,
+    "rainfall_6h_critical_mm": 83.9,
+    "river_level_warning_m": 3.37,
+    "river_level_critical_m": 4.21
   },
   "ext_c0_r13_c55": {
     "zone_id": "ext_c0_r13_c55",
@@ -2503,21 +2503,21 @@
     "zone_id": "ext_c0_r13_c58",
     "assembly": "Ablekuma West Municipal",
     "cluster": 0,
-    "vulnerability_score": 20.8,
-    "rainfall_6h_warning_mm": 54.4,
-    "rainfall_6h_critical_mm": 99.7,
-    "river_level_warning_m": 3.75,
-    "river_level_critical_m": 4.69
+    "vulnerability_score": 22.2,
+    "rainfall_6h_warning_mm": 54.0,
+    "rainfall_6h_critical_mm": 99.0,
+    "river_level_warning_m": 3.73,
+    "river_level_critical_m": 4.67
   },
   "ext_c0_r13_c59": {
     "zone_id": "ext_c0_r13_c59",
     "assembly": "Ablekuma West Municipal",
     "cluster": 0,
-    "vulnerability_score": 36.8,
-    "rainfall_6h_warning_mm": 50.1,
-    "rainfall_6h_critical_mm": 91.8,
-    "river_level_warning_m": 3.56,
-    "river_level_critical_m": 4.45
+    "vulnerability_score": 43.8,
+    "rainfall_6h_warning_mm": 48.2,
+    "rainfall_6h_critical_mm": 88.3,
+    "river_level_warning_m": 3.47,
+    "river_level_critical_m": 4.34
   },
   "ext_c0_r13_c60": {
     "zone_id": "ext_c0_r13_c60",
@@ -2573,21 +2573,21 @@
     "zone_id": "ext_c0_r13_c65",
     "assembly": "Ablekuma West Municipal",
     "cluster": 0,
-    "vulnerability_score": 24.7,
-    "rainfall_6h_warning_mm": 53.3,
-    "rainfall_6h_critical_mm": 97.8,
-    "river_level_warning_m": 3.7,
-    "river_level_critical_m": 4.63
+    "vulnerability_score": 26.1,
+    "rainfall_6h_warning_mm": 53.0,
+    "rainfall_6h_critical_mm": 97.1,
+    "river_level_warning_m": 3.69,
+    "river_level_critical_m": 4.61
   },
   "ext_c0_r13_c66": {
     "zone_id": "ext_c0_r13_c66",
     "assembly": "Ablekuma West Municipal",
     "cluster": 0,
-    "vulnerability_score": 38.5,
-    "rainfall_6h_warning_mm": 49.6,
-    "rainfall_6h_critical_mm": 90.9,
-    "river_level_warning_m": 3.54,
-    "river_level_critical_m": 4.42
+    "vulnerability_score": 39.9,
+    "rainfall_6h_warning_mm": 49.2,
+    "rainfall_6h_critical_mm": 90.2,
+    "river_level_warning_m": 3.52,
+    "river_level_critical_m": 4.4
   },
   "ext_c0_r13_c67": {
     "zone_id": "ext_c0_r13_c67",
@@ -2803,11 +2803,11 @@
     "zone_id": "ext_c0_r14_c43",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 27.9,
-    "rainfall_6h_warning_mm": 52.5,
-    "rainfall_6h_critical_mm": 96.2,
-    "river_level_warning_m": 3.67,
-    "river_level_critical_m": 4.58
+    "vulnerability_score": 33.5,
+    "rainfall_6h_warning_mm": 51.0,
+    "rainfall_6h_critical_mm": 93.4,
+    "river_level_warning_m": 3.6,
+    "river_level_critical_m": 4.5
   },
   "ext_c0_r14_c44": {
     "zone_id": "ext_c0_r14_c44",
@@ -2913,11 +2913,11 @@
     "zone_id": "ext_c0_r14_c54",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 47.6,
-    "rainfall_6h_warning_mm": 47.1,
-    "rainfall_6h_critical_mm": 86.4,
-    "river_level_warning_m": 3.43,
-    "river_level_critical_m": 4.29
+    "vulnerability_score": 54.6,
+    "rainfall_6h_warning_mm": 45.3,
+    "rainfall_6h_critical_mm": 83.0,
+    "river_level_warning_m": 3.34,
+    "river_level_critical_m": 4.18
   },
   "ext_c0_r14_c55": {
     "zone_id": "ext_c0_r14_c55",
@@ -3023,21 +3023,21 @@
     "zone_id": "ext_c0_r14_c65",
     "assembly": "Ablekuma West Municipal",
     "cluster": 0,
-    "vulnerability_score": 26.2,
-    "rainfall_6h_warning_mm": 52.9,
-    "rainfall_6h_critical_mm": 97.0,
-    "river_level_warning_m": 3.69,
-    "river_level_critical_m": 4.61
+    "vulnerability_score": 29.0,
+    "rainfall_6h_warning_mm": 52.2,
+    "rainfall_6h_critical_mm": 95.6,
+    "river_level_warning_m": 3.65,
+    "river_level_critical_m": 4.57
   },
   "ext_c0_r14_c66": {
     "zone_id": "ext_c0_r14_c66",
     "assembly": "Ablekuma West Municipal",
     "cluster": 0,
-    "vulnerability_score": 47.1,
-    "rainfall_6h_warning_mm": 47.3,
-    "rainfall_6h_critical_mm": 86.7,
-    "river_level_warning_m": 3.43,
-    "river_level_critical_m": 4.29
+    "vulnerability_score": 48.5,
+    "rainfall_6h_warning_mm": 46.9,
+    "rainfall_6h_critical_mm": 86.0,
+    "river_level_warning_m": 3.42,
+    "river_level_critical_m": 4.27
   },
   "ext_c0_r14_c67": {
     "zone_id": "ext_c0_r14_c67",
@@ -3053,11 +3053,11 @@
     "zone_id": "ext_c0_r14_c68",
     "assembly": "Accra Metropolis",
     "cluster": 0,
-    "vulnerability_score": 28.3,
-    "rainfall_6h_warning_mm": 52.4,
-    "rainfall_6h_critical_mm": 96.0,
-    "river_level_warning_m": 3.66,
-    "river_level_critical_m": 4.58
+    "vulnerability_score": 29.7,
+    "rainfall_6h_warning_mm": 52.0,
+    "rainfall_6h_critical_mm": 95.3,
+    "river_level_warning_m": 3.64,
+    "river_level_critical_m": 4.55
   },
   "ext_c0_r15_c23": {
     "zone_id": "ext_c0_r15_c23",
@@ -3273,11 +3273,11 @@
     "zone_id": "ext_c0_r15_c44",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 28.6,
-    "rainfall_6h_warning_mm": 52.3,
-    "rainfall_6h_critical_mm": 95.8,
-    "river_level_warning_m": 3.66,
-    "river_level_critical_m": 4.57
+    "vulnerability_score": 30.0,
+    "rainfall_6h_warning_mm": 51.9,
+    "rainfall_6h_critical_mm": 95.2,
+    "river_level_warning_m": 3.64,
+    "river_level_critical_m": 4.55
   },
   "ext_c0_r15_c45": {
     "zone_id": "ext_c0_r15_c45",
@@ -3383,11 +3383,11 @@
     "zone_id": "ext_c0_r15_c55",
     "assembly": "Ablekuma West Municipal",
     "cluster": 0,
-    "vulnerability_score": 29.4,
-    "rainfall_6h_warning_mm": 52.1,
-    "rainfall_6h_critical_mm": 95.4,
-    "river_level_warning_m": 3.65,
-    "river_level_critical_m": 4.56
+    "vulnerability_score": 32.2,
+    "rainfall_6h_warning_mm": 51.3,
+    "rainfall_6h_critical_mm": 94.1,
+    "river_level_warning_m": 3.61,
+    "river_level_critical_m": 4.52
   },
   "ext_c0_r15_c56": {
     "zone_id": "ext_c0_r15_c56",
@@ -3483,31 +3483,31 @@
     "zone_id": "ext_c0_r15_c65",
     "assembly": "Ablekuma West Municipal",
     "cluster": 0,
-    "vulnerability_score": 20.5,
-    "rainfall_6h_warning_mm": 54.5,
-    "rainfall_6h_critical_mm": 99.9,
-    "river_level_warning_m": 3.75,
-    "river_level_critical_m": 4.69
+    "vulnerability_score": 23.3,
+    "rainfall_6h_warning_mm": 53.7,
+    "rainfall_6h_critical_mm": 98.5,
+    "river_level_warning_m": 3.72,
+    "river_level_critical_m": 4.65
   },
   "ext_c0_r15_c66": {
     "zone_id": "ext_c0_r15_c66",
     "assembly": "Ablekuma West Municipal",
     "cluster": 0,
-    "vulnerability_score": 42.7,
-    "rainfall_6h_warning_mm": 48.5,
-    "rainfall_6h_critical_mm": 88.9,
-    "river_level_warning_m": 3.49,
-    "river_level_critical_m": 4.36
+    "vulnerability_score": 45.5,
+    "rainfall_6h_warning_mm": 47.7,
+    "rainfall_6h_critical_mm": 87.5,
+    "river_level_warning_m": 3.45,
+    "river_level_critical_m": 4.32
   },
   "ext_c0_r15_c67": {
     "zone_id": "ext_c0_r15_c67",
     "assembly": "Accra Metropolis",
     "cluster": 0,
-    "vulnerability_score": 27.0,
-    "rainfall_6h_warning_mm": 52.7,
-    "rainfall_6h_critical_mm": 96.6,
-    "river_level_warning_m": 3.68,
-    "river_level_critical_m": 4.6
+    "vulnerability_score": 31.2,
+    "rainfall_6h_warning_mm": 51.6,
+    "rainfall_6h_critical_mm": 94.6,
+    "river_level_warning_m": 3.63,
+    "river_level_critical_m": 4.53
   },
   "ext_c0_r15_c68": {
     "zone_id": "ext_c0_r15_c68",
@@ -3523,11 +3523,11 @@
     "zone_id": "ext_c0_r15_c69",
     "assembly": "Accra Metropolis",
     "cluster": 0,
-    "vulnerability_score": 24.4,
-    "rainfall_6h_warning_mm": 53.4,
-    "rainfall_6h_critical_mm": 97.9,
-    "river_level_warning_m": 3.71,
-    "river_level_critical_m": 4.63
+    "vulnerability_score": 25.8,
+    "rainfall_6h_warning_mm": 53.0,
+    "rainfall_6h_critical_mm": 97.2,
+    "river_level_warning_m": 3.69,
+    "river_level_critical_m": 4.61
   },
   "ext_c0_r16_c23": {
     "zone_id": "ext_c0_r16_c23",
@@ -3733,11 +3733,11 @@
     "zone_id": "ext_c0_r16_c43",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 27.0,
-    "rainfall_6h_warning_mm": 52.7,
-    "rainfall_6h_critical_mm": 96.6,
-    "river_level_warning_m": 3.68,
-    "river_level_critical_m": 4.6
+    "vulnerability_score": 35.4,
+    "rainfall_6h_warning_mm": 50.4,
+    "rainfall_6h_critical_mm": 92.5,
+    "river_level_warning_m": 3.58,
+    "river_level_critical_m": 4.47
   },
   "ext_c0_r16_c44": {
     "zone_id": "ext_c0_r16_c44",
@@ -3853,11 +3853,11 @@
     "zone_id": "ext_c0_r16_c55",
     "assembly": "Ablekuma West Municipal",
     "cluster": 0,
-    "vulnerability_score": 31.5,
-    "rainfall_6h_warning_mm": 51.5,
-    "rainfall_6h_critical_mm": 94.4,
-    "river_level_warning_m": 3.62,
-    "river_level_critical_m": 4.53
+    "vulnerability_score": 35.7,
+    "rainfall_6h_warning_mm": 50.4,
+    "rainfall_6h_critical_mm": 92.3,
+    "river_level_warning_m": 3.57,
+    "river_level_critical_m": 4.46
   },
   "ext_c0_r16_c56": {
     "zone_id": "ext_c0_r16_c56",
@@ -3953,21 +3953,21 @@
     "zone_id": "ext_c0_r16_c65",
     "assembly": "Ablekuma Central Municipal",
     "cluster": 0,
-    "vulnerability_score": 39.0,
-    "rainfall_6h_warning_mm": 49.5,
-    "rainfall_6h_critical_mm": 90.7,
-    "river_level_warning_m": 3.53,
-    "river_level_critical_m": 4.42
+    "vulnerability_score": 41.8,
+    "rainfall_6h_warning_mm": 48.7,
+    "rainfall_6h_critical_mm": 89.3,
+    "river_level_warning_m": 3.5,
+    "river_level_critical_m": 4.37
   },
   "ext_c0_r16_c66": {
     "zone_id": "ext_c0_r16_c66",
     "assembly": "Accra Metropolis",
     "cluster": 0,
-    "vulnerability_score": 38.2,
-    "rainfall_6h_warning_mm": 49.7,
-    "rainfall_6h_critical_mm": 91.1,
-    "river_level_warning_m": 3.54,
-    "river_level_critical_m": 4.43
+    "vulnerability_score": 39.6,
+    "rainfall_6h_warning_mm": 49.3,
+    "rainfall_6h_critical_mm": 90.4,
+    "river_level_warning_m": 3.52,
+    "river_level_critical_m": 4.41
   },
   "ext_c0_r16_c67": {
     "zone_id": "ext_c0_r16_c67",
@@ -4013,11 +4013,11 @@
     "zone_id": "ext_c0_r16_c71",
     "assembly": "Accra Metropolis",
     "cluster": 0,
-    "vulnerability_score": 27.5,
-    "rainfall_6h_warning_mm": 52.6,
-    "rainfall_6h_critical_mm": 96.4,
-    "river_level_warning_m": 3.67,
-    "river_level_critical_m": 4.59
+    "vulnerability_score": 26.1,
+    "rainfall_6h_warning_mm": 53.0,
+    "rainfall_6h_critical_mm": 97.1,
+    "river_level_warning_m": 3.69,
+    "river_level_critical_m": 4.61
   },
   "ext_c0_r16_c72": {
     "zone_id": "ext_c0_r16_c72",
@@ -4233,51 +4233,51 @@
     "zone_id": "ext_c0_r17_c42",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 20.5,
-    "rainfall_6h_warning_mm": 54.5,
-    "rainfall_6h_critical_mm": 99.9,
-    "river_level_warning_m": 3.75,
-    "river_level_critical_m": 4.69
+    "vulnerability_score": 23.2,
+    "rainfall_6h_warning_mm": 53.7,
+    "rainfall_6h_critical_mm": 98.5,
+    "river_level_warning_m": 3.72,
+    "river_level_critical_m": 4.65
   },
   "ext_c0_r17_c43": {
     "zone_id": "ext_c0_r17_c43",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 21.3,
-    "rainfall_6h_warning_mm": 54.2,
-    "rainfall_6h_critical_mm": 99.5,
-    "river_level_warning_m": 3.74,
-    "river_level_critical_m": 4.68
+    "vulnerability_score": 35.3,
+    "rainfall_6h_warning_mm": 50.5,
+    "rainfall_6h_critical_mm": 92.5,
+    "river_level_warning_m": 3.58,
+    "river_level_critical_m": 4.47
   },
   "ext_c0_r17_c44": {
     "zone_id": "ext_c0_r17_c44",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 28.9,
-    "rainfall_6h_warning_mm": 52.2,
-    "rainfall_6h_critical_mm": 95.7,
-    "river_level_warning_m": 3.65,
-    "river_level_critical_m": 4.57
+    "vulnerability_score": 51.3,
+    "rainfall_6h_warning_mm": 46.1,
+    "rainfall_6h_critical_mm": 84.6,
+    "river_level_warning_m": 3.38,
+    "river_level_critical_m": 4.23
   },
   "ext_c0_r17_c45": {
     "zone_id": "ext_c0_r17_c45",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 43.0,
-    "rainfall_6h_warning_mm": 48.4,
-    "rainfall_6h_critical_mm": 88.7,
-    "river_level_warning_m": 3.48,
-    "river_level_critical_m": 4.36
+    "vulnerability_score": 47.2,
+    "rainfall_6h_warning_mm": 47.3,
+    "rainfall_6h_critical_mm": 86.6,
+    "river_level_warning_m": 3.43,
+    "river_level_critical_m": 4.29
   },
   "ext_c0_r17_c46": {
     "zone_id": "ext_c0_r17_c46",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 50.4,
-    "rainfall_6h_warning_mm": 46.4,
-    "rainfall_6h_critical_mm": 85.1,
-    "river_level_warning_m": 3.4,
-    "river_level_critical_m": 4.24
+    "vulnerability_score": 56.0,
+    "rainfall_6h_warning_mm": 44.9,
+    "rainfall_6h_critical_mm": 82.3,
+    "river_level_warning_m": 3.33,
+    "river_level_critical_m": 4.16
   },
   "ext_c0_r17_c47": {
     "zone_id": "ext_c0_r17_c47",
@@ -4343,21 +4343,21 @@
     "zone_id": "ext_c0_r17_c53",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 35.4,
-    "rainfall_6h_warning_mm": 50.4,
-    "rainfall_6h_critical_mm": 92.5,
-    "river_level_warning_m": 3.58,
-    "river_level_critical_m": 4.47
+    "vulnerability_score": 38.2,
+    "rainfall_6h_warning_mm": 49.7,
+    "rainfall_6h_critical_mm": 91.1,
+    "river_level_warning_m": 3.54,
+    "river_level_critical_m": 4.43
   },
   "ext_c0_r17_c54": {
     "zone_id": "ext_c0_r17_c54",
     "assembly": "Ablekuma West Municipal",
     "cluster": 0,
-    "vulnerability_score": 42.8,
-    "rainfall_6h_warning_mm": 48.4,
-    "rainfall_6h_critical_mm": 88.8,
-    "river_level_warning_m": 3.49,
-    "river_level_critical_m": 4.36
+    "vulnerability_score": 47.0,
+    "rainfall_6h_warning_mm": 47.3,
+    "rainfall_6h_critical_mm": 86.7,
+    "river_level_warning_m": 3.44,
+    "river_level_critical_m": 4.29
   },
   "ext_c0_r17_c55": {
     "zone_id": "ext_c0_r17_c55",
@@ -4453,11 +4453,11 @@
     "zone_id": "ext_c0_r17_c64",
     "assembly": "Ablekuma Central Municipal",
     "cluster": 0,
-    "vulnerability_score": 24.0,
-    "rainfall_6h_warning_mm": 53.5,
-    "rainfall_6h_critical_mm": 98.1,
-    "river_level_warning_m": 3.71,
-    "river_level_critical_m": 4.64
+    "vulnerability_score": 25.4,
+    "rainfall_6h_warning_mm": 53.1,
+    "rainfall_6h_critical_mm": 97.4,
+    "river_level_warning_m": 3.7,
+    "river_level_critical_m": 4.62
   },
   "ext_c0_r17_c65": {
     "zone_id": "ext_c0_r17_c65",
@@ -4473,21 +4473,21 @@
     "zone_id": "ext_c0_r17_c66",
     "assembly": "Accra Metropolis",
     "cluster": 0,
-    "vulnerability_score": 33.8,
-    "rainfall_6h_warning_mm": 50.9,
-    "rainfall_6h_critical_mm": 93.3,
-    "river_level_warning_m": 3.59,
-    "river_level_critical_m": 4.49
+    "vulnerability_score": 46.4,
+    "rainfall_6h_warning_mm": 47.5,
+    "rainfall_6h_critical_mm": 87.0,
+    "river_level_warning_m": 3.44,
+    "river_level_critical_m": 4.3
   },
   "ext_c0_r17_c67": {
     "zone_id": "ext_c0_r17_c67",
     "assembly": "Accra Metropolis",
     "cluster": 0,
-    "vulnerability_score": 37.1,
-    "rainfall_6h_warning_mm": 50.0,
-    "rainfall_6h_critical_mm": 91.6,
-    "river_level_warning_m": 3.55,
-    "river_level_critical_m": 4.44
+    "vulnerability_score": 51.1,
+    "rainfall_6h_warning_mm": 46.2,
+    "rainfall_6h_critical_mm": 84.7,
+    "river_level_warning_m": 3.39,
+    "river_level_critical_m": 4.23
   },
   "ext_c0_r17_c68": {
     "zone_id": "ext_c0_r17_c68",
@@ -4553,11 +4553,11 @@
     "zone_id": "ext_c0_r17_c74",
     "assembly": "Korle Klottey Municipal",
     "cluster": 0,
-    "vulnerability_score": 21.0,
-    "rainfall_6h_warning_mm": 54.3,
-    "rainfall_6h_critical_mm": 99.6,
-    "river_level_warning_m": 3.75,
-    "river_level_critical_m": 4.69
+    "vulnerability_score": 35.0,
+    "rainfall_6h_warning_mm": 50.6,
+    "rainfall_6h_critical_mm": 92.7,
+    "river_level_warning_m": 3.58,
+    "river_level_critical_m": 4.47
   },
   "ext_c0_r17_c75": {
     "zone_id": "ext_c0_r17_c75",
@@ -4753,41 +4753,41 @@
     "zone_id": "ext_c0_r18_c41",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 19.9,
-    "rainfall_6h_warning_mm": 54.6,
-    "rainfall_6h_critical_mm": 100.1,
-    "river_level_warning_m": 3.76,
-    "river_level_critical_m": 4.7
+    "vulnerability_score": 23.4,
+    "rainfall_6h_warning_mm": 53.7,
+    "rainfall_6h_critical_mm": 98.4,
+    "river_level_warning_m": 3.72,
+    "river_level_critical_m": 4.65
   },
   "ext_c0_r18_c42": {
     "zone_id": "ext_c0_r18_c42",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 20.3,
-    "rainfall_6h_warning_mm": 54.5,
-    "rainfall_6h_critical_mm": 100.0,
-    "river_level_warning_m": 3.76,
-    "river_level_critical_m": 4.7
+    "vulnerability_score": 27.3,
+    "rainfall_6h_warning_mm": 52.6,
+    "rainfall_6h_critical_mm": 96.5,
+    "river_level_warning_m": 3.67,
+    "river_level_critical_m": 4.59
   },
   "ext_c0_r18_c43": {
     "zone_id": "ext_c0_r18_c43",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 23.2,
-    "rainfall_6h_warning_mm": 53.7,
-    "rainfall_6h_critical_mm": 98.5,
-    "river_level_warning_m": 3.72,
-    "river_level_critical_m": 4.65
+    "vulnerability_score": 24.6,
+    "rainfall_6h_warning_mm": 53.4,
+    "rainfall_6h_critical_mm": 97.8,
+    "river_level_warning_m": 3.7,
+    "river_level_critical_m": 4.63
   },
   "ext_c0_r18_c44": {
     "zone_id": "ext_c0_r18_c44",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 30.9,
-    "rainfall_6h_warning_mm": 51.7,
-    "rainfall_6h_critical_mm": 94.7,
-    "river_level_warning_m": 3.63,
-    "river_level_critical_m": 4.54
+    "vulnerability_score": 53.3,
+    "rainfall_6h_warning_mm": 45.6,
+    "rainfall_6h_critical_mm": 83.6,
+    "river_level_warning_m": 3.36,
+    "river_level_critical_m": 4.2
   },
   "ext_c0_r18_c45": {
     "zone_id": "ext_c0_r18_c45",
@@ -4803,21 +4803,21 @@
     "zone_id": "ext_c0_r18_c46",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 40.3,
-    "rainfall_6h_warning_mm": 49.1,
-    "rainfall_6h_critical_mm": 90.1,
-    "river_level_warning_m": 3.52,
-    "river_level_critical_m": 4.4
+    "vulnerability_score": 54.3,
+    "rainfall_6h_warning_mm": 45.3,
+    "rainfall_6h_critical_mm": 83.1,
+    "river_level_warning_m": 3.35,
+    "river_level_critical_m": 4.19
   },
   "ext_c0_r18_c47": {
     "zone_id": "ext_c0_r18_c47",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 53.6,
-    "rainfall_6h_warning_mm": 45.5,
-    "rainfall_6h_critical_mm": 83.5,
-    "river_level_warning_m": 3.36,
-    "river_level_critical_m": 4.2
+    "vulnerability_score": 55.0,
+    "rainfall_6h_warning_mm": 45.1,
+    "rainfall_6h_critical_mm": 82.8,
+    "river_level_warning_m": 3.34,
+    "river_level_critical_m": 4.17
   },
   "ext_c0_r18_c48": {
     "zone_id": "ext_c0_r18_c48",
@@ -4873,21 +4873,21 @@
     "zone_id": "ext_c0_r18_c53",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 40.6,
-    "rainfall_6h_warning_mm": 49.0,
-    "rainfall_6h_critical_mm": 89.9,
-    "river_level_warning_m": 3.51,
-    "river_level_critical_m": 4.39
+    "vulnerability_score": 44.8,
+    "rainfall_6h_warning_mm": 47.9,
+    "rainfall_6h_critical_mm": 87.8,
+    "river_level_warning_m": 3.46,
+    "river_level_critical_m": 4.33
   },
   "ext_c0_r18_c54": {
     "zone_id": "ext_c0_r18_c54",
     "assembly": "Ablekuma West Municipal",
     "cluster": 0,
-    "vulnerability_score": 34.3,
-    "rainfall_6h_warning_mm": 50.7,
-    "rainfall_6h_critical_mm": 93.0,
-    "river_level_warning_m": 3.59,
-    "river_level_critical_m": 4.49
+    "vulnerability_score": 35.7,
+    "rainfall_6h_warning_mm": 50.4,
+    "rainfall_6h_critical_mm": 92.3,
+    "river_level_warning_m": 3.57,
+    "river_level_critical_m": 4.46
   },
   "ext_c0_r18_c55": {
     "zone_id": "ext_c0_r18_c55",
@@ -4973,51 +4973,51 @@
     "zone_id": "ext_c0_r18_c63",
     "assembly": "Ablekuma Central Municipal",
     "cluster": 0,
-    "vulnerability_score": 26.3,
-    "rainfall_6h_warning_mm": 52.9,
-    "rainfall_6h_critical_mm": 97.0,
-    "river_level_warning_m": 3.68,
-    "river_level_critical_m": 4.61
+    "vulnerability_score": 29.1,
+    "rainfall_6h_warning_mm": 52.1,
+    "rainfall_6h_critical_mm": 95.6,
+    "river_level_warning_m": 3.65,
+    "river_level_critical_m": 4.56
   },
   "ext_c0_r18_c64": {
     "zone_id": "ext_c0_r18_c64",
     "assembly": "Ablekuma Central Municipal",
     "cluster": 0,
-    "vulnerability_score": 38.9,
-    "rainfall_6h_warning_mm": 49.5,
-    "rainfall_6h_critical_mm": 90.7,
-    "river_level_warning_m": 3.53,
-    "river_level_critical_m": 4.42
+    "vulnerability_score": 40.3,
+    "rainfall_6h_warning_mm": 49.1,
+    "rainfall_6h_critical_mm": 90.1,
+    "river_level_warning_m": 3.52,
+    "river_level_critical_m": 4.4
   },
   "ext_c0_r18_c65": {
     "zone_id": "ext_c0_r18_c65",
     "assembly": "Ablekuma Central Municipal",
     "cluster": 0,
-    "vulnerability_score": 49.9,
-    "rainfall_6h_warning_mm": 46.5,
-    "rainfall_6h_critical_mm": 85.3,
-    "river_level_warning_m": 3.4,
-    "river_level_critical_m": 4.25
+    "vulnerability_score": 52.7,
+    "rainfall_6h_warning_mm": 45.8,
+    "rainfall_6h_critical_mm": 83.9,
+    "river_level_warning_m": 3.37,
+    "river_level_critical_m": 4.21
   },
   "ext_c0_r18_c66": {
     "zone_id": "ext_c0_r18_c66",
     "assembly": "Accra Metropolis",
     "cluster": 0,
-    "vulnerability_score": 29.6,
-    "rainfall_6h_warning_mm": 52.0,
-    "rainfall_6h_critical_mm": 95.3,
-    "river_level_warning_m": 3.64,
-    "river_level_critical_m": 4.56
+    "vulnerability_score": 54.8,
+    "rainfall_6h_warning_mm": 45.2,
+    "rainfall_6h_critical_mm": 82.9,
+    "river_level_warning_m": 3.34,
+    "river_level_critical_m": 4.18
   },
   "ext_c0_r18_c67": {
     "zone_id": "ext_c0_r18_c67",
     "assembly": "Accra Metropolis",
     "cluster": 0,
-    "vulnerability_score": 33.1,
-    "rainfall_6h_warning_mm": 51.1,
-    "rainfall_6h_critical_mm": 93.6,
-    "river_level_warning_m": 3.6,
-    "river_level_critical_m": 4.5
+    "vulnerability_score": 35.9,
+    "rainfall_6h_warning_mm": 50.3,
+    "rainfall_6h_critical_mm": 92.2,
+    "river_level_warning_m": 3.57,
+    "river_level_critical_m": 4.46
   },
   "ext_c0_r18_c68": {
     "zone_id": "ext_c0_r18_c68",
@@ -5103,11 +5103,11 @@
     "zone_id": "ext_c0_r18_c76",
     "assembly": "Korle Klottey Municipal",
     "cluster": 0,
-    "vulnerability_score": 26.3,
-    "rainfall_6h_warning_mm": 52.9,
-    "rainfall_6h_critical_mm": 97.0,
-    "river_level_warning_m": 3.68,
-    "river_level_critical_m": 4.61
+    "vulnerability_score": 30.5,
+    "rainfall_6h_warning_mm": 51.8,
+    "rainfall_6h_critical_mm": 94.9,
+    "river_level_warning_m": 3.63,
+    "river_level_critical_m": 4.54
   },
   "ext_c0_r19_c24": {
     "zone_id": "ext_c0_r19_c24",
@@ -5283,101 +5283,101 @@
     "zone_id": "ext_c0_r19_c41",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 22.9,
-    "rainfall_6h_warning_mm": 53.8,
-    "rainfall_6h_critical_mm": 98.7,
-    "river_level_warning_m": 3.73,
-    "river_level_critical_m": 4.66
+    "vulnerability_score": 34.6,
+    "rainfall_6h_warning_mm": 50.7,
+    "rainfall_6h_critical_mm": 92.9,
+    "river_level_warning_m": 3.58,
+    "river_level_critical_m": 4.48
   },
   "ext_c0_r19_c42": {
     "zone_id": "ext_c0_r19_c42",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 20.6,
-    "rainfall_6h_warning_mm": 54.4,
-    "rainfall_6h_critical_mm": 99.8,
-    "river_level_warning_m": 3.75,
-    "river_level_critical_m": 4.69
+    "vulnerability_score": 24.8,
+    "rainfall_6h_warning_mm": 53.3,
+    "rainfall_6h_critical_mm": 97.7,
+    "river_level_warning_m": 3.7,
+    "river_level_critical_m": 4.63
   },
   "ext_c0_r19_c43": {
     "zone_id": "ext_c0_r19_c43",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 24.4,
-    "rainfall_6h_warning_mm": 53.4,
-    "rainfall_6h_critical_mm": 97.9,
-    "river_level_warning_m": 3.71,
-    "river_level_critical_m": 4.63
+    "vulnerability_score": 34.2,
+    "rainfall_6h_warning_mm": 50.8,
+    "rainfall_6h_critical_mm": 93.1,
+    "river_level_warning_m": 3.59,
+    "river_level_critical_m": 4.49
   },
   "ext_c0_r19_c44": {
     "zone_id": "ext_c0_r19_c44",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 28.3,
-    "rainfall_6h_warning_mm": 52.4,
-    "rainfall_6h_critical_mm": 96.0,
-    "river_level_warning_m": 3.66,
-    "river_level_critical_m": 4.58
+    "vulnerability_score": 61.9,
+    "rainfall_6h_warning_mm": 43.3,
+    "rainfall_6h_critical_mm": 79.4,
+    "river_level_warning_m": 3.26,
+    "river_level_critical_m": 4.07
   },
   "ext_c0_r19_c45": {
     "zone_id": "ext_c0_r19_c45",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 46.0,
-    "rainfall_6h_warning_mm": 47.6,
-    "rainfall_6h_critical_mm": 87.2,
-    "river_level_warning_m": 3.45,
-    "river_level_critical_m": 4.31
+    "vulnerability_score": 48.8,
+    "rainfall_6h_warning_mm": 46.8,
+    "rainfall_6h_critical_mm": 85.8,
+    "river_level_warning_m": 3.41,
+    "river_level_critical_m": 4.27
   },
   "ext_c0_r19_c46": {
     "zone_id": "ext_c0_r19_c46",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 32.1,
-    "rainfall_6h_warning_mm": 51.3,
-    "rainfall_6h_critical_mm": 94.1,
-    "river_level_warning_m": 3.61,
-    "river_level_critical_m": 4.52
+    "vulnerability_score": 46.1,
+    "rainfall_6h_warning_mm": 47.6,
+    "rainfall_6h_critical_mm": 87.2,
+    "river_level_warning_m": 3.45,
+    "river_level_critical_m": 4.31
   },
   "ext_c0_r19_c47": {
     "zone_id": "ext_c0_r19_c47",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 24.0,
-    "rainfall_6h_warning_mm": 53.5,
-    "rainfall_6h_critical_mm": 98.1,
-    "river_level_warning_m": 3.71,
-    "river_level_critical_m": 4.64
+    "vulnerability_score": 35.2,
+    "rainfall_6h_warning_mm": 50.5,
+    "rainfall_6h_critical_mm": 92.6,
+    "river_level_warning_m": 3.58,
+    "river_level_critical_m": 4.47
   },
   "ext_c0_r19_c48": {
     "zone_id": "ext_c0_r19_c48",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 25.7,
-    "rainfall_6h_warning_mm": 53.1,
-    "rainfall_6h_critical_mm": 97.3,
-    "river_level_warning_m": 3.69,
-    "river_level_critical_m": 4.61
+    "vulnerability_score": 29.9,
+    "rainfall_6h_warning_mm": 51.9,
+    "rainfall_6h_critical_mm": 95.2,
+    "river_level_warning_m": 3.64,
+    "river_level_critical_m": 4.55
   },
   "ext_c0_r19_c49": {
     "zone_id": "ext_c0_r19_c49",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 33.0,
-    "rainfall_6h_warning_mm": 51.1,
-    "rainfall_6h_critical_mm": 93.7,
-    "river_level_warning_m": 3.6,
-    "river_level_critical_m": 4.5
+    "vulnerability_score": 41.4,
+    "rainfall_6h_warning_mm": 48.8,
+    "rainfall_6h_critical_mm": 89.5,
+    "river_level_warning_m": 3.5,
+    "river_level_critical_m": 4.38
   },
   "ext_c0_r19_c50": {
     "zone_id": "ext_c0_r19_c50",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 35.4,
-    "rainfall_6h_warning_mm": 50.4,
-    "rainfall_6h_critical_mm": 92.5,
-    "river_level_warning_m": 3.58,
-    "river_level_critical_m": 4.47
+    "vulnerability_score": 41.0,
+    "rainfall_6h_warning_mm": 48.9,
+    "rainfall_6h_critical_mm": 89.7,
+    "river_level_warning_m": 3.51,
+    "river_level_critical_m": 4.38
   },
   "ext_c0_r19_c51": {
     "zone_id": "ext_c0_r19_c51",
@@ -5413,11 +5413,11 @@
     "zone_id": "ext_c0_r19_c54",
     "assembly": "Ablekuma North Municipal",
     "cluster": 0,
-    "vulnerability_score": 39.0,
-    "rainfall_6h_warning_mm": 49.5,
-    "rainfall_6h_critical_mm": 90.7,
-    "river_level_warning_m": 3.53,
-    "river_level_critical_m": 4.42
+    "vulnerability_score": 44.6,
+    "rainfall_6h_warning_mm": 48.0,
+    "rainfall_6h_critical_mm": 87.9,
+    "river_level_warning_m": 3.46,
+    "river_level_critical_m": 4.33
   },
   "ext_c0_r19_c55": {
     "zone_id": "ext_c0_r19_c55",
@@ -5503,51 +5503,51 @@
     "zone_id": "ext_c0_r19_c63",
     "assembly": "Ablekuma Central Municipal",
     "cluster": 0,
-    "vulnerability_score": 26.3,
-    "rainfall_6h_warning_mm": 52.9,
-    "rainfall_6h_critical_mm": 97.0,
-    "river_level_warning_m": 3.68,
-    "river_level_critical_m": 4.61
+    "vulnerability_score": 30.5,
+    "rainfall_6h_warning_mm": 51.8,
+    "rainfall_6h_critical_mm": 94.9,
+    "river_level_warning_m": 3.63,
+    "river_level_critical_m": 4.54
   },
   "ext_c0_r19_c64": {
     "zone_id": "ext_c0_r19_c64",
     "assembly": "Ablekuma Central Municipal",
     "cluster": 0,
-    "vulnerability_score": 35.3,
-    "rainfall_6h_warning_mm": 50.5,
-    "rainfall_6h_critical_mm": 92.5,
-    "river_level_warning_m": 3.58,
-    "river_level_critical_m": 4.47
+    "vulnerability_score": 53.5,
+    "rainfall_6h_warning_mm": 45.6,
+    "rainfall_6h_critical_mm": 83.5,
+    "river_level_warning_m": 3.36,
+    "river_level_critical_m": 4.2
   },
   "ext_c0_r19_c65": {
     "zone_id": "ext_c0_r19_c65",
     "assembly": "Ablekuma Central Municipal",
     "cluster": 0,
-    "vulnerability_score": 33.8,
-    "rainfall_6h_warning_mm": 50.9,
-    "rainfall_6h_critical_mm": 93.3,
-    "river_level_warning_m": 3.59,
-    "river_level_critical_m": 4.49
+    "vulnerability_score": 61.7,
+    "rainfall_6h_warning_mm": 43.3,
+    "rainfall_6h_critical_mm": 79.5,
+    "river_level_warning_m": 3.26,
+    "river_level_critical_m": 4.07
   },
   "ext_c0_r19_c66": {
     "zone_id": "ext_c0_r19_c66",
     "assembly": "Ablekuma Central Municipal",
     "cluster": 0,
-    "vulnerability_score": 41.7,
-    "rainfall_6h_warning_mm": 48.7,
-    "rainfall_6h_critical_mm": 89.4,
-    "river_level_warning_m": 3.5,
-    "river_level_critical_m": 4.37
+    "vulnerability_score": 58.5,
+    "rainfall_6h_warning_mm": 44.2,
+    "rainfall_6h_critical_mm": 81.0,
+    "river_level_warning_m": 3.3,
+    "river_level_critical_m": 4.12
   },
   "ext_c0_r19_c67": {
     "zone_id": "ext_c0_r19_c67",
     "assembly": "Accra Metropolis",
     "cluster": 0,
-    "vulnerability_score": 32.7,
-    "rainfall_6h_warning_mm": 51.2,
-    "rainfall_6h_critical_mm": 93.8,
-    "river_level_warning_m": 3.61,
-    "river_level_critical_m": 4.51
+    "vulnerability_score": 42.5,
+    "rainfall_6h_warning_mm": 48.5,
+    "rainfall_6h_critical_mm": 89.0,
+    "river_level_warning_m": 3.49,
+    "river_level_critical_m": 4.36
   },
   "ext_c0_r19_c68": {
     "zone_id": "ext_c0_r19_c68",
@@ -5773,71 +5773,71 @@
     "zone_id": "ext_c0_r20_c39",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 22.5,
-    "rainfall_6h_warning_mm": 53.9,
-    "rainfall_6h_critical_mm": 98.9,
-    "river_level_warning_m": 3.73,
-    "river_level_critical_m": 4.66
+    "vulnerability_score": 23.9,
+    "rainfall_6h_warning_mm": 53.5,
+    "rainfall_6h_critical_mm": 98.2,
+    "river_level_warning_m": 3.71,
+    "river_level_critical_m": 4.64
   },
   "ext_c0_r20_c40": {
     "zone_id": "ext_c0_r20_c40",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 20.9,
-    "rainfall_6h_warning_mm": 54.4,
-    "rainfall_6h_critical_mm": 99.7,
-    "river_level_warning_m": 3.75,
-    "river_level_critical_m": 4.69
+    "vulnerability_score": 22.3,
+    "rainfall_6h_warning_mm": 54.0,
+    "rainfall_6h_critical_mm": 99.0,
+    "river_level_warning_m": 3.73,
+    "river_level_critical_m": 4.67
   },
   "ext_c0_r20_c41": {
     "zone_id": "ext_c0_r20_c41",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 20.1,
-    "rainfall_6h_warning_mm": 54.6,
-    "rainfall_6h_critical_mm": 100.1,
-    "river_level_warning_m": 3.76,
-    "river_level_critical_m": 4.7
+    "vulnerability_score": 24.8,
+    "rainfall_6h_warning_mm": 53.3,
+    "rainfall_6h_critical_mm": 97.7,
+    "river_level_warning_m": 3.7,
+    "river_level_critical_m": 4.63
   },
   "ext_c0_r20_c42": {
     "zone_id": "ext_c0_r20_c42",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 21.2,
-    "rainfall_6h_warning_mm": 54.3,
-    "rainfall_6h_critical_mm": 99.5,
-    "river_level_warning_m": 3.75,
-    "river_level_critical_m": 4.68
+    "vulnerability_score": 28.2,
+    "rainfall_6h_warning_mm": 52.4,
+    "rainfall_6h_critical_mm": 96.0,
+    "river_level_warning_m": 3.66,
+    "river_level_critical_m": 4.58
   },
   "ext_c0_r20_c43": {
     "zone_id": "ext_c0_r20_c43",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 25.9,
-    "rainfall_6h_warning_mm": 53.0,
-    "rainfall_6h_critical_mm": 97.2,
-    "river_level_warning_m": 3.69,
-    "river_level_critical_m": 4.61
+    "vulnerability_score": 48.3,
+    "rainfall_6h_warning_mm": 47.0,
+    "rainfall_6h_critical_mm": 86.1,
+    "river_level_warning_m": 3.42,
+    "river_level_critical_m": 4.28
   },
   "ext_c0_r20_c44": {
     "zone_id": "ext_c0_r20_c44",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 38.3,
-    "rainfall_6h_warning_mm": 49.7,
-    "rainfall_6h_critical_mm": 91.0,
-    "river_level_warning_m": 3.54,
-    "river_level_critical_m": 4.43
+    "vulnerability_score": 53.7,
+    "rainfall_6h_warning_mm": 45.5,
+    "rainfall_6h_critical_mm": 83.4,
+    "river_level_warning_m": 3.36,
+    "river_level_critical_m": 4.19
   },
   "ext_c0_r20_c45": {
     "zone_id": "ext_c0_r20_c45",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 25.8,
-    "rainfall_6h_warning_mm": 53.0,
-    "rainfall_6h_critical_mm": 97.2,
-    "river_level_warning_m": 3.69,
-    "river_level_critical_m": 4.61
+    "vulnerability_score": 31.4,
+    "rainfall_6h_warning_mm": 51.5,
+    "rainfall_6h_critical_mm": 94.5,
+    "river_level_warning_m": 3.62,
+    "river_level_critical_m": 4.53
   },
   "ext_c0_r20_c46": {
     "zone_id": "ext_c0_r20_c46",
@@ -5883,21 +5883,21 @@
     "zone_id": "ext_c0_r20_c50",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 20.0,
-    "rainfall_6h_warning_mm": 54.6,
-    "rainfall_6h_critical_mm": 100.1,
-    "river_level_warning_m": 3.76,
-    "river_level_critical_m": 4.7
+    "vulnerability_score": 21.4,
+    "rainfall_6h_warning_mm": 54.2,
+    "rainfall_6h_critical_mm": 99.4,
+    "river_level_warning_m": 3.74,
+    "river_level_critical_m": 4.68
   },
   "ext_c0_r20_c51": {
     "zone_id": "ext_c0_r20_c51",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 39.9,
-    "rainfall_6h_warning_mm": 49.2,
-    "rainfall_6h_critical_mm": 90.2,
-    "river_level_warning_m": 3.52,
-    "river_level_critical_m": 4.4
+    "vulnerability_score": 42.7,
+    "rainfall_6h_warning_mm": 48.5,
+    "rainfall_6h_critical_mm": 88.9,
+    "river_level_warning_m": 3.49,
+    "river_level_critical_m": 4.36
   },
   "ext_c0_r20_c52": {
     "zone_id": "ext_c0_r20_c52",
@@ -5923,11 +5923,11 @@
     "zone_id": "ext_c0_r20_c54",
     "assembly": "Ablekuma North Municipal",
     "cluster": 0,
-    "vulnerability_score": 42.6,
-    "rainfall_6h_warning_mm": 48.5,
-    "rainfall_6h_critical_mm": 88.9,
-    "river_level_warning_m": 3.49,
-    "river_level_critical_m": 4.36
+    "vulnerability_score": 45.4,
+    "rainfall_6h_warning_mm": 47.7,
+    "rainfall_6h_critical_mm": 87.5,
+    "river_level_warning_m": 3.46,
+    "river_level_critical_m": 4.32
   },
   "ext_c0_r20_c55": {
     "zone_id": "ext_c0_r20_c55",
@@ -6023,41 +6023,41 @@
     "zone_id": "ext_c0_r20_c64",
     "assembly": "Ablekuma Central Municipal",
     "cluster": 0,
-    "vulnerability_score": 24.7,
-    "rainfall_6h_warning_mm": 53.3,
-    "rainfall_6h_critical_mm": 97.8,
-    "river_level_warning_m": 3.7,
-    "river_level_critical_m": 4.63
+    "vulnerability_score": 31.7,
+    "rainfall_6h_warning_mm": 51.4,
+    "rainfall_6h_critical_mm": 94.3,
+    "river_level_warning_m": 3.62,
+    "river_level_critical_m": 4.52
   },
   "ext_c0_r20_c65": {
     "zone_id": "ext_c0_r20_c65",
     "assembly": "Ablekuma Central Municipal",
     "cluster": 0,
-    "vulnerability_score": 26.3,
-    "rainfall_6h_warning_mm": 52.9,
-    "rainfall_6h_critical_mm": 97.0,
-    "river_level_warning_m": 3.68,
-    "river_level_critical_m": 4.61
+    "vulnerability_score": 58.5,
+    "rainfall_6h_warning_mm": 44.2,
+    "rainfall_6h_critical_mm": 81.0,
+    "river_level_warning_m": 3.3,
+    "river_level_critical_m": 4.12
   },
   "ext_c0_r20_c66": {
     "zone_id": "ext_c0_r20_c66",
     "assembly": "Ablekuma Central Municipal",
     "cluster": 0,
-    "vulnerability_score": 33.8,
-    "rainfall_6h_warning_mm": 50.9,
-    "rainfall_6h_critical_mm": 93.3,
-    "river_level_warning_m": 3.59,
-    "river_level_critical_m": 4.49
+    "vulnerability_score": 66.0,
+    "rainfall_6h_warning_mm": 42.2,
+    "rainfall_6h_critical_mm": 77.3,
+    "river_level_warning_m": 3.21,
+    "river_level_critical_m": 4.01
   },
   "ext_c0_r20_c67": {
     "zone_id": "ext_c0_r20_c67",
     "assembly": "Ablekuma North Municipal",
     "cluster": 0,
-    "vulnerability_score": 38.3,
-    "rainfall_6h_warning_mm": 49.7,
-    "rainfall_6h_critical_mm": 91.0,
-    "river_level_warning_m": 3.54,
-    "river_level_critical_m": 4.43
+    "vulnerability_score": 41.1,
+    "rainfall_6h_warning_mm": 48.9,
+    "rainfall_6h_critical_mm": 89.7,
+    "river_level_warning_m": 3.51,
+    "river_level_critical_m": 4.38
   },
   "ext_c0_r20_c68": {
     "zone_id": "ext_c0_r20_c68",
@@ -6273,61 +6273,61 @@
     "zone_id": "ext_c0_r21_c39",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 20.9,
-    "rainfall_6h_warning_mm": 54.4,
-    "rainfall_6h_critical_mm": 99.7,
-    "river_level_warning_m": 3.75,
-    "river_level_critical_m": 4.69
+    "vulnerability_score": 25.1,
+    "rainfall_6h_warning_mm": 53.2,
+    "rainfall_6h_critical_mm": 97.6,
+    "river_level_warning_m": 3.7,
+    "river_level_critical_m": 4.62
   },
   "ext_c0_r21_c40": {
     "zone_id": "ext_c0_r21_c40",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 24.1,
-    "rainfall_6h_warning_mm": 53.5,
-    "rainfall_6h_critical_mm": 98.1,
-    "river_level_warning_m": 3.71,
-    "river_level_critical_m": 4.64
+    "vulnerability_score": 33.9,
+    "rainfall_6h_warning_mm": 50.8,
+    "rainfall_6h_critical_mm": 93.2,
+    "river_level_warning_m": 3.59,
+    "river_level_critical_m": 4.49
   },
   "ext_c0_r21_c41": {
     "zone_id": "ext_c0_r21_c41",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 23.3,
-    "rainfall_6h_warning_mm": 53.7,
-    "rainfall_6h_critical_mm": 98.5,
-    "river_level_warning_m": 3.72,
-    "river_level_critical_m": 4.65
+    "vulnerability_score": 31.5,
+    "rainfall_6h_warning_mm": 51.5,
+    "rainfall_6h_critical_mm": 94.4,
+    "river_level_warning_m": 3.62,
+    "river_level_critical_m": 4.53
   },
   "ext_c0_r21_c42": {
     "zone_id": "ext_c0_r21_c42",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 27.0,
-    "rainfall_6h_warning_mm": 52.7,
-    "rainfall_6h_critical_mm": 96.6,
-    "river_level_warning_m": 3.68,
-    "river_level_critical_m": 4.6
+    "vulnerability_score": 35.4,
+    "rainfall_6h_warning_mm": 50.4,
+    "rainfall_6h_critical_mm": 92.5,
+    "river_level_warning_m": 3.58,
+    "river_level_critical_m": 4.47
   },
   "ext_c0_r21_c43": {
     "zone_id": "ext_c0_r21_c43",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 30.9,
-    "rainfall_6h_warning_mm": 51.7,
-    "rainfall_6h_critical_mm": 94.7,
-    "river_level_warning_m": 3.63,
-    "river_level_critical_m": 4.54
+    "vulnerability_score": 33.7,
+    "rainfall_6h_warning_mm": 50.9,
+    "rainfall_6h_critical_mm": 93.3,
+    "river_level_warning_m": 3.6,
+    "river_level_critical_m": 4.49
   },
   "ext_c0_r21_c44": {
     "zone_id": "ext_c0_r21_c44",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 25.7,
-    "rainfall_6h_warning_mm": 53.1,
-    "rainfall_6h_critical_mm": 97.3,
-    "river_level_warning_m": 3.69,
-    "river_level_critical_m": 4.61
+    "vulnerability_score": 28.5,
+    "rainfall_6h_warning_mm": 52.3,
+    "rainfall_6h_critical_mm": 95.9,
+    "river_level_warning_m": 3.66,
+    "river_level_critical_m": 4.57
   },
   "ext_c0_r21_c45": {
     "zone_id": "ext_c0_r21_c45",
@@ -6393,21 +6393,21 @@
     "zone_id": "ext_c0_r21_c51",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 33.1,
-    "rainfall_6h_warning_mm": 51.1,
-    "rainfall_6h_critical_mm": 93.6,
-    "river_level_warning_m": 3.6,
-    "river_level_critical_m": 4.5
+    "vulnerability_score": 37.4,
+    "rainfall_6h_warning_mm": 49.9,
+    "rainfall_6h_critical_mm": 91.5,
+    "river_level_warning_m": 3.55,
+    "river_level_critical_m": 4.44
   },
   "ext_c0_r21_c52": {
     "zone_id": "ext_c0_r21_c52",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 39.4,
-    "rainfall_6h_warning_mm": 49.4,
-    "rainfall_6h_critical_mm": 90.5,
-    "river_level_warning_m": 3.53,
-    "river_level_critical_m": 4.41
+    "vulnerability_score": 40.8,
+    "rainfall_6h_warning_mm": 49.0,
+    "rainfall_6h_critical_mm": 89.8,
+    "river_level_warning_m": 3.51,
+    "river_level_critical_m": 4.39
   },
   "ext_c0_r21_c53": {
     "zone_id": "ext_c0_r21_c53",
@@ -6423,11 +6423,11 @@
     "zone_id": "ext_c0_r21_c54",
     "assembly": "Ablekuma North Municipal",
     "cluster": 0,
-    "vulnerability_score": 41.1,
-    "rainfall_6h_warning_mm": 48.9,
-    "rainfall_6h_critical_mm": 89.7,
-    "river_level_warning_m": 3.51,
-    "river_level_critical_m": 4.38
+    "vulnerability_score": 43.9,
+    "rainfall_6h_warning_mm": 48.1,
+    "rainfall_6h_critical_mm": 88.3,
+    "river_level_warning_m": 3.47,
+    "river_level_critical_m": 4.34
   },
   "ext_c0_r21_c55": {
     "zone_id": "ext_c0_r21_c55",
@@ -6533,31 +6533,31 @@
     "zone_id": "ext_c0_r21_c65",
     "assembly": "Ablekuma Central Municipal",
     "cluster": 0,
-    "vulnerability_score": 14.2,
-    "rainfall_6h_warning_mm": 56.2,
-    "rainfall_6h_critical_mm": 103.0,
-    "river_level_warning_m": 3.83,
-    "river_level_critical_m": 4.79
+    "vulnerability_score": 24.0,
+    "rainfall_6h_warning_mm": 53.5,
+    "rainfall_6h_critical_mm": 98.1,
+    "river_level_warning_m": 3.71,
+    "river_level_critical_m": 4.64
   },
   "ext_c0_r21_c66": {
     "zone_id": "ext_c0_r21_c66",
     "assembly": "Ablekuma North Municipal",
     "cluster": 0,
-    "vulnerability_score": 33.0,
-    "rainfall_6h_warning_mm": 51.1,
-    "rainfall_6h_critical_mm": 93.7,
-    "river_level_warning_m": 3.6,
-    "river_level_critical_m": 4.5
+    "vulnerability_score": 54.0,
+    "rainfall_6h_warning_mm": 45.4,
+    "rainfall_6h_critical_mm": 83.3,
+    "river_level_warning_m": 3.35,
+    "river_level_critical_m": 4.19
   },
   "ext_c0_r21_c67": {
     "zone_id": "ext_c0_r21_c67",
     "assembly": "Ablekuma North Municipal",
     "cluster": 0,
-    "vulnerability_score": 37.2,
-    "rainfall_6h_warning_mm": 50.0,
-    "rainfall_6h_critical_mm": 91.6,
-    "river_level_warning_m": 3.55,
-    "river_level_critical_m": 4.44
+    "vulnerability_score": 45.6,
+    "rainfall_6h_warning_mm": 47.7,
+    "rainfall_6h_critical_mm": 87.4,
+    "river_level_warning_m": 3.45,
+    "river_level_critical_m": 4.32
   },
   "ext_c0_r21_c68": {
     "zone_id": "ext_c0_r21_c68",
@@ -6783,11 +6783,11 @@
     "zone_id": "ext_c0_r22_c39",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 9.3,
-    "rainfall_6h_warning_mm": 57.5,
-    "rainfall_6h_critical_mm": 105.4,
-    "river_level_warning_m": 3.89,
-    "river_level_critical_m": 4.86
+    "vulnerability_score": 10.7,
+    "rainfall_6h_warning_mm": 57.1,
+    "rainfall_6h_critical_mm": 104.7,
+    "river_level_warning_m": 3.87,
+    "river_level_critical_m": 4.84
   },
   "ext_c0_r22_c40": {
     "zone_id": "ext_c0_r22_c40",
@@ -6803,11 +6803,11 @@
     "zone_id": "ext_c0_r22_c41",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 17.1,
-    "rainfall_6h_warning_mm": 55.4,
-    "rainfall_6h_critical_mm": 101.5,
-    "river_level_warning_m": 3.79,
-    "river_level_critical_m": 4.74
+    "vulnerability_score": 19.4,
+    "rainfall_6h_warning_mm": 54.8,
+    "rainfall_6h_critical_mm": 100.4,
+    "river_level_warning_m": 3.77,
+    "river_level_critical_m": 4.71
   },
   "ext_c0_r22_c42": {
     "zone_id": "ext_c0_r22_c42",
@@ -6903,21 +6903,21 @@
     "zone_id": "ext_c0_r22_c51",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 18.1,
-    "rainfall_6h_warning_mm": 55.1,
-    "rainfall_6h_critical_mm": 101.0,
-    "river_level_warning_m": 3.78,
-    "river_level_critical_m": 4.73
+    "vulnerability_score": 19.5,
+    "rainfall_6h_warning_mm": 54.7,
+    "rainfall_6h_critical_mm": 100.3,
+    "river_level_warning_m": 3.77,
+    "river_level_critical_m": 4.71
   },
   "ext_c0_r22_c52": {
     "zone_id": "ext_c0_r22_c52",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 35.9,
-    "rainfall_6h_warning_mm": 50.3,
-    "rainfall_6h_critical_mm": 92.2,
-    "river_level_warning_m": 3.57,
-    "river_level_critical_m": 4.46
+    "vulnerability_score": 47.1,
+    "rainfall_6h_warning_mm": 47.3,
+    "rainfall_6h_critical_mm": 86.7,
+    "river_level_warning_m": 3.43,
+    "river_level_critical_m": 4.29
   },
   "ext_c0_r22_c53": {
     "zone_id": "ext_c0_r22_c53",
@@ -6933,11 +6933,11 @@
     "zone_id": "ext_c0_r22_c54",
     "assembly": "Ablekuma North Municipal",
     "cluster": 0,
-    "vulnerability_score": 31.0,
-    "rainfall_6h_warning_mm": 51.6,
-    "rainfall_6h_critical_mm": 94.7,
-    "river_level_warning_m": 3.63,
-    "river_level_critical_m": 4.54
+    "vulnerability_score": 35.2,
+    "rainfall_6h_warning_mm": 50.5,
+    "rainfall_6h_critical_mm": 92.6,
+    "river_level_warning_m": 3.58,
+    "river_level_critical_m": 4.47
   },
   "ext_c0_r22_c55": {
     "zone_id": "ext_c0_r22_c55",
@@ -7053,21 +7053,21 @@
     "zone_id": "ext_c0_r22_c66",
     "assembly": "Ablekuma North Municipal",
     "cluster": 0,
-    "vulnerability_score": 31.3,
-    "rainfall_6h_warning_mm": 51.5,
-    "rainfall_6h_critical_mm": 94.5,
-    "river_level_warning_m": 3.62,
-    "river_level_critical_m": 4.53
+    "vulnerability_score": 36.9,
+    "rainfall_6h_warning_mm": 50.0,
+    "rainfall_6h_critical_mm": 91.7,
+    "river_level_warning_m": 3.56,
+    "river_level_critical_m": 4.45
   },
   "ext_c0_r22_c67": {
     "zone_id": "ext_c0_r22_c67",
     "assembly": "Ablekuma North Municipal",
     "cluster": 0,
-    "vulnerability_score": 33.0,
-    "rainfall_6h_warning_mm": 51.1,
-    "rainfall_6h_critical_mm": 93.7,
-    "river_level_warning_m": 3.6,
-    "river_level_critical_m": 4.5
+    "vulnerability_score": 37.2,
+    "rainfall_6h_warning_mm": 50.0,
+    "rainfall_6h_critical_mm": 91.6,
+    "river_level_warning_m": 3.55,
+    "river_level_critical_m": 4.44
   },
   "ext_c0_r22_c68": {
     "zone_id": "ext_c0_r22_c68",
@@ -7403,31 +7403,31 @@
     "zone_id": "ext_c0_r23_c52",
     "assembly": "Weija Gbawe Municipal",
     "cluster": 0,
-    "vulnerability_score": 22.0,
-    "rainfall_6h_warning_mm": 54.1,
-    "rainfall_6h_critical_mm": 99.1,
-    "river_level_warning_m": 3.74,
-    "river_level_critical_m": 4.67
+    "vulnerability_score": 23.1,
+    "rainfall_6h_warning_mm": 53.8,
+    "rainfall_6h_critical_mm": 98.6,
+    "river_level_warning_m": 3.72,
+    "river_level_critical_m": 4.65
   },
   "ext_c0_r23_c53": {
     "zone_id": "ext_c0_r23_c53",
     "assembly": "Ablekuma North Municipal",
     "cluster": 0,
-    "vulnerability_score": 24.2,
-    "rainfall_6h_warning_mm": 53.5,
-    "rainfall_6h_critical_mm": 98.0,
-    "river_level_warning_m": 3.71,
-    "river_level_critical_m": 4.64
+    "vulnerability_score": 32.4,
+    "rainfall_6h_warning_mm": 51.3,
+    "rainfall_6h_critical_mm": 94.0,
+    "river_level_warning_m": 3.61,
+    "river_level_critical_m": 4.51
   },
   "ext_c0_r23_c54": {
     "zone_id": "ext_c0_r23_c54",
     "assembly": "Ablekuma North Municipal",
     "cluster": 0,
-    "vulnerability_score": 20.7,
-    "rainfall_6h_warning_mm": 54.4,
-    "rainfall_6h_critical_mm": 99.8,
-    "river_level_warning_m": 3.75,
-    "river_level_critical_m": 4.69
+    "vulnerability_score": 21.8,
+    "rainfall_6h_warning_mm": 54.1,
+    "rainfall_6h_critical_mm": 99.2,
+    "river_level_warning_m": 3.74,
+    "river_level_critical_m": 4.67
   },
   "ext_c0_r23_c55": {
     "zone_id": "ext_c0_r23_c55",
@@ -7543,21 +7543,21 @@
     "zone_id": "ext_c0_r23_c66",
     "assembly": "Ablekuma North Municipal",
     "cluster": 0,
-    "vulnerability_score": 30.8,
-    "rainfall_6h_warning_mm": 51.7,
-    "rainfall_6h_critical_mm": 94.8,
-    "river_level_warning_m": 3.63,
-    "river_level_critical_m": 4.54
+    "vulnerability_score": 32.0,
+    "rainfall_6h_warning_mm": 51.4,
+    "rainfall_6h_critical_mm": 94.2,
+    "river_level_warning_m": 3.62,
+    "river_level_critical_m": 4.52
   },
   "ext_c0_r23_c67": {
     "zone_id": "ext_c0_r23_c67",
     "assembly": "Ablekuma North Municipal",
     "cluster": 0,
-    "vulnerability_score": 22.9,
-    "rainfall_6h_warning_mm": 53.8,
-    "rainfall_6h_critical_mm": 98.7,
-    "river_level_warning_m": 3.73,
-    "river_level_critical_m": 4.66
+    "vulnerability_score": 24.1,
+    "rainfall_6h_warning_mm": 53.5,
+    "rainfall_6h_critical_mm": 98.1,
+    "river_level_warning_m": 3.71,
+    "river_level_critical_m": 4.64
   },
   "ext_c0_r23_c68": {
     "zone_id": "ext_c0_r23_c68",
@@ -17543,11 +17543,11 @@
     "zone_id": "ext_c1_r0_c3",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 29.8,
-    "rainfall_6h_warning_mm": 52.0,
-    "rainfall_6h_critical_mm": 95.2,
-    "river_level_warning_m": 3.64,
-    "river_level_critical_m": 4.55
+    "vulnerability_score": 31.2,
+    "rainfall_6h_warning_mm": 51.6,
+    "rainfall_6h_critical_mm": 94.6,
+    "river_level_warning_m": 3.63,
+    "river_level_critical_m": 4.53
   },
   "ext_c1_r0_c4": {
     "zone_id": "ext_c1_r0_c4",
@@ -17583,31 +17583,31 @@
     "zone_id": "ext_c1_r0_c7",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 34.0,
-    "rainfall_6h_warning_mm": 50.8,
-    "rainfall_6h_critical_mm": 93.2,
-    "river_level_warning_m": 3.59,
-    "river_level_critical_m": 4.49
+    "vulnerability_score": 35.2,
+    "rainfall_6h_warning_mm": 50.5,
+    "rainfall_6h_critical_mm": 92.6,
+    "river_level_warning_m": 3.58,
+    "river_level_critical_m": 4.47
   },
   "ext_c1_r1_c3": {
     "zone_id": "ext_c1_r1_c3",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 21.7,
-    "rainfall_6h_warning_mm": 54.1,
-    "rainfall_6h_critical_mm": 99.3,
-    "river_level_warning_m": 3.74,
-    "river_level_critical_m": 4.67
+    "vulnerability_score": 25.9,
+    "rainfall_6h_warning_mm": 53.0,
+    "rainfall_6h_critical_mm": 97.2,
+    "river_level_warning_m": 3.69,
+    "river_level_critical_m": 4.61
   },
   "ext_c1_r1_c4": {
     "zone_id": "ext_c1_r1_c4",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 30.2,
-    "rainfall_6h_warning_mm": 51.8,
-    "rainfall_6h_critical_mm": 95.1,
-    "river_level_warning_m": 3.64,
-    "river_level_critical_m": 4.55
+    "vulnerability_score": 31.6,
+    "rainfall_6h_warning_mm": 51.5,
+    "rainfall_6h_critical_mm": 94.4,
+    "river_level_warning_m": 3.62,
+    "river_level_critical_m": 4.53
   },
   "ext_c1_r1_c5": {
     "zone_id": "ext_c1_r1_c5",
@@ -17633,51 +17633,51 @@
     "zone_id": "ext_c1_r1_c7",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 22.2,
-    "rainfall_6h_warning_mm": 54.0,
-    "rainfall_6h_critical_mm": 99.0,
-    "river_level_warning_m": 3.73,
-    "river_level_critical_m": 4.67
+    "vulnerability_score": 24.5,
+    "rainfall_6h_warning_mm": 53.4,
+    "rainfall_6h_critical_mm": 97.9,
+    "river_level_warning_m": 3.71,
+    "river_level_critical_m": 4.63
   },
   "ext_c1_r1_c8": {
     "zone_id": "ext_c1_r1_c8",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 33.6,
-    "rainfall_6h_warning_mm": 50.9,
-    "rainfall_6h_critical_mm": 93.4,
-    "river_level_warning_m": 3.6,
-    "river_level_critical_m": 4.5
+    "vulnerability_score": 32.2,
+    "rainfall_6h_warning_mm": 51.3,
+    "rainfall_6h_critical_mm": 94.1,
+    "river_level_warning_m": 3.61,
+    "river_level_critical_m": 4.52
   },
   "ext_c1_r1_c9": {
     "zone_id": "ext_c1_r1_c9",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 44.4,
-    "rainfall_6h_warning_mm": 48.0,
-    "rainfall_6h_critical_mm": 88.0,
-    "river_level_warning_m": 3.47,
-    "river_level_critical_m": 4.33
+    "vulnerability_score": 45.8,
+    "rainfall_6h_warning_mm": 47.6,
+    "rainfall_6h_critical_mm": 87.3,
+    "river_level_warning_m": 3.45,
+    "river_level_critical_m": 4.31
   },
   "ext_c1_r2_c3": {
     "zone_id": "ext_c1_r2_c3",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 29.3,
-    "rainfall_6h_warning_mm": 52.1,
-    "rainfall_6h_critical_mm": 95.5,
-    "river_level_warning_m": 3.65,
-    "river_level_critical_m": 4.56
+    "vulnerability_score": 34.9,
+    "rainfall_6h_warning_mm": 50.6,
+    "rainfall_6h_critical_mm": 92.7,
+    "river_level_warning_m": 3.58,
+    "river_level_critical_m": 4.48
   },
   "ext_c1_r2_c4": {
     "zone_id": "ext_c1_r2_c4",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 33.9,
-    "rainfall_6h_warning_mm": 50.8,
-    "rainfall_6h_critical_mm": 93.2,
-    "river_level_warning_m": 3.59,
-    "river_level_critical_m": 4.49
+    "vulnerability_score": 36.7,
+    "rainfall_6h_warning_mm": 50.1,
+    "rainfall_6h_critical_mm": 91.8,
+    "river_level_warning_m": 3.56,
+    "river_level_critical_m": 4.45
   },
   "ext_c1_r2_c5": {
     "zone_id": "ext_c1_r2_c5",
@@ -17703,11 +17703,11 @@
     "zone_id": "ext_c1_r2_c7",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 20.0,
-    "rainfall_6h_warning_mm": 54.6,
-    "rainfall_6h_critical_mm": 100.1,
-    "river_level_warning_m": 3.76,
-    "river_level_critical_m": 4.7
+    "vulnerability_score": 22.3,
+    "rainfall_6h_warning_mm": 54.0,
+    "rainfall_6h_critical_mm": 99.0,
+    "river_level_warning_m": 3.73,
+    "river_level_critical_m": 4.67
   },
   "ext_c1_r2_c8": {
     "zone_id": "ext_c1_r2_c8",
@@ -17743,11 +17743,11 @@
     "zone_id": "ext_c1_r2_c11",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 30.9,
-    "rainfall_6h_warning_mm": 51.7,
-    "rainfall_6h_critical_mm": 94.7,
-    "river_level_warning_m": 3.63,
-    "river_level_critical_m": 4.54
+    "vulnerability_score": 32.3,
+    "rainfall_6h_warning_mm": 51.3,
+    "rainfall_6h_critical_mm": 94.0,
+    "river_level_warning_m": 3.61,
+    "river_level_critical_m": 4.52
   },
   "ext_c1_r2_c12": {
     "zone_id": "ext_c1_r2_c12",
@@ -17773,11 +17773,11 @@
     "zone_id": "ext_c1_r3_c4",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 35.0,
-    "rainfall_6h_warning_mm": 50.6,
-    "rainfall_6h_critical_mm": 92.7,
-    "river_level_warning_m": 3.58,
-    "river_level_critical_m": 4.47
+    "vulnerability_score": 37.8,
+    "rainfall_6h_warning_mm": 49.8,
+    "rainfall_6h_critical_mm": 91.3,
+    "river_level_warning_m": 3.55,
+    "river_level_critical_m": 4.43
   },
   "ext_c1_r3_c5": {
     "zone_id": "ext_c1_r3_c5",
@@ -17793,11 +17793,11 @@
     "zone_id": "ext_c1_r3_c6",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 32.2,
-    "rainfall_6h_warning_mm": 51.3,
-    "rainfall_6h_critical_mm": 94.1,
-    "river_level_warning_m": 3.61,
-    "river_level_critical_m": 4.52
+    "vulnerability_score": 35.0,
+    "rainfall_6h_warning_mm": 50.6,
+    "rainfall_6h_critical_mm": 92.7,
+    "river_level_warning_m": 3.58,
+    "river_level_critical_m": 4.47
   },
   "ext_c1_r3_c7": {
     "zone_id": "ext_c1_r3_c7",
@@ -17853,21 +17853,21 @@
     "zone_id": "ext_c1_r3_c12",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 19.7,
-    "rainfall_6h_warning_mm": 54.7,
-    "rainfall_6h_critical_mm": 100.2,
-    "river_level_warning_m": 3.76,
-    "river_level_critical_m": 4.7
+    "vulnerability_score": 22.5,
+    "rainfall_6h_warning_mm": 53.9,
+    "rainfall_6h_critical_mm": 98.9,
+    "river_level_warning_m": 3.73,
+    "river_level_critical_m": 4.66
   },
   "ext_c1_r3_c13": {
     "zone_id": "ext_c1_r3_c13",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 33.9,
-    "rainfall_6h_warning_mm": 50.8,
-    "rainfall_6h_critical_mm": 93.2,
-    "river_level_warning_m": 3.59,
-    "river_level_critical_m": 4.49
+    "vulnerability_score": 47.9,
+    "rainfall_6h_warning_mm": 47.1,
+    "rainfall_6h_critical_mm": 86.3,
+    "river_level_warning_m": 3.43,
+    "river_level_critical_m": 4.28
   },
   "ext_c1_r3_c14": {
     "zone_id": "ext_c1_r3_c14",
@@ -17883,11 +17883,11 @@
     "zone_id": "ext_c1_r4_c3",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 13.0,
-    "rainfall_6h_warning_mm": 56.5,
-    "rainfall_6h_critical_mm": 103.6,
-    "river_level_warning_m": 3.84,
-    "river_level_critical_m": 4.8
+    "vulnerability_score": 14.4,
+    "rainfall_6h_warning_mm": 56.1,
+    "rainfall_6h_critical_mm": 102.9,
+    "river_level_warning_m": 3.83,
+    "river_level_critical_m": 4.78
   },
   "ext_c1_r4_c4": {
     "zone_id": "ext_c1_r4_c4",
@@ -17923,11 +17923,11 @@
     "zone_id": "ext_c1_r4_c7",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 28.6,
-    "rainfall_6h_warning_mm": 52.3,
-    "rainfall_6h_critical_mm": 95.8,
-    "river_level_warning_m": 3.66,
-    "river_level_critical_m": 4.57
+    "vulnerability_score": 32.1,
+    "rainfall_6h_warning_mm": 51.3,
+    "rainfall_6h_critical_mm": 94.1,
+    "river_level_warning_m": 3.61,
+    "river_level_critical_m": 4.52
   },
   "ext_c1_r4_c8": {
     "zone_id": "ext_c1_r4_c8",
@@ -17983,51 +17983,51 @@
     "zone_id": "ext_c1_r4_c13",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 22.1,
-    "rainfall_6h_warning_mm": 54.0,
-    "rainfall_6h_critical_mm": 99.1,
-    "river_level_warning_m": 3.73,
-    "river_level_critical_m": 4.67
+    "vulnerability_score": 23.5,
+    "rainfall_6h_warning_mm": 53.7,
+    "rainfall_6h_critical_mm": 98.4,
+    "river_level_warning_m": 3.72,
+    "river_level_critical_m": 4.65
   },
   "ext_c1_r4_c14": {
     "zone_id": "ext_c1_r4_c14",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 38.0,
-    "rainfall_6h_warning_mm": 49.7,
-    "rainfall_6h_critical_mm": 91.2,
-    "river_level_warning_m": 3.54,
-    "river_level_critical_m": 4.43
+    "vulnerability_score": 47.8,
+    "rainfall_6h_warning_mm": 47.1,
+    "rainfall_6h_critical_mm": 86.3,
+    "river_level_warning_m": 3.43,
+    "river_level_critical_m": 4.28
   },
   "ext_c1_r4_c15": {
     "zone_id": "ext_c1_r4_c15",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 48.8,
-    "rainfall_6h_warning_mm": 46.8,
-    "rainfall_6h_critical_mm": 85.8,
-    "river_level_warning_m": 3.41,
-    "river_level_critical_m": 4.27
+    "vulnerability_score": 50.2,
+    "rainfall_6h_warning_mm": 46.4,
+    "rainfall_6h_critical_mm": 85.2,
+    "river_level_warning_m": 3.4,
+    "river_level_critical_m": 4.25
   },
   "ext_c1_r5_c3": {
     "zone_id": "ext_c1_r5_c3",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 16.4,
-    "rainfall_6h_warning_mm": 55.6,
-    "rainfall_6h_critical_mm": 101.9,
-    "river_level_warning_m": 3.8,
-    "river_level_critical_m": 4.75
+    "vulnerability_score": 17.8,
+    "rainfall_6h_warning_mm": 55.2,
+    "rainfall_6h_critical_mm": 101.2,
+    "river_level_warning_m": 3.79,
+    "river_level_critical_m": 4.73
   },
   "ext_c1_r5_c4": {
     "zone_id": "ext_c1_r5_c4",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 34.1,
-    "rainfall_6h_warning_mm": 50.8,
-    "rainfall_6h_critical_mm": 93.1,
-    "river_level_warning_m": 3.59,
-    "river_level_critical_m": 4.49
+    "vulnerability_score": 35.5,
+    "rainfall_6h_warning_mm": 50.4,
+    "rainfall_6h_critical_mm": 92.4,
+    "river_level_warning_m": 3.57,
+    "river_level_critical_m": 4.47
   },
   "ext_c1_r5_c5": {
     "zone_id": "ext_c1_r5_c5",
@@ -18053,21 +18053,21 @@
     "zone_id": "ext_c1_r5_c7",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 43.7,
-    "rainfall_6h_warning_mm": 48.2,
-    "rainfall_6h_critical_mm": 88.4,
-    "river_level_warning_m": 3.48,
-    "river_level_critical_m": 4.34
+    "vulnerability_score": 46.0,
+    "rainfall_6h_warning_mm": 47.6,
+    "rainfall_6h_critical_mm": 87.2,
+    "river_level_warning_m": 3.45,
+    "river_level_critical_m": 4.31
   },
   "ext_c1_r5_c8": {
     "zone_id": "ext_c1_r5_c8",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 27.2,
-    "rainfall_6h_warning_mm": 52.7,
-    "rainfall_6h_critical_mm": 96.5,
-    "river_level_warning_m": 3.67,
-    "river_level_critical_m": 4.59
+    "vulnerability_score": 34.2,
+    "rainfall_6h_warning_mm": 50.8,
+    "rainfall_6h_critical_mm": 93.1,
+    "river_level_warning_m": 3.59,
+    "river_level_critical_m": 4.49
   },
   "ext_c1_r5_c9": {
     "zone_id": "ext_c1_r5_c9",
@@ -18123,31 +18123,31 @@
     "zone_id": "ext_c1_r5_c14",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 23.7,
-    "rainfall_6h_warning_mm": 53.6,
-    "rainfall_6h_critical_mm": 98.3,
-    "river_level_warning_m": 3.72,
-    "river_level_critical_m": 4.64
+    "vulnerability_score": 27.9,
+    "rainfall_6h_warning_mm": 52.5,
+    "rainfall_6h_critical_mm": 96.2,
+    "river_level_warning_m": 3.67,
+    "river_level_critical_m": 4.58
   },
   "ext_c1_r5_c15": {
     "zone_id": "ext_c1_r5_c15",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 51.8,
-    "rainfall_6h_warning_mm": 46.0,
-    "rainfall_6h_critical_mm": 84.4,
-    "river_level_warning_m": 3.38,
-    "river_level_critical_m": 4.22
+    "vulnerability_score": 56.0,
+    "rainfall_6h_warning_mm": 44.9,
+    "rainfall_6h_critical_mm": 82.3,
+    "river_level_warning_m": 3.33,
+    "river_level_critical_m": 4.16
   },
   "ext_c1_r5_c16": {
     "zone_id": "ext_c1_r5_c16",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 48.6,
-    "rainfall_6h_warning_mm": 46.9,
-    "rainfall_6h_critical_mm": 85.9,
-    "river_level_warning_m": 3.42,
-    "river_level_critical_m": 4.27
+    "vulnerability_score": 41.5,
+    "rainfall_6h_warning_mm": 48.8,
+    "rainfall_6h_critical_mm": 89.5,
+    "river_level_warning_m": 3.5,
+    "river_level_critical_m": 4.38
   },
   "ext_c1_r6_c3": {
     "zone_id": "ext_c1_r6_c3",
@@ -18163,11 +18163,11 @@
     "zone_id": "ext_c1_r6_c4",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 16.6,
-    "rainfall_6h_warning_mm": 55.5,
-    "rainfall_6h_critical_mm": 101.8,
-    "river_level_warning_m": 3.8,
-    "river_level_critical_m": 4.75
+    "vulnerability_score": 18.0,
+    "rainfall_6h_warning_mm": 55.1,
+    "rainfall_6h_critical_mm": 101.1,
+    "river_level_warning_m": 3.78,
+    "river_level_critical_m": 4.73
   },
   "ext_c1_r6_c5": {
     "zone_id": "ext_c1_r6_c5",
@@ -18193,21 +18193,21 @@
     "zone_id": "ext_c1_r6_c7",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 34.2,
-    "rainfall_6h_warning_mm": 50.8,
-    "rainfall_6h_critical_mm": 93.1,
-    "river_level_warning_m": 3.59,
-    "river_level_critical_m": 4.49
+    "vulnerability_score": 38.9,
+    "rainfall_6h_warning_mm": 49.5,
+    "rainfall_6h_critical_mm": 90.7,
+    "river_level_warning_m": 3.53,
+    "river_level_critical_m": 4.42
   },
   "ext_c1_r6_c8": {
     "zone_id": "ext_c1_r6_c8",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 20.5,
-    "rainfall_6h_warning_mm": 54.5,
-    "rainfall_6h_critical_mm": 99.9,
-    "river_level_warning_m": 3.75,
-    "river_level_critical_m": 4.69
+    "vulnerability_score": 26.1,
+    "rainfall_6h_warning_mm": 53.0,
+    "rainfall_6h_critical_mm": 97.1,
+    "river_level_warning_m": 3.69,
+    "river_level_critical_m": 4.61
   },
   "ext_c1_r6_c9": {
     "zone_id": "ext_c1_r6_c9",
@@ -18273,31 +18273,31 @@
     "zone_id": "ext_c1_r6_c15",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 31.7,
-    "rainfall_6h_warning_mm": 51.4,
-    "rainfall_6h_critical_mm": 94.3,
-    "river_level_warning_m": 3.62,
-    "river_level_critical_m": 4.52
+    "vulnerability_score": 23.3,
+    "rainfall_6h_warning_mm": 53.7,
+    "rainfall_6h_critical_mm": 98.5,
+    "river_level_warning_m": 3.72,
+    "river_level_critical_m": 4.65
   },
   "ext_c1_r6_c16": {
     "zone_id": "ext_c1_r6_c16",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 50.0,
-    "rainfall_6h_warning_mm": 46.5,
-    "rainfall_6h_critical_mm": 85.2,
-    "river_level_warning_m": 3.4,
-    "river_level_critical_m": 4.25
+    "vulnerability_score": 23.4,
+    "rainfall_6h_warning_mm": 53.7,
+    "rainfall_6h_critical_mm": 98.4,
+    "river_level_warning_m": 3.72,
+    "river_level_critical_m": 4.65
   },
   "ext_c1_r7_c4": {
     "zone_id": "ext_c1_r7_c4",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 11.4,
-    "rainfall_6h_warning_mm": 56.9,
-    "rainfall_6h_critical_mm": 104.4,
-    "river_level_warning_m": 3.86,
-    "river_level_critical_m": 4.83
+    "vulnerability_score": 12.8,
+    "rainfall_6h_warning_mm": 56.5,
+    "rainfall_6h_critical_mm": 103.7,
+    "river_level_warning_m": 3.85,
+    "river_level_critical_m": 4.81
   },
   "ext_c1_r7_c5": {
     "zone_id": "ext_c1_r7_c5",
@@ -18323,11 +18323,11 @@
     "zone_id": "ext_c1_r7_c7",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 37.7,
-    "rainfall_6h_warning_mm": 49.8,
-    "rainfall_6h_critical_mm": 91.3,
-    "river_level_warning_m": 3.55,
-    "river_level_critical_m": 4.43
+    "vulnerability_score": 40.1,
+    "rainfall_6h_warning_mm": 49.2,
+    "rainfall_6h_critical_mm": 90.2,
+    "river_level_warning_m": 3.52,
+    "river_level_critical_m": 4.4
   },
   "ext_c1_r7_c8": {
     "zone_id": "ext_c1_r7_c8",
@@ -18403,41 +18403,41 @@
     "zone_id": "ext_c1_r7_c15",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 24.0,
-    "rainfall_6h_warning_mm": 53.5,
-    "rainfall_6h_critical_mm": 98.1,
-    "river_level_warning_m": 3.71,
-    "river_level_critical_m": 4.64
+    "vulnerability_score": 22.6,
+    "rainfall_6h_warning_mm": 53.9,
+    "rainfall_6h_critical_mm": 98.8,
+    "river_level_warning_m": 3.73,
+    "river_level_critical_m": 4.66
   },
   "ext_c1_r7_c16": {
     "zone_id": "ext_c1_r7_c16",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 36.3,
-    "rainfall_6h_warning_mm": 50.2,
-    "rainfall_6h_critical_mm": 92.0,
-    "river_level_warning_m": 3.56,
-    "river_level_critical_m": 4.46
+    "vulnerability_score": 22.3,
+    "rainfall_6h_warning_mm": 54.0,
+    "rainfall_6h_critical_mm": 99.0,
+    "river_level_warning_m": 3.73,
+    "river_level_critical_m": 4.67
   },
   "ext_c1_r7_c17": {
     "zone_id": "ext_c1_r7_c17",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 46.4,
-    "rainfall_6h_warning_mm": 47.5,
-    "rainfall_6h_critical_mm": 87.0,
-    "river_level_warning_m": 3.44,
-    "river_level_critical_m": 4.3
+    "vulnerability_score": 11.4,
+    "rainfall_6h_warning_mm": 56.9,
+    "rainfall_6h_critical_mm": 104.4,
+    "river_level_warning_m": 3.86,
+    "river_level_critical_m": 4.83
   },
   "ext_c1_r7_c18": {
     "zone_id": "ext_c1_r7_c18",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 34.5,
-    "rainfall_6h_warning_mm": 50.7,
-    "rainfall_6h_critical_mm": 92.9,
-    "river_level_warning_m": 3.59,
-    "river_level_critical_m": 4.48
+    "vulnerability_score": 7.9,
+    "rainfall_6h_warning_mm": 57.9,
+    "rainfall_6h_critical_mm": 106.1,
+    "river_level_warning_m": 3.91,
+    "river_level_critical_m": 4.88
   },
   "ext_c1_r8_c5": {
     "zone_id": "ext_c1_r8_c5",
@@ -18453,21 +18453,21 @@
     "zone_id": "ext_c1_r8_c6",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 33.7,
-    "rainfall_6h_warning_mm": 50.9,
-    "rainfall_6h_critical_mm": 93.3,
-    "river_level_warning_m": 3.6,
-    "river_level_critical_m": 4.49
+    "vulnerability_score": 39.2,
+    "rainfall_6h_warning_mm": 49.4,
+    "rainfall_6h_critical_mm": 90.6,
+    "river_level_warning_m": 3.53,
+    "river_level_critical_m": 4.41
   },
   "ext_c1_r8_c7": {
     "zone_id": "ext_c1_r8_c7",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 19.9,
-    "rainfall_6h_warning_mm": 54.6,
-    "rainfall_6h_critical_mm": 100.1,
-    "river_level_warning_m": 3.76,
-    "river_level_critical_m": 4.7
+    "vulnerability_score": 39.7,
+    "rainfall_6h_warning_mm": 49.3,
+    "rainfall_6h_critical_mm": 90.3,
+    "river_level_warning_m": 3.52,
+    "river_level_critical_m": 4.4
   },
   "ext_c1_r8_c8": {
     "zone_id": "ext_c1_r8_c8",
@@ -18533,71 +18533,71 @@
     "zone_id": "ext_c1_r8_c14",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 21.4,
-    "rainfall_6h_warning_mm": 54.2,
-    "rainfall_6h_critical_mm": 99.4,
-    "river_level_warning_m": 3.74,
-    "river_level_critical_m": 4.68
+    "vulnerability_score": 28.4,
+    "rainfall_6h_warning_mm": 52.3,
+    "rainfall_6h_critical_mm": 95.9,
+    "river_level_warning_m": 3.66,
+    "river_level_critical_m": 4.57
   },
   "ext_c1_r8_c15": {
     "zone_id": "ext_c1_r8_c15",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 37.1,
-    "rainfall_6h_warning_mm": 50.0,
-    "rainfall_6h_critical_mm": 91.6,
-    "river_level_warning_m": 3.55,
-    "river_level_critical_m": 4.44
+    "vulnerability_score": 38.5,
+    "rainfall_6h_warning_mm": 49.6,
+    "rainfall_6h_critical_mm": 90.9,
+    "river_level_warning_m": 3.54,
+    "river_level_critical_m": 4.42
   },
   "ext_c1_r8_c16": {
     "zone_id": "ext_c1_r8_c16",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 47.5,
-    "rainfall_6h_warning_mm": 47.2,
-    "rainfall_6h_critical_mm": 86.5,
-    "river_level_warning_m": 3.43,
-    "river_level_critical_m": 4.29
+    "vulnerability_score": 46.1,
+    "rainfall_6h_warning_mm": 47.6,
+    "rainfall_6h_critical_mm": 87.2,
+    "river_level_warning_m": 3.45,
+    "river_level_critical_m": 4.31
   },
   "ext_c1_r8_c17": {
     "zone_id": "ext_c1_r8_c17",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 36.2,
-    "rainfall_6h_warning_mm": 50.2,
-    "rainfall_6h_critical_mm": 92.1,
-    "river_level_warning_m": 3.57,
-    "river_level_critical_m": 4.46
+    "vulnerability_score": 47.4,
+    "rainfall_6h_warning_mm": 47.2,
+    "rainfall_6h_critical_mm": 86.5,
+    "river_level_warning_m": 3.43,
+    "river_level_critical_m": 4.29
   },
   "ext_c1_r8_c18": {
     "zone_id": "ext_c1_r8_c18",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 21.0,
-    "rainfall_6h_warning_mm": 54.3,
-    "rainfall_6h_critical_mm": 99.6,
-    "river_level_warning_m": 3.75,
-    "river_level_critical_m": 4.69
+    "vulnerability_score": 49.0,
+    "rainfall_6h_warning_mm": 46.8,
+    "rainfall_6h_critical_mm": 85.7,
+    "river_level_warning_m": 3.41,
+    "river_level_critical_m": 4.26
   },
   "ext_c1_r8_c19": {
     "zone_id": "ext_c1_r8_c19",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 32.1,
-    "rainfall_6h_warning_mm": 51.3,
-    "rainfall_6h_critical_mm": 94.1,
-    "river_level_warning_m": 3.61,
-    "river_level_critical_m": 4.52
+    "vulnerability_score": 39.1,
+    "rainfall_6h_warning_mm": 49.4,
+    "rainfall_6h_critical_mm": 90.6,
+    "river_level_warning_m": 3.53,
+    "river_level_critical_m": 4.41
   },
   "ext_c1_r9_c6": {
     "zone_id": "ext_c1_r9_c6",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 20.9,
-    "rainfall_6h_warning_mm": 54.4,
-    "rainfall_6h_critical_mm": 99.7,
-    "river_level_warning_m": 3.75,
-    "river_level_critical_m": 4.69
+    "vulnerability_score": 23.7,
+    "rainfall_6h_warning_mm": 53.6,
+    "rainfall_6h_critical_mm": 98.3,
+    "river_level_warning_m": 3.72,
+    "river_level_critical_m": 4.64
   },
   "ext_c1_r9_c7": {
     "zone_id": "ext_c1_r9_c7",
@@ -18673,11 +18673,11 @@
     "zone_id": "ext_c1_r9_c14",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 23.9,
-    "rainfall_6h_warning_mm": 53.5,
-    "rainfall_6h_critical_mm": 98.2,
-    "river_level_warning_m": 3.71,
-    "river_level_critical_m": 4.64
+    "vulnerability_score": 33.7,
+    "rainfall_6h_warning_mm": 50.9,
+    "rainfall_6h_critical_mm": 93.3,
+    "river_level_warning_m": 3.6,
+    "river_level_critical_m": 4.49
   },
   "ext_c1_r9_c15": {
     "zone_id": "ext_c1_r9_c15",
@@ -18693,41 +18693,41 @@
     "zone_id": "ext_c1_r9_c16",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 27.7,
-    "rainfall_6h_warning_mm": 52.5,
-    "rainfall_6h_critical_mm": 96.3,
-    "river_level_warning_m": 3.67,
-    "river_level_critical_m": 4.58
+    "vulnerability_score": 48.7,
+    "rainfall_6h_warning_mm": 46.9,
+    "rainfall_6h_critical_mm": 85.9,
+    "river_level_warning_m": 3.42,
+    "river_level_critical_m": 4.27
   },
   "ext_c1_r9_c17": {
     "zone_id": "ext_c1_r9_c17",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 21.6,
-    "rainfall_6h_warning_mm": 54.2,
-    "rainfall_6h_critical_mm": 99.3,
-    "river_level_warning_m": 3.74,
-    "river_level_critical_m": 4.68
+    "vulnerability_score": 56.6,
+    "rainfall_6h_warning_mm": 44.7,
+    "rainfall_6h_critical_mm": 82.0,
+    "river_level_warning_m": 3.32,
+    "river_level_critical_m": 4.15
   },
   "ext_c1_r9_c18": {
     "zone_id": "ext_c1_r9_c18",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 20.7,
-    "rainfall_6h_warning_mm": 54.4,
-    "rainfall_6h_critical_mm": 99.8,
-    "river_level_warning_m": 3.75,
-    "river_level_critical_m": 4.69
+    "vulnerability_score": 55.7,
+    "rainfall_6h_warning_mm": 45.0,
+    "rainfall_6h_critical_mm": 82.4,
+    "river_level_warning_m": 3.33,
+    "river_level_critical_m": 4.16
   },
   "ext_c1_r9_c19": {
     "zone_id": "ext_c1_r9_c19",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 28.5,
-    "rainfall_6h_warning_mm": 52.3,
-    "rainfall_6h_critical_mm": 95.9,
-    "river_level_warning_m": 3.66,
-    "river_level_critical_m": 4.57
+    "vulnerability_score": 55.1,
+    "rainfall_6h_warning_mm": 45.1,
+    "rainfall_6h_critical_mm": 82.7,
+    "river_level_warning_m": 3.34,
+    "river_level_critical_m": 4.17
   },
   "ext_c1_r10_c6": {
     "zone_id": "ext_c1_r10_c6",
@@ -18813,71 +18813,71 @@
     "zone_id": "ext_c1_r10_c14",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 35.0,
-    "rainfall_6h_warning_mm": 50.6,
-    "rainfall_6h_critical_mm": 92.7,
-    "river_level_warning_m": 3.58,
-    "river_level_critical_m": 4.47
+    "vulnerability_score": 36.4,
+    "rainfall_6h_warning_mm": 50.2,
+    "rainfall_6h_critical_mm": 92.0,
+    "river_level_warning_m": 3.56,
+    "river_level_critical_m": 4.45
   },
   "ext_c1_r10_c15": {
     "zone_id": "ext_c1_r10_c15",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 26.9,
-    "rainfall_6h_warning_mm": 52.7,
-    "rainfall_6h_critical_mm": 96.7,
-    "river_level_warning_m": 3.68,
-    "river_level_critical_m": 4.6
+    "vulnerability_score": 40.9,
+    "rainfall_6h_warning_mm": 49.0,
+    "rainfall_6h_critical_mm": 89.8,
+    "river_level_warning_m": 3.51,
+    "river_level_critical_m": 4.39
   },
   "ext_c1_r10_c16": {
     "zone_id": "ext_c1_r10_c16",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 24.4,
-    "rainfall_6h_warning_mm": 53.4,
-    "rainfall_6h_critical_mm": 97.9,
-    "river_level_warning_m": 3.71,
-    "river_level_critical_m": 4.63
+    "vulnerability_score": 30.0,
+    "rainfall_6h_warning_mm": 51.9,
+    "rainfall_6h_critical_mm": 95.2,
+    "river_level_warning_m": 3.64,
+    "river_level_critical_m": 4.55
   },
   "ext_c1_r10_c17": {
     "zone_id": "ext_c1_r10_c17",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 18.8,
-    "rainfall_6h_warning_mm": 54.9,
-    "rainfall_6h_critical_mm": 100.7,
-    "river_level_warning_m": 3.77,
-    "river_level_critical_m": 4.72
+    "vulnerability_score": 46.8,
+    "rainfall_6h_warning_mm": 47.4,
+    "rainfall_6h_critical_mm": 86.8,
+    "river_level_warning_m": 3.44,
+    "river_level_critical_m": 4.3
   },
   "ext_c1_r10_c18": {
     "zone_id": "ext_c1_r10_c18",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 22.3,
-    "rainfall_6h_warning_mm": 54.0,
-    "rainfall_6h_critical_mm": 99.0,
-    "river_level_warning_m": 3.73,
-    "river_level_critical_m": 4.67
+    "vulnerability_score": 50.2,
+    "rainfall_6h_warning_mm": 46.4,
+    "rainfall_6h_critical_mm": 85.2,
+    "river_level_warning_m": 3.4,
+    "river_level_critical_m": 4.25
   },
   "ext_c1_r10_c19": {
     "zone_id": "ext_c1_r10_c19",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 20.1,
-    "rainfall_6h_warning_mm": 54.6,
-    "rainfall_6h_critical_mm": 100.1,
-    "river_level_warning_m": 3.76,
-    "river_level_critical_m": 4.7
+    "vulnerability_score": 48.1,
+    "rainfall_6h_warning_mm": 47.0,
+    "rainfall_6h_critical_mm": 86.2,
+    "river_level_warning_m": 3.42,
+    "river_level_critical_m": 4.28
   },
   "ext_c1_r10_c20": {
     "zone_id": "ext_c1_r10_c20",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 27.0,
-    "rainfall_6h_warning_mm": 52.7,
-    "rainfall_6h_critical_mm": 96.6,
-    "river_level_warning_m": 3.68,
-    "river_level_critical_m": 4.6
+    "vulnerability_score": 42.4,
+    "rainfall_6h_warning_mm": 48.6,
+    "rainfall_6h_critical_mm": 89.0,
+    "river_level_warning_m": 3.49,
+    "river_level_critical_m": 4.36
   },
   "ext_c1_r11_c6": {
     "zone_id": "ext_c1_r11_c6",
@@ -18963,11 +18963,11 @@
     "zone_id": "ext_c1_r11_c14",
     "assembly": "Tema Metropolitan",
     "cluster": 1,
-    "vulnerability_score": 22.3,
-    "rainfall_6h_warning_mm": 54.0,
-    "rainfall_6h_critical_mm": 99.0,
-    "river_level_warning_m": 3.73,
-    "river_level_critical_m": 4.67
+    "vulnerability_score": 25.1,
+    "rainfall_6h_warning_mm": 53.2,
+    "rainfall_6h_critical_mm": 97.6,
+    "river_level_warning_m": 3.7,
+    "river_level_critical_m": 4.62
   },
   "ext_c1_r11_c15": {
     "zone_id": "ext_c1_r11_c15",

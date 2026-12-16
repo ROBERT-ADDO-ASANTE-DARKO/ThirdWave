@@ -69,7 +69,7 @@ def sar_factor(props: dict) -> dict:
 def elevation_factor(props: dict) -> dict:
     return {
         "type": "low_elevation",
-        "source": "cop-dem-glo-30 (Copernicus DEM 30m)",
+        "source": "gem-15_v1.1 (Google Research DTM, 15m, bare-earth)",
         "text": f"{props['low_elev_frac_pct']:.1f}% of this zone sits at or below 5m elevation "
                 f"(median elevation {props['median_elev_m']:.1f}m).",
         "value": props["low_elev_frac_pct"],
