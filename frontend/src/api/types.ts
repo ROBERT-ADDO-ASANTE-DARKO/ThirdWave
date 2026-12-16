@@ -475,9 +475,20 @@ export interface AssistantToolCall {
   result: unknown;
 }
 
+// Mirrors backend/ai_tools.py's DASHBOARD_ACTION_TOOLS -- only ever
+// present when the dashboard sends client: "dashboard" (see
+// api/assistant.ts). The citizen app never gets these, so this union
+// stays dashboard-only, not part of the shared AssistantMessage shape.
+export type TideAction =
+  | { type: "navigate_to_screen"; path: string }
+  | { type: "filter_by_district"; district: string }
+  | { type: "focus_map_on_assembly"; assembly: string }
+  | { type: "set_overlay_layer"; layer: "sar_water_occurrence" | "dem_elevation" | "worldcover" | null };
+
 export interface AssistantChatResponse {
   reply?: string;
   tool_log?: AssistantToolCall[];
+  actions?: TideAction[];
   error?: string;
 }
 

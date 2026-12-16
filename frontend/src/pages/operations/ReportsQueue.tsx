@@ -6,6 +6,7 @@ import type { Cluster, Incident } from "../../api/types";
 import { ClusterCard, SyntheticBadge, hazardLabel } from "../../components/PendingQueue";
 import { ConfidenceBadge, ZoneBadge } from "../../components/ReportBadges";
 import { TopBar } from "../../components/TopBar";
+import { useTideActionHandler } from "../../context/TideActions";
 import { Card, KpiTile } from "../../components/ui";
 import { matchesQuery } from "../../searchMatch";
 import "./ReportsQueue.css";
@@ -90,6 +91,14 @@ export function ReportsQueue() {
   const [error, setError] = useState<string | null>(null);
   const [busyIds, setBusyIds] = useState<Set<string>>(new Set());
   const [query, setQuery] = useState("");
+
+  // Tide-driven UI action (TideActions.tsx) -- this screen has no dedicated
+  // district dropdown, only free-text search, which already matches against
+  // `district` (see matchesQuery calls below), so reuse it as the filter.
+  useTideActionHandler("filter_by_district", (action) => {
+    if (action.type !== "filter_by_district") return;
+    setQuery(action.district === "all" ? "" : action.district);
+  });
 
   const refresh = useCallback(() => {
     setLoading(true);

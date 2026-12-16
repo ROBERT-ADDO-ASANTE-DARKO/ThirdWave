@@ -300,6 +300,74 @@ TOOLS = [
 ]
 
 
+# Client-executed tools -- offered only to the React government dashboard
+# (routers/assistant.py's ChatBody.client == "dashboard"), never to the
+# citizen app. Unlike every tool above, these aren't executed here: a UI
+# action (panning a Leaflet map, flipping a filter) only makes sense in
+# the browser, so claude_chat.run_tool_loop() records the call instead of
+# running a python function -- see that module's client_tool_names
+# param. Kept deliberately small and tightly constrained (enums of real
+# route paths / known districts / known overlay layers, never free text)
+# so Claude can't target a screen or filter that doesn't exist. Nothing
+# here mutates data -- verifying a report, dispatching a resource, etc.
+# stay button-driven, never chat-driven.
+DASHBOARD_ACTION_TOOLS_ADDENDUM = """
+
+You can also control the dashboard's UI directly with the tools below, in \
+addition to the lookup tools above. Only use one of these when the user's \
+request clearly asks you to navigate, filter, or change what's on screen -- \
+not for an ordinary factual question (answer those with the lookup tools and \
+plain text, same as always). After calling one, briefly confirm in your reply \
+what you did (e.g. "Done -- I've zoomed the map to Ayawaso West.")."""
+
+DASHBOARD_ACTION_TOOLS = [
+    {
+        "name": "navigate_to_screen",
+        "description": "Navigate the dashboard to a different screen.",
+        "input_schema": {"type": "object", "properties": {
+            "path": {
+                "type": "string",
+                "description": "The screen to navigate to.",
+                "enum": [
+                    "operations", "operations/live-map", "operations/reports-queue",
+                    "operations/verification", "operations/resource-allocation",
+                    "operations/road-closures", "operations/timeline", "operations/analytics",
+                    "operations/briefing-review",
+                    "planning", "planning/vulnerability", "planning/encroachment-trend",
+                    "planning/drain-priority", "planning/exposure", "planning/scenario-simulator",
+                    "planning/pluvial-simulator", "planning/flood-3d",
+                ],
+            }},
+            "required": ["path"]},
+    },
+    {
+        "name": "filter_by_district",
+        "description": "Filter the current screen's incident/report list down to one district/assembly. Only takes effect on a screen that has a district filter (e.g. Live Incident Map, Reports Queue) -- navigate there first if the user isn't already on one.",
+        "input_schema": {"type": "object", "properties": {
+            "district": {"type": "string", "description": "Exact assembly/district name, e.g. 'Weija Gbawe Municipal', or 'all' to clear the filter"}},
+            "required": ["district"]},
+    },
+    {
+        "name": "focus_map_on_assembly",
+        "description": "Pan/zoom the currently visible map to center on one assembly/district. Only takes effect on a screen with a map (e.g. Live Incident Map, District Vulnerability) -- navigate there first if the user isn't already on one.",
+        "input_schema": {"type": "object", "properties": {
+            "assembly": {"type": "string", "description": "Exact assembly/district name, e.g. 'Ayawaso West Municipal'"}},
+            "required": ["assembly"]},
+    },
+    {
+        "name": "set_overlay_layer",
+        "description": "Show or hide a raw satellite/terrain evidence layer on the District Vulnerability map (pilot coverage scope only). Navigate there first if the user isn't already on that screen.",
+        "input_schema": {"type": "object", "properties": {
+            "layer": {
+                "type": ["string", "null"],
+                "enum": ["sar_water_occurrence", "dem_elevation", "worldcover", None],
+                "description": "Which layer to show, or null to clear it back to the plain score view",
+            }},
+            "required": ["layer"]},
+    },
+]
+
+
 def build_tool_functions(session: Session) -> dict:
     """Binds the request's DB session into the tools that need one, via
     closure -- Claude's tool_use input schema has no way to pass a

@@ -4,6 +4,7 @@ import { CircleMarker, MapContainer, Marker, Popup, Tooltip } from "react-leafle
 import { fetchActiveIncidents, fetchPendingClusters } from "../../api/incidents";
 import type { Cluster, HazardType, Incident, Level } from "../../api/types";
 import { INK_NAVY, LEVEL_HEX, worstLevel } from "../../colors";
+import { useTideActionHandler } from "../../context/TideActions";
 import { FullscreenToggle } from "../../components/FullscreenToggle";
 import { MapStylePicker, StyleTileLayer, type MapStyle } from "../../components/MapStyle";
 import { TopBar } from "../../components/TopBar";
@@ -125,6 +126,20 @@ export function LiveIncidentMap() {
       map.fitBounds(points, { padding: [50, 50], maxZoom: 15 });
     }
   }, [filteredClusters, filteredIncidents]);
+
+  // Tide-driven UI actions (TideActions.tsx) -- "focus on an assembly" has
+  // no independent concept on this screen (no assembly geometry is fetched
+  // here, only incidents/clusters), so it's handled the same way as a
+  // district filter: setting `district` already re-centers/fits the map via
+  // the effect above, as a side effect of narrowing the plotted points.
+  useTideActionHandler("filter_by_district", (action) => {
+    if (action.type !== "filter_by_district") return;
+    setDistrict(action.district);
+  });
+  useTideActionHandler("focus_map_on_assembly", (action) => {
+    if (action.type !== "focus_map_on_assembly") return;
+    setDistrict(action.assembly);
+  });
 
   const nPending = clusters.reduce((s, c) => s + c.n_reports, 0);
   const nResponding = incidents.filter((i) => i.response_status === "responding").length;
