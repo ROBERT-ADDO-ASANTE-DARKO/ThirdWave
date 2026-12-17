@@ -62,17 +62,28 @@ def pilot_risk_grid() -> list[dict]:
     return json.loads((DATA_DIR / "pilot_risk_grid.geojson").read_text())["features"]
 
 
-@lru_cache(maxsize=1)
-def inundation_inputs() -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Precomputed pilot-area DEM + ESA WorldCover rasters (182x303, same
-    bbox/resolution as every other pilot raster product) for Feature 9's
-    Pluvial Flood Simulator -- built once by
-    risk_engine/precompute_inundation_inputs.py, not fetched live.
-    Returns (dem, worldcover, bbox), same shape
-    streamlit_app/features/govt_inundation_simulator.py's load_inputs()
-    returns (that file also carries dem_unburned/channel_mask arrays,
-    unused by the simulator itself -- not loaded here either)."""
-    d = np.load(DATA_DIR / "inundation_inputs.npz")
+INUNDATION_PATHS = {
+    "pilot": DATA_DIR / "inundation_inputs.npz",
+    "ayawaso_west": DATA_DIR / "inundation_inputs_ayawaso_west.npz",
+    "madina": DATA_DIR / "inundation_inputs_madina.npz",
+    "lower_volta": DATA_DIR / "inundation_inputs_lower_volta.npz",
+}
+
+
+@lru_cache(maxsize=4)
+def inundation_inputs(region: str = "pilot") -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Precomputed DEM + ESA WorldCover rasters for Feature 9's Pluvial
+    Flood Simulator and routers/flood3d.py's 3D Flood View -- built once
+    per region by risk_engine/precompute_inundation_inputs.py, not fetched
+    live. `region` is one of INUNDATION_PATHS's keys (same set
+    route_engine.pick_region() resolves any point to). Returns (dem,
+    worldcover, bbox), same shape streamlit_app/features/
+    govt_inundation_simulator.py's load_inputs() returns for the pilot
+    case (that file also carries dem_unburned/channel_mask arrays, unused
+    by the simulator itself -- not loaded here either). maxsize=4 so all
+    4 regions' arrays stay cached once loaded, same as
+    route_engine.load_graph()'s own per-region cache."""
+    d = np.load(INUNDATION_PATHS[region])
     return d["dem"], d["worldcover"], d["bbox"]
 
 

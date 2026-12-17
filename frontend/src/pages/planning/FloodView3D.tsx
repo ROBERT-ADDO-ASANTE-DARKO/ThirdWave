@@ -17,7 +17,8 @@ import "./FloodView3D.css";
 const RADIUS_OPTIONS = [300, 500, 800] as const;
 const DEFAULT_ADDRESS = "Kwame Nkrumah Circle";
 
-const GROUND_COLOR: [number, number, number, number] = [223, 217, 200, 255];
+const TERRAIN_LOW_COLOR: [number, number, number] = [142, 180, 120];
+const TERRAIN_HIGH_COLOR: [number, number, number] = [150, 115, 80];
 const ROAD_COLOR: [number, number, number, number] = [90, 90, 90, 200];
 const BUILDING_FILL_COLOR: [number, number, number, number] = [176, 164, 148, 235];
 const BUILDING_LINE_COLOR: [number, number, number, number] = [120, 110, 95, 255];
@@ -29,6 +30,27 @@ const DEPTH_LEGEND = [
 ];
 
 const PLAY_FRAME_MS = 120;
+
+const REGION_LABELS: Record<string, string> = {
+  pilot: "pilot district",
+  ayawaso_west: "Ayawaso West extended-coverage",
+  madina: "La-Nkwantanang-Madina extended-coverage",
+  lower_volta: "Lower Volta basin extended-coverage",
+};
+
+function regionLabel(coverage: string): string {
+  return REGION_LABELS[coverage] ?? coverage;
+}
+
+function terrainColor(elevation: number, maxElevation: number): [number, number, number, number] {
+  const t = maxElevation > 0 ? Math.min(Math.max(elevation / maxElevation, 0), 1) : 0;
+  return [
+    Math.round(TERRAIN_LOW_COLOR[0] + (TERRAIN_HIGH_COLOR[0] - TERRAIN_LOW_COLOR[0]) * t),
+    Math.round(TERRAIN_LOW_COLOR[1] + (TERRAIN_HIGH_COLOR[1] - TERRAIN_LOW_COLOR[1]) * t),
+    Math.round(TERRAIN_LOW_COLOR[2] + (TERRAIN_HIGH_COLOR[2] - TERRAIN_LOW_COLOR[2]) * t),
+    255,
+  ];
+}
 
 export function FloodView3D() {
   const [addressInput, setAddressInput] = useState(DEFAULT_ADDRESS);
@@ -102,7 +124,7 @@ export function FloodView3D() {
   }, []);
 
   async function playRise() {
-    if (!point || playing) return;
+    if (!point || playing || !scene) return;
     setPlaying(true);
     setPlayError(null);
     try {
@@ -134,23 +156,20 @@ export function FloodView3D() {
 
   const waterRecords = playWater ?? scene?.water ?? [];
 
+  const maxTerrainElevation = scene?.terrain.length
+    ? Math.max(...scene.terrain.map((d) => d.elevation))
+    : 0;
+
   const layers = scene
     ? [
         new PolygonLayer({
-          id: "ground",
-          data: [
-            {
-              polygon: [
-                [scene.bounds.minlon, scene.bounds.minlat],
-                [scene.bounds.maxlon, scene.bounds.minlat],
-                [scene.bounds.maxlon, scene.bounds.maxlat],
-                [scene.bounds.minlon, scene.bounds.maxlat],
-              ],
-            },
-          ],
-          getPolygon: (d: { polygon: number[][] }) => d.polygon,
-          extruded: false,
-          getFillColor: GROUND_COLOR,
+          id: "terrain",
+          data: scene.terrain,
+          getPolygon: (d) => d.polygon,
+          getElevation: (d) => d.elevation,
+          extruded: true,
+          elevationScale: 1,
+          getFillColor: (d) => terrainColor(d.elevation, maxTerrainElevation),
           getLineColor: [0, 0, 0, 0],
         }),
         new PathLayer({
@@ -202,14 +221,19 @@ export function FloodView3D() {
       <div className="f3-warning-banner">
         <span>⚠️</span>
         <span>
-          <strong>A visualization aid, not a new simulation.</strong> Water depth here is the exact same
-          simulate_ponding() output as the Pluvial Flood Simulator, just cropped to a small area and shown in 3D.
-          Things to know before reading it: (1) the ground is a <strong>flat reference plane</strong> — real terrain
-          relief isn't rendered in 3D here, only building height and water depth are true relative extrusions; (2){" "}
+          <strong>A visualization aid, not a new simulation.</strong> Water depth here comes from the same
+          simulate_ponding() model the Pluvial Flood Simulator uses, run against whichever district's precomputed
+          elevation/land-cover grid covers this point (pilot district, or one of the Ayawaso West/Madina/Lower Volta
+          extended-coverage regions — see the caption below the scene), then cropped to a small area and shown in 3D.
+          Things to know before reading it: (1) the ground now shows <strong>real GEM-15 terrain relief</strong> —
+          a grid of small flat-topped cells at the DEM's native ~100m resolution, not a smooth survey mesh, so
+          expect a stepped rather than perfectly smooth surface, and it's <strong>vertically exaggerated
+          (2.5x)</strong> so relief reads at this view's close-up radius — building height and water depth below
+          are NOT exaggerated; (2){" "}
           <strong>building heights are estimated</strong> from footprint size, not real survey data (OSM rarely has
           building height for Accra); (3) water depth uses <strong>true scale, not exaggerated</strong> — so it will
           often look thin next to a building, which is the honest picture, not a rendering bug; (4) the DEM feeding
-          the simulation has the mapped Odaw/drain network <strong>burned in</strong> so water routes toward real
+          the simulation has that area's mapped rivers/drains <strong>burned in</strong> so water routes toward real
           channels instead of spreading as uniform sheet flow — a coarse ~100m-grid correction, not surveyed channel
           geometry; (5) water is <strong>hidden under building footprints</strong> here so it never renders as
           pooling through a wall — this only fixes the picture, it does NOT reroute that water around the building
@@ -305,6 +329,7 @@ export function FloodView3D() {
                 {point.label.split(",")[0]} · {scene.n_buildings} buildings · rainfall {rainfallMm}mm (converged
                 state) · {DEPTH_LEGEND.map((d) => `${d.emoji} ${d.label.split(" (")[0].toLowerCase()}`).join(" · ")}{" "}
                 standing water.
+                {scene.coverage !== "pilot" && <> Simulated using the {regionLabel(scene.coverage)} grid.</>}
               </p>
               <p className="section-caption">
                 Water extent is smoothed from a coarse ~100m simulation grid (only a handful of raw cells fall inside

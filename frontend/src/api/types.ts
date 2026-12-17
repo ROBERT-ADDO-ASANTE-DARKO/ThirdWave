@@ -429,13 +429,17 @@ export interface Flood3DBounds {
   maxlat: number;
 }
 
+// Building/road/water footprint vertices now carry a 3rd (z) element: the
+// local GEM-15 terrain height they're draped onto (see Flood3DTerrainCell),
+// in the same baselined frame -- `elevation` (building height, water depth)
+// still means height/depth ABOVE that, unchanged.
 export interface Flood3DBuilding {
-  polygon: [number, number][];
+  polygon: [number, number, number][];
   elevation: number;
 }
 
 export interface Flood3DRoad {
-  path: [[number, number], [number, number]];
+  path: [[number, number, number], [number, number, number]];
 }
 
 export interface Flood3DWaterPolygon {
@@ -444,8 +448,26 @@ export interface Flood3DWaterPolygon {
   color: [number, number, number, number];
 }
 
+// A small flat-topped ground cell at GEM-15's native ~100m grid -- `elevation`
+// is real relief, baselined to this scene's own local minimum (so the lowest
+// point in view reads ~0, same convention as building/water elevation).
+export interface Flood3DTerrainCell {
+  polygon: [number, number][];
+  elevation: number;
+}
+
+// The region whose precomputed DEM/WorldCover grid backed this scene's
+// simulation (backend/route_engine.py's pick_region() resolution) --
+// "pilot" or one of the extended-coverage regions ("ayawaso_west",
+// "madina", "lower_volta"). Typed as a plain string, not a fixed union, so
+// the frontend doesn't need a matching edit every time a region is added
+// on the backend (see backend/routers/flood3d.py).
+export type Flood3DCoverage = string;
+
 export interface Flood3DResponse {
   bounds: Flood3DBounds;
+  coverage: Flood3DCoverage;
+  terrain: Flood3DTerrainCell[];
   buildings: Flood3DBuilding[];
   roads: Flood3DRoad[];
   water: Flood3DWaterPolygon[];
