@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { DeckGL, PathLayer, PolygonLayer } from "deck.gl";
 import { geocodeAddress } from "../../api/geocode";
-import { fetchFlood3D, fetchFlood3DFrames } from "../../api/flood3d";
-import type { Flood3DResponse, Flood3DWaterPolygon } from "../../api/types";
+import { fetchFlood3D, fetchFlood3DFrames, fetchFlood3DHistoricalEvents } from "../../api/flood3d";
+import type { Flood3DHistoricalEvent, Flood3DResponse, Flood3DWaterPolygon } from "../../api/types";
 import { FullscreenToggle } from "../../components/FullscreenToggle";
 import { TopBar } from "../../components/TopBar";
 import { Card } from "../../components/ui";
@@ -60,6 +60,11 @@ export function FloodView3D() {
   const [radiusM, setRadiusM] = useState<number>(500);
   const [rainfallMm, setRainfallMm] = useState(60);
 
+  const [waterMode, setWaterMode] = useState<"simulation" | "historical">("simulation");
+  const [historicalEvents, setHistoricalEvents] = useState<Flood3DHistoricalEvent[]>([]);
+  const [selectedEventId, setSelectedEventId] = useState<string | null>(null);
+  const [selectedPhase, setSelectedPhase] = useState<string | null>(null);
+
   const [scene, setScene] = useState<Flood3DResponse | null>(null);
   const [sceneLoading, setSceneLoading] = useState(false);
   const [sceneError, setSceneError] = useState<string | null>(null);
@@ -99,16 +104,56 @@ export function FloodView3D() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { checkLocation(DEFAULT_ADDRESS); }, []);
 
+  // Non-fatal if this fails -- historical mode just stays unavailable
+  // (its toggle option is disabled when the list is empty).
+  useEffect(() => {
+    fetchFlood3DHistoricalEvents()
+      .then((res) => setHistoricalEvents(res.events))
+      .catch(() => {});
+  }, []);
+
+  // Entering historical mode (or once the event list finishes loading
+  // after the user already switched) defaults to the first event/phase
+  // and jumps the view there -- the water mask is anchored to that
+  // event's own AOI, so showing it at whatever address was previously
+  // typed would likely render no water at all.
+  useEffect(() => {
+    if (waterMode !== "historical" || selectedEventId || historicalEvents.length === 0) return;
+    const ev = historicalEvents[0];
+    setSelectedEventId(ev.id);
+    setSelectedPhase(ev.phases[0]);
+    setAddressInput(ev.name);
+    setGeocodeError(null);
+    setPoint({ lat: ev.lat, lon: ev.lon, label: ev.name });
+  }, [waterMode, selectedEventId, historicalEvents]);
+
+  function handleEventChange(id: string) {
+    setSelectedEventId(id);
+    const ev = historicalEvents.find((e) => e.id === id);
+    if (ev) {
+      setSelectedPhase(ev.phases[0]);
+      setAddressInput(ev.name);
+      setGeocodeError(null);
+      setPoint({ lat: ev.lat, lon: ev.lon, label: ev.name });
+    }
+  }
+
+  const selectedEvent = historicalEvents.find((e) => e.id === selectedEventId) ?? null;
+
   // Debounced: dragging the rainfall slider shouldn't fire a fresh
   // Overpass + CA-simulation round trip on every intermediate value.
   useEffect(() => {
     if (!point) return;
+    if (waterMode === "historical" && (!selectedEventId || !selectedPhase)) return;
     const handle = setTimeout(() => {
       setSceneLoading(true);
       setPlaying(false);
       setPlayWater(null);
       if (playTimerRef.current) clearInterval(playTimerRef.current);
-      fetchFlood3D(point.lat, point.lon, radiusM, rainfallMm)
+      const historical = waterMode === "historical" && selectedEventId && selectedPhase
+        ? { event: selectedEventId, phase: selectedPhase }
+        : undefined;
+      fetchFlood3D(point.lat, point.lon, radiusM, rainfallMm, historical)
         .then((res) => {
           setScene(res);
           setSceneError(null);
@@ -117,7 +162,7 @@ export function FloodView3D() {
         .finally(() => setSceneLoading(false));
     }, 400);
     return () => clearTimeout(handle);
-  }, [point, radiusM, rainfallMm]);
+  }, [point, radiusM, rainfallMm, waterMode, selectedEventId, selectedPhase]);
 
   useEffect(() => () => {
     if (playTimerRef.current) clearInterval(playTimerRef.current);
@@ -216,30 +261,47 @@ export function FloodView3D() {
 
   return (
     <>
-      <TopBar title="3D Flood View" subtitle="Local 3D visualization of simulated water against real buildings and roads" />
+      <TopBar title="3D Flood View" subtitle="Local 3D visualization of simulated or real historical flood water against real buildings and roads" />
 
       <div className="f3-warning-banner">
         <span>⚠️</span>
-        <span>
-          <strong>A visualization aid, not a new simulation.</strong> Water depth here comes from the same
-          simulate_ponding() model the Pluvial Flood Simulator uses, run against whichever district's precomputed
-          elevation/land-cover grid covers this point (pilot district, or one of the Ayawaso West/Madina/Lower Volta
-          extended-coverage regions — see the caption below the scene), then cropped to a small area and shown in 3D.
-          Things to know before reading it: (1) the ground now shows <strong>real GEM-15 terrain relief</strong> —
-          a grid of small flat-topped cells at the DEM's native ~100m resolution, not a smooth survey mesh, so
-          expect a stepped rather than perfectly smooth surface, and it's <strong>vertically exaggerated
-          (2.5x)</strong> so relief reads at this view's close-up radius — building height and water depth below
-          are NOT exaggerated; (2){" "}
-          <strong>building heights are estimated</strong> from footprint size, not real survey data (OSM rarely has
-          building height for Accra); (3) water depth uses <strong>true scale, not exaggerated</strong> — so it will
-          often look thin next to a building, which is the honest picture, not a rendering bug; (4) the DEM feeding
-          the simulation has that area's mapped rivers/drains <strong>burned in</strong> so water routes toward real
-          channels instead of spreading as uniform sheet flow — a coarse ~100m-grid correction, not surveyed channel
-          geometry; (5) water is <strong>hidden under building footprints</strong> here so it never renders as
-          pooling through a wall — this only fixes the picture, it does NOT reroute that water around the building
-          (the CA simulation has no building obstacles), so treat footprint edges as a rendering cutoff, not a true
-          flood boundary.
-        </span>
+        {scene?.water_source === "historical_event" ? (
+          <span>
+            <strong>Real observed flood extent, not a new simulation.</strong> Water here is Sentinel-2 MNDWI water
+            classification from actual satellite imagery of the 2023 Akosombo/Kpong Dam spillage — a real historical
+            event, not a rainfall "what if" scenario. Things to know before reading it: (1) the ground still shows{" "}
+            <strong>real GEM-15 terrain relief</strong>, vertically exaggerated{" "}
+            {scene?.terrain_exaggeration?.toFixed(1) ?? "2.5"}x for this view (adaptive — a flatter area gets boosted
+            more than a hillier one, same approach as the rainfall mode; building height is NOT exaggerated); (2)
+            water here is <strong>binary wet/dry extent, not depth</strong>{" "}
+            — MNDWI classifies "is this pixel water," not how deep, so it's shown as a single flat color instead of
+            depth-binned; (3) every scene has some cloud cover, and cloud/cloud-shadow pixels are masked out and
+            excluded, so the flooded area shown — especially at peak — is a <strong>LOWER BOUND</strong>, not the
+            full extent; (4) building heights are still footprint-size estimates, same caveat as the rainfall mode.
+          </span>
+        ) : (
+          <span>
+            <strong>A visualization aid, not a new simulation.</strong> Water depth here comes from the same
+            simulate_ponding() model the Pluvial Flood Simulator uses, run against whichever district's precomputed
+            elevation/land-cover grid covers this point (pilot district, or one of the Ayawaso West/Madina/Lower Volta
+            extended-coverage regions — see the caption below the scene), then cropped to a small area and shown in 3D.
+            Things to know before reading it: (1) the ground now shows <strong>real GEM-15 terrain relief</strong> —
+            a grid of small flat-topped cells at the DEM's native ~100m resolution, not a smooth survey mesh, so
+            expect a stepped rather than perfectly smooth surface, and it's <strong>vertically exaggerated{" "}
+            {scene?.terrain_exaggeration?.toFixed(1) ?? "2.5"}x</strong> for this view (adaptive — a flatter area
+            gets boosted more than a hillier one so it doesn't look like a flat tabletop) — building height and water
+            depth below are NOT exaggerated; (2){" "}
+            <strong>building heights are estimated</strong> from footprint size, not real survey data (OSM rarely has
+            building height for Accra); (3) water depth uses <strong>true scale, not exaggerated</strong> — so it will
+            often look thin next to a building, which is the honest picture, not a rendering bug; (4) the DEM feeding
+            the simulation has that area's mapped rivers/drains <strong>burned in</strong> so water routes toward real
+            channels instead of spreading as uniform sheet flow — a coarse ~100m-grid correction, not surveyed channel
+            geometry; (5) water is <strong>hidden under building footprints</strong> here so it never renders as
+            pooling through a wall — this only fixes the picture, it does NOT reroute that water around the building
+            (the CA simulation has no building obstacles), so treat footprint edges as a rendering cutoff, not a true
+            flood boundary.
+          </span>
+        )}
       </div>
 
       {sceneError && (
@@ -259,12 +321,17 @@ export function FloodView3D() {
                 value={addressInput}
                 onChange={(e) => setAddressInput(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && checkLocation()}
+                disabled={waterMode === "historical"}
               />
-              <button type="button" onClick={() => checkLocation()} disabled={geocoding}>
+              <button type="button" onClick={() => checkLocation()} disabled={geocoding || waterMode === "historical"}>
                 {geocoding ? "Checking…" : "Check"}
               </button>
             </div>
-            {geocodeError && <span className="error-text f3-geocode-error">{geocodeError}</span>}
+            {waterMode === "historical" ? (
+              <span className="section-caption">Locked to this event's own location — switch back to "Rainfall scenario" to search a different address.</span>
+            ) : (
+              geocodeError && <span className="error-text f3-geocode-error">{geocodeError}</span>
+            )}
           </label>
 
           <label className="f3-radius-row">
@@ -278,13 +345,48 @@ export function FloodView3D() {
             </select>
           </label>
 
-          <label className="f3-rainfall-row">
-            <span>Rainfall (mm)</span>
-            <div className="f3-slider-control">
-              <input type="range" min={0} max={180} step={5} value={rainfallMm} onChange={(e) => setRainfallMm(Number(e.target.value))} />
-              <span className="f3-slider-value">{rainfallMm}mm</span>
-            </div>
+          <label className="f3-radius-row">
+            <span>Water source</span>
+            <select
+              value={waterMode}
+              onChange={(e) => setWaterMode(e.target.value as "simulation" | "historical")}
+              disabled={historicalEvents.length === 0}
+            >
+              <option value="simulation">Rainfall scenario</option>
+              <option value="historical">Historical event (real satellite data)</option>
+            </select>
           </label>
+
+          {waterMode === "simulation" ? (
+            <label className="f3-rainfall-row">
+              <span>Rainfall (mm)</span>
+              <div className="f3-slider-control">
+                <input type="range" min={0} max={180} step={5} value={rainfallMm} onChange={(e) => setRainfallMm(Number(e.target.value))} />
+                <span className="f3-slider-value">{rainfallMm}mm</span>
+              </div>
+            </label>
+          ) : (
+            <>
+              <label className="f3-radius-row">
+                <span>Event</span>
+                <select value={selectedEventId ?? ""} onChange={(e) => handleEventChange(e.target.value)}>
+                  {historicalEvents.map((ev) => (
+                    <option key={ev.id} value={ev.id}>{ev.name}</option>
+                  ))}
+                </select>
+              </label>
+              <label className="f3-radius-row">
+                <span>Phase</span>
+                <select value={selectedPhase ?? ""} onChange={(e) => setSelectedPhase(e.target.value)}>
+                  {selectedEvent?.phases.map((ph) => (
+                    <option key={ph} value={ph}>
+                      {ph} ({selectedEvent.dates[ph]})
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </>
+          )}
         </div>
       </Card>
 
@@ -298,12 +400,18 @@ export function FloodView3D() {
         <>
           <Card>
             <div className="f3-play-row">
-              <button type="button" className="f3-play-button" onClick={playRise} disabled={playing || !scene}>
+              <button
+                type="button"
+                className="f3-play-button"
+                onClick={playRise}
+                disabled={playing || !scene || scene.water_source !== "simulated"}
+              >
                 {playing ? "Playing…" : "▶ Play rise"}
               </button>
               <p className="section-caption f3-play-caption">
-                "Play rise" replays the same CA model's own iteration order as a progression — there's no real-world
-                seconds-per-frame meaning, only earlier-vs-later in how the water redistributes.
+                {scene && scene.water_source !== "simulated"
+                  ? "Not available for a historical event — there's no CA progression to animate between 3 independent observed snapshots."
+                  : "\"Play rise\" replays the same CA model's own iteration order as a progression — there's no real-world seconds-per-frame meaning, only earlier-vs-later in how the water redistributes."}
               </p>
             </div>
             {playError && <p className="error-text">{playError}</p>}
@@ -315,27 +423,47 @@ export function FloodView3D() {
             <DeckGL key={viewKey} initialViewState={initialViewState} controller={true} layers={layers} />
             <FullscreenToggle targetRef={sceneWrapRef} />
             <div className="f3-scene-legend">
-              {DEPTH_LEGEND.map((d) => (
-                <span key={d.label}>
-                  {d.emoji} {d.label}
-                </span>
-              ))}
+              {scene?.water_source === "historical_event" ? (
+                <span>🟦 Observed flood extent (Sentinel-2 MNDWI, lower bound)</span>
+              ) : (
+                DEPTH_LEGEND.map((d) => (
+                  <span key={d.label}>
+                    {d.emoji} {d.label}
+                  </span>
+                ))
+              )}
             </div>
           </div>
 
           {scene && (
             <Card>
-              <p className="section-caption">
-                {point.label.split(",")[0]} · {scene.n_buildings} buildings · rainfall {rainfallMm}mm (converged
-                state) · {DEPTH_LEGEND.map((d) => `${d.emoji} ${d.label.split(" (")[0].toLowerCase()}`).join(" · ")}{" "}
-                standing water.
-                {scene.coverage !== "pilot" && <> Simulated using the {regionLabel(scene.coverage)} grid.</>}
-              </p>
-              <p className="section-caption">
-                Water extent is smoothed from a coarse ~100m simulation grid (only a handful of raw cells fall inside
-                this small a radius) — read the smooth-looking boundary as an approximate extent, not a surveyed
-                flood line.
-              </p>
+              {scene.water_source === "historical_event" ? (
+                <>
+                  <p className="section-caption">
+                    {point.label.split(",")[0]} · {scene.n_buildings} buildings · showing REAL observed flood extent
+                    for {selectedEvent?.name ?? selectedEventId} — {selectedPhase} phase ({scene.event_phase_date}).
+                  </p>
+                  <p className="section-caption">
+                    This is Sentinel-2 MNDWI water classification, not a depth model — extent only, at true scale, no
+                    vertical exaggeration. Cloud-masked pixels are excluded, so the "peak" extent especially is a
+                    lower bound, not the full flooded area.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p className="section-caption">
+                    {point.label.split(",")[0]} · {scene.n_buildings} buildings · rainfall {rainfallMm}mm (converged
+                    state) · {DEPTH_LEGEND.map((d) => `${d.emoji} ${d.label.split(" (")[0].toLowerCase()}`).join(" · ")}{" "}
+                    standing water.
+                    {scene.coverage !== "pilot" && <> Simulated using the {regionLabel(scene.coverage)} grid.</>}
+                  </p>
+                  <p className="section-caption">
+                    Water extent is smoothed from a coarse ~100m simulation grid (only a handful of raw cells fall inside
+                    this small a radius) — read the smooth-looking boundary as an approximate extent, not a surveyed
+                    flood line.
+                  </p>
+                </>
+              )}
               {scene.n_buildings === 0 && (
                 <p className="section-caption">No OSM building footprints returned for this area/radius — try a larger radius.</p>
               )}

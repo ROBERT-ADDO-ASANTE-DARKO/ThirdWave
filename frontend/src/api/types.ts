@@ -464,14 +464,46 @@ export interface Flood3DTerrainCell {
 // on the backend (see backend/routers/flood3d.py).
 export type Flood3DCoverage = string;
 
+// "simulated" = rainfall-driven CA model (simulate_ponding, depth-binned
+// colors). "historical_event" = real OBSERVED Sentinel-2 MNDWI flood
+// extent for a past event (see Flood3DHistoricalEvent) -- binary wet/dry
+// extent only, no depth, drawn as a single flat color; `event_phase_date`
+// is only present for this source.
+export type Flood3DWaterSource = "simulated" | "historical_event";
+
 export interface Flood3DResponse {
   bounds: Flood3DBounds;
   coverage: Flood3DCoverage;
+  water_source: Flood3DWaterSource;
+  event_phase_date?: string;
   terrain: Flood3DTerrainCell[];
+  // The vertical exaggeration actually applied to `terrain`'s elevations
+  // (and the height buildings/roads/water are draped onto) in THIS scene --
+  // adaptive per backend/routers/flood3d.py's _terrain_exaggeration, so a
+  // near-flat area (e.g. the Volta floodplain) gets boosted more than an
+  // already-hilly one. Building height and water depth are never scaled by
+  // this, see the warning banner.
+  terrain_exaggeration: number;
   buildings: Flood3DBuilding[];
   roads: Flood3DRoad[];
   water: Flood3DWaterPolygon[];
   n_buildings: number;
+}
+
+// backend/routers/flood3d.py's GET /flood-3d/historical-events -- real past
+// events with a persisted Sentinel-2 MNDWI water-extent mask available to
+// view in 3D instead of a rainfall scenario.
+export interface Flood3DHistoricalEvent {
+  id: string;
+  name: string;
+  lon: number;
+  lat: number;
+  phases: string[];
+  dates: Record<string, string>;
+}
+
+export interface Flood3DHistoricalEventsResponse {
+  events: Flood3DHistoricalEvent[];
 }
 
 // backend/routers/flood3d.py's GET /flood-3d/frames -- the "Play rise"

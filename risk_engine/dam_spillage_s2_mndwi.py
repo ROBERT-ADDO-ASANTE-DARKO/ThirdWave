@@ -224,8 +224,21 @@ def run_event(catalog, *, bbox, scenes, event_id, title, out_name, baseline_is_d
     plt.close(fig)
     summary_path = OUT_DIR / f"{out_name}_summary.json"
     summary_path.write_text(json.dumps(summary, indent=2))
+
+    # Persist the per-pixel boolean water masks themselves -- run_event()
+    # computes real baseline/peak/recession extent (w, above) but had only
+    # ever kept the rendered comparison PNG + scalar km2 stats; the masks
+    # are what backend/routers/flood3d.py's historical-event mode drapes
+    # over GEM-15 terrain for a real (not simulated) 3D view of this event.
+    masks_path = OUT_DIR / f"{out_name}_masks.npz"
+    np.savez_compressed(
+        masks_path,
+        water_baseline=w["baseline"], water_peak=w["peak"], water_recession=w["recession"],
+        bbox=np.array(bbox, dtype=np.float64), res_deg=np.float64(RES_DEG),
+    )
     log.info("saved -> %s", out_png)
     log.info("saved -> %s", summary_path)
+    log.info("saved -> %s", masks_path)
     log.info("%s S2: +%.1f km2 new flood at peak (%.0f%% AOI cloud-masked -> lower bound), "
              "%.1f km2 still flooded by %s",
              event_id, summary["new_flood_at_peak_km2"], cloud["peak"] * 100,

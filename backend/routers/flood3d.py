@@ -16,10 +16,16 @@ frontend's warning banner, not just here):
     and water polygons are draped onto it (their footprint vertices carry
     this same local terrain height as their z, with `elevation` still
     meaning height/depth ABOVE that, unchanged) so nothing floats or sinks
-    relative to the new ground. Ground relief is vertically exaggerated
-    (TERRAIN_VERTICAL_EXAGGERATION, currently 2.5x) so it reads at this
-    view's close-up ~500-800m radius -- building height and water depth
-    are NOT exaggerated, see below.
+    relative to the new ground. Ground relief is vertically exaggerated so
+    it reads at this view's close-up ~500-800m radius -- building height
+    and water depth are NOT exaggerated, see below. The factor is now
+    ADAPTIVE (see _terrain_exaggeration), not a fixed constant: a
+    genuinely near-flat crop (e.g. the Volta floodplain near Mepe, ~5m of
+    true relief over an 800m radius) is boosted much more than an already-
+    hilly one (e.g. Ayawaso West, Weija reservoir), so flat real terrain
+    doesn't just look like a flat tabletop. The actual factor used is
+    returned as `terrain_exaggeration` so the frontend can disclose the
+    real number instead of a hardcoded one.
   - Building heights are NOT real data (OSM rarely tags building height
     in Accra) -- each is a rough footprint-size estimate, not survey data.
   - Water depth uses TRUE scale, no vertical exaggeration.
@@ -27,6 +33,15 @@ frontend's warning banner, not just here):
     the CA simulation has no building obstacles, so this does not
     reroute that water; treat footprint edges as a rendering cutoff, not
     a true flood boundary.
+  - `water_source` is "simulated" (the above) by default, or
+    "historical_event" when `event`/`phase` are given -- real OBSERVED
+    Sentinel-2 MNDWI flood extent for a specific past event (currently
+    just the 2023 Akosombo/Kpong dam spillage), not a rainfall scenario.
+    That water has NO depth bins (MNDWI gives binary wet/dry extent, not
+    depth) -- every polygon gets one fixed color/height, see
+    HISTORICAL_WATER_COLOR/_ELEVATION. It's also a LOWER BOUND at peak
+    (cloud-masked pixels aren't counted -- see risk_engine/
+    dam_spillage_s2_mndwi.py's own summary.json note for this event).
 
 Covers 4 regions, each with its own precomputed DEM/WorldCover grid built
 by risk_engine/precompute_inundation_inputs.py: the pilot district plus
@@ -49,9 +64,11 @@ road_closure_score.py's rainfall-prefetch concurrency.
 
 from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
+from pathlib import Path
 
 import numpy as np
 import rasterio.features
+import rasterio.windows
 import requests
 from fastapi import APIRouter
 from PIL import Image
@@ -63,6 +80,24 @@ import route_engine
 from inundation_model import simulate_ponding, simulate_ponding_frames
 
 router = APIRouter(prefix="/flood-3d", tags=["flood-3d"])
+
+RISK_ENGINE_DATA_DIR = Path(__file__).parent.parent.parent / "risk_engine" / "data"
+
+# Real past events with a persisted Sentinel-2 MNDWI water-extent mask
+# (risk_engine/dam_spillage_s2_mndwi.py) available to drape in 3D instead
+# of a rainfall simulation -- see module docstring's water_source note.
+# lon/lat here is the event's own anchor point (from
+# risk_engine/data/historical_flood_events.json), used as this mode's
+# default location in the frontend.
+HISTORICAL_EVENTS = {
+    "AKOSOMBO-DAM-SPILLAGE-2023-09-15": {
+        "name": "2023 Akosombo/Kpong Dam spillage",
+        "masks_path": RISK_ENGINE_DATA_DIR / "dam_spillage_s2" / "AKOSOMBO-DAM-SPILLAGE-2023-09-15_masks.npz",
+        "lon": 0.427456, "lat": 6.0785368,
+        "phases": ["baseline", "peak", "recession"],
+        "dates": {"baseline": "2022-12-29", "peak": "2023-10-15", "recession": "2023-11-29"},
+    },
+}
 
 OVERPASS_URL = "https://overpass-api.de/api/interpreter"
 ITERATIONS = 250
@@ -79,10 +114,21 @@ DEPTH_BINS = [
 
 @lru_cache(maxsize=64)
 def _fetch_local_buildings(lat: float, lon: float, radius_m: int) -> list[list[list[float]]]:
-    query = f'[out:json][timeout:30];way["building"](around:{radius_m},{lat},{lon});out geom;'
+    # Client timeout (20s) is deliberately SHORTER than the frontend's own
+    # /flood-3d timeout (30s, see frontend/src/api/flood3d.ts) -- Overpass
+    # being slow/down (a recurring, documented issue with this public
+    # instance) used to block this call up to its old 45s timeout, which by
+    # itself guaranteed a frontend timeout error regardless of how fast
+    # everything else in the response was. Failing fast here instead (empty
+    # buildings, not an error -- see except below) keeps the rest of the
+    # response (terrain/water/roads) usable within the frontend's budget.
+    # The Overpass query's own [timeout:15] asks the SERVER to give up
+    # first, so a slow response is a clean early abort, not our own client
+    # cutting off mid-stream.
+    query = f'[out:json][timeout:15];way["building"](around:{radius_m},{lat},{lon});out geom;'
     headers = {"User-Agent": "ThirdWave-backend/1.0"}
     try:
-        resp = requests.post(OVERPASS_URL, data=query, headers=headers, timeout=45)
+        resp = requests.post(OVERPASS_URL, data=query, headers=headers, timeout=20)
         resp.raise_for_status()
         elements = resp.json().get("elements", [])
     except Exception:
@@ -131,10 +177,35 @@ def _road_records(G, minlon: float, minlat: float, maxlon: float, maxlat: float,
     return paths
 
 
-TERRAIN_VERTICAL_EXAGGERATION = 2.5  # applied to GROUND relief only -- building
-# height and water depth stay true scale (see module docstring); real relief
-# at this view's ~500-800m radius is tens of meters at most, which reads as
-# nearly flat against a fixed camera pitch without some exaggeration.
+TERRAIN_EXAGGERATION_FALLBACK = 2.5  # used only if local_dem is empty/all-NaN
+# (see _terrain_exaggeration's early-out) -- this view's original fixed value,
+# before this was made adaptive.
+TERRAIN_TARGET_EXAGGERATED_RANGE_M = 200.0  # what every view's exaggerated
+# relief aims for, regardless of its true scale -- chosen so a "typical"
+# already-hilly view (e.g. the pilot district, ~28-87m true relief depending
+# on point/radius, verified earlier this session) lands close to the
+# original fixed 2.5x it used before this was made adaptive.
+TERRAIN_EXAGGERATION_MIN = 1.0   # never shrink real relief
+TERRAIN_EXAGGERATION_MAX = 15.0  # cap so a near-flat crop (e.g. the Volta
+# floodplain near Mepe, ~5m of true relief here) doesn't turn into an
+# implausible spike field
+TERRAIN_MIN_RELIEF_FLOOR_M = 1.0  # avoid dividing by ~0 for a perfectly flat crop
+
+
+def _terrain_exaggeration(local_dem: np.ndarray) -> float:
+    """Solves for whatever factor makes THIS view's own true relief reach
+    TERRAIN_TARGET_EXAGGERATED_RANGE_M, so a genuinely near-flat crop still
+    reads as dimensional in 3D instead of looking like a flat tabletop,
+    while an already-hilly view doesn't get exaggerated far past that same
+    target either -- every view aims for roughly the same amount of visual
+    drama, clamped to [TERRAIN_EXAGGERATION_MIN, TERRAIN_EXAGGERATION_MAX]
+    so neither a perfectly flat crop nor an extremely hilly one produces an
+    absurd factor."""
+    if local_dem.size == 0 or not np.isfinite(local_dem).any():
+        return TERRAIN_EXAGGERATION_FALLBACK
+    true_relief = max(float(np.nanmax(local_dem) - np.nanmin(local_dem)), TERRAIN_MIN_RELIEF_FLOOR_M)
+    exaggeration = TERRAIN_TARGET_EXAGGERATED_RANGE_M / true_relief
+    return float(np.clip(exaggeration, TERRAIN_EXAGGERATION_MIN, TERRAIN_EXAGGERATION_MAX))
 
 
 def _local_terrain(local_dem: np.ndarray, crop_bounds):
@@ -142,16 +213,18 @@ def _local_terrain(local_dem: np.ndarray, crop_bounds):
     ~100m grid, giving the 3D scene's ground real relief instead of a flat
     plane. Elevation is baselined to this crop window's own minimum (so it
     reads the same way building/water elevation already does -- height
-    above local ground, not an absolute datum) and scaled by
-    TERRAIN_VERTICAL_EXAGGERATION.
+    above local ground, not an absolute datum) and scaled by this view's
+    own adaptive exaggeration factor (see _terrain_exaggeration).
 
     Also returns height_at(lon, lat): a nearest-cell lookup in that same
     baselined-and-exaggerated frame, used to drape buildings/roads/water
     onto this ground (their own `elevation`/depth is added ON TOP of this
-    and stays true scale, unchanged)."""
+    and stays true scale, unchanged); and the exaggeration factor itself,
+    so callers can disclose the real number used."""
     if local_dem.size == 0 or not np.isfinite(local_dem).any():
-        return [], (lambda lon, lat: 0.0)
+        return [], (lambda lon, lat: 0.0), TERRAIN_EXAGGERATION_BASE
 
+    exaggeration = _terrain_exaggeration(local_dem)
     crop_minlon, crop_minlat, crop_maxlon, crop_maxlat = crop_bounds
     rows, cols = local_dem.shape
     base = float(np.nanmin(local_dem))
@@ -162,7 +235,7 @@ def _local_terrain(local_dem: np.ndarray, crop_bounds):
         col = min(max(col, 0), cols - 1)
         row = min(max(row, 0), rows - 1)
         z = local_dem[row, col]
-        return float(z - base) * TERRAIN_VERTICAL_EXAGGERATION if np.isfinite(z) else 0.0
+        return float(z - base) * exaggeration if np.isfinite(z) else 0.0
 
     lons = np.linspace(crop_minlon, crop_maxlon, cols + 1)
     lats = np.linspace(crop_maxlat, crop_minlat, rows + 1)  # row 0 = north
@@ -177,9 +250,9 @@ def _local_terrain(local_dem: np.ndarray, crop_bounds):
                     [lons[c], lats[r]], [lons[c + 1], lats[r]],
                     [lons[c + 1], lats[r + 1]], [lons[c], lats[r + 1]],
                 ],
-                "elevation": float(z - base) * TERRAIN_VERTICAL_EXAGGERATION,
+                "elevation": float(z - base) * exaggeration,
             })
-    return records, height_at
+    return records, height_at, exaggeration
 
 
 def _local_window(dem_shape: tuple[int, int], bbox, lat0: float, lon0: float, radius_m: int):
@@ -279,8 +352,94 @@ def _water_records(local_depth: np.ndarray, crop_bounds, buildings_raw: list, he
     return records
 
 
+HISTORICAL_WATER_COLOR = [70, 130, 200, 190]
+HISTORICAL_WATER_ELEVATION = 0.3  # a small NOMINAL height purely so the extent
+# reads as a filled surface in 3D -- NOT a depth estimate. MNDWI (see
+# risk_engine/dam_spillage_s2_mndwi.py) only classifies wet/dry per pixel;
+# there's no real depth value to show, unlike the rainfall simulation's
+# DEPTH_BINS.
+
+
+@lru_cache(maxsize=8)
+def _load_historical_mask(event_id: str, phase: str):
+    d = np.load(HISTORICAL_EVENTS[event_id]["masks_path"])
+    return d[f"water_{phase}"], tuple(float(v) for v in d["bbox"])
+
+
+def _historical_water_records(event_id: str, phase: str, crop_bounds, buildings_raw: list, height_at) -> list[dict]:
+    """Real OBSERVED Sentinel-2 MNDWI water extent for one phase of a past
+    event, cropped to this view's window and drawn as a flat, single-color
+    extent -- see HISTORICAL_WATER_COLOR/_ELEVATION. Building-footprint
+    masking mirrors _water_records' treatment (same rendering-only
+    rationale, see module docstring)."""
+    mask, mask_bbox = _load_historical_mask(event_id, phase)
+    minlon, minlat, maxlon, maxlat = mask_bbox
+    rows, cols = mask.shape
+    mask_transform = rio_from_bounds(minlon, minlat, maxlon, maxlat, cols, rows)
+
+    crop_minlon, crop_minlat, crop_maxlon, crop_maxlat = crop_bounds
+    win = rasterio.windows.from_bounds(crop_minlon, crop_minlat, crop_maxlon, crop_maxlat, mask_transform)
+    r0, r1 = max(int(np.floor(win.row_off)), 0), min(int(np.ceil(win.row_off + win.height)), rows)
+    c0, c1 = max(int(np.floor(win.col_off)), 0), min(int(np.ceil(win.col_off + win.width)), cols)
+    if r1 <= r0 or c1 <= c0:
+        return []
+    local_mask = mask[r0:r1, c0:c1]
+    if local_mask.size == 0 or not local_mask.any():
+        return []
+
+    # local_mask's own true lon/lat window -- rounding r0/r1/c0/c1 to whole
+    # pixels can extend slightly past the requested crop_bounds.
+    local_minlon = minlon + c0 / cols * (maxlon - minlon)
+    local_maxlon = minlon + c1 / cols * (maxlon - minlon)
+    local_maxlat = maxlat - r0 / rows * (maxlat - minlat)
+    local_minlat = maxlat - r1 / rows * (maxlat - minlat)
+
+    # Nearest-neighbor upscale, not bilinear -- this is a hard boolean mask,
+    # blending it would invent fractional "half-wet" edge pixels.
+    up_img = Image.fromarray(local_mask.astype(np.uint8) * 255).resize(
+        (local_mask.shape[1] * UPSCALE, local_mask.shape[0] * UPSCALE), Image.Resampling.NEAREST,
+    )
+    up_mask = np.array(up_img) > 0
+    transform = rio_from_bounds(local_minlon, local_minlat, local_maxlon, local_maxlat, up_mask.shape[1], up_mask.shape[0])
+
+    if buildings_raw:
+        footprint_mask = rasterio.features.rasterize(
+            [({"type": "Polygon", "coordinates": [poly]}, 1) for poly in buildings_raw],
+            out_shape=up_mask.shape, transform=transform,
+            all_touched=True, fill=0, dtype=np.uint8,
+        ).astype(bool)
+        up_mask = up_mask & ~footprint_mask
+
+    records = []
+    for geom, val in rio_shapes(up_mask.astype(np.uint8), mask=up_mask, transform=transform):
+        if int(val) != 1:
+            continue
+        records.append({
+            "polygon": _drape(geom["coordinates"], height_at),
+            "elevation": HISTORICAL_WATER_ELEVATION,
+            "color": HISTORICAL_WATER_COLOR,
+        })
+    return records
+
+
+@router.get("/historical-events")
+def flood_3d_historical_events():
+    return {
+        "events": [
+            {"id": eid, "name": info["name"], "lon": info["lon"], "lat": info["lat"],
+             "phases": info["phases"], "dates": info["dates"]}
+            for eid, info in HISTORICAL_EVENTS.items()
+        ],
+    }
+
+
 @router.get("")
-def flood_3d(lat: float, lon: float, radius_m: int = 500, rainfall_mm: float = 60.0):
+def flood_3d(
+    lat: float, lon: float, radius_m: int = 500, rainfall_mm: float = 60.0,
+    event: str | None = None, phase: str | None = None,
+):
+    historical = event is not None and phase is not None and event in HISTORICAL_EVENTS
+
     region = route_engine.pick_region(lon, lat)
     dem, wc_int, bbox = geo_data.inundation_inputs(region)
     bbox = tuple(float(v) for v in bbox)
@@ -292,25 +451,39 @@ def flood_3d(lat: float, lon: float, radius_m: int = 500, rainfall_mm: float = 6
     dlon = radius_m / m_per_deg_lon
     minlon, minlat, maxlon, maxlat = lon - dlon, lat - dlat, lon + dlon, lat + dlat
 
-    with ThreadPoolExecutor(max_workers=2) as pool:
-        buildings_future = pool.submit(_fetch_local_buildings, lat, lon, radius_m)
-        depth_future = pool.submit(simulate_ponding, dem, wc_int, rainfall_mm=rainfall_mm, iterations=ITERATIONS)
-        buildings_raw = buildings_future.result()
-        depth_full = depth_future.result()
+    if historical:
+        # No simulate_ponding() needed -- real cost savings, not just a
+        # different water source -- the historical mask is already computed.
+        buildings_raw = _fetch_local_buildings(lat, lon, radius_m)
+    else:
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            buildings_future = pool.submit(_fetch_local_buildings, lat, lon, radius_m)
+            depth_future = pool.submit(simulate_ponding, dem, wc_int, rainfall_mm=rainfall_mm, iterations=ITERATIONS)
+            buildings_raw = buildings_future.result()
+            depth_full = depth_future.result()
 
     (r0, r1, c0, c1), crop_bounds = _local_window(dem.shape, bbox, lat, lon, radius_m)
-    local_depth = depth_full[r0:r1, c0:c1]
-    terrain, height_at = _local_terrain(dem[r0:r1, c0:c1], crop_bounds)
+    terrain, height_at, exaggeration = _local_terrain(dem[r0:r1, c0:c1], crop_bounds)
 
-    return {
+    if historical:
+        water = _historical_water_records(event, phase, crop_bounds, buildings_raw, height_at)
+    else:
+        water = _water_records(depth_full[r0:r1, c0:c1], crop_bounds, buildings_raw, height_at)
+
+    response = {
         "bounds": {"minlon": minlon, "minlat": minlat, "maxlon": maxlon, "maxlat": maxlat},
         "coverage": region,
+        "water_source": "historical_event" if historical else "simulated",
         "terrain": terrain,
+        "terrain_exaggeration": round(exaggeration, 2),
         "buildings": _building_records(buildings_raw, lat, height_at),
         "roads": _road_records(G, minlon, minlat, maxlon, maxlat, height_at),
-        "water": _water_records(local_depth, crop_bounds, buildings_raw, height_at),
+        "water": water,
         "n_buildings": len(buildings_raw),
     }
+    if historical:
+        response["event_phase_date"] = HISTORICAL_EVENTS[event]["dates"][phase]
+    return response
 
 
 @router.get("/frames")
@@ -331,6 +504,6 @@ def flood_3d_frames(lat: float, lon: float, radius_m: int = 500, rainfall_mm: fl
     depth_frames = simulate_ponding_frames(dem, wc_int, rainfall_mm=rainfall_mm, iterations=ITERATIONS, n_frames=n_frames)
 
     (r0, r1, c0, c1), crop_bounds = _local_window(dem.shape, bbox, lat, lon, radius_m)
-    _, height_at = _local_terrain(dem[r0:r1, c0:c1], crop_bounds)
+    _, height_at, _ = _local_terrain(dem[r0:r1, c0:c1], crop_bounds)
     frames = [_water_records(f[r0:r1, c0:c1], crop_bounds, buildings_raw, height_at) for f in depth_frames]
     return {"frames": frames}
