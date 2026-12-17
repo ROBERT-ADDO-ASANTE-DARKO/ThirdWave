@@ -1037,6 +1037,16 @@ def zone_info_for_point(lon: float, lat: float, label: str | None = None) -> dic
     events = nearby_historical_events(lat, lon)
     zone = zone_for_point(lon, lat)
 
+    # zone_for_point() also matches the Ayawaso West/Madina/Lower Volta
+    # extended-coverage grids (added later for serialize_report()'s benefit),
+    # but its hit there is a reduced dict (id/score/level/assembly/extended)
+    # with no confidence or contributing_factors. Treat that as a pilot miss
+    # so the richer extended-coverage branch below (which knows how to build
+    # those fields' absence into a proper coverage-noted response) runs
+    # instead of crashing on a KeyError.
+    if zone and zone.get("extended"):
+        zone = None
+
     if zone:
         zone_id = zone["id"].replace("RZ-", "")
         out = {
