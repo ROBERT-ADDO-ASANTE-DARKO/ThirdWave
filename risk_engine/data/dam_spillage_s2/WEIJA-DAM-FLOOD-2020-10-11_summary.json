@@ -14,11 +14,11 @@
     "recession": "2020-11-04"
   },
   "aoi_cloud_masked_pct": {
-    "baseline": 3.5,
-    "peak": 99.2,
-    "recession": 10.7
+    "baseline": 58.9,
+    "peak": 99.3,
+    "recession": 29.8
   },
-  "baseline_open_water_km2": 4.28,
+  "baseline_open_water_km2": 1.78,
   "new_flood_at_peak_km2": 0.0,
   "receded_by_recession_km2": 0.0,
   "still_flooded_at_recession_km2": 0.0,
