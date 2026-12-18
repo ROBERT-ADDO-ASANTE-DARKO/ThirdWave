@@ -86,14 +86,22 @@ RISK_ENGINE_DATA_DIR = Path(__file__).parent.parent.parent / "risk_engine" / "da
 # Real past events with a persisted Sentinel-2 MNDWI water-extent mask
 # (risk_engine/dam_spillage_s2_mndwi.py) available to drape in 3D instead
 # of a rainfall simulation -- see module docstring's water_source note.
-# lon/lat here is the event's own anchor point (from
-# risk_engine/data/historical_flood_events.json), used as this mode's
-# default location in the frontend.
+# lon/lat here is this mode's default camera location in the frontend, NOT
+# a claim about a specific named place -- picked for where the river's own
+# curvature actually reads as a meander at this view's close-up radius, not
+# just the historical event's own documented "most affected" anchor (Mepe,
+# 0.427456/6.0785368, from risk_engine/data/historical_flood_events.json).
+# That original point sits almost exactly at the apex of the basin's big
+# bend, where the channel's tangent is locally flat -- confirmed by
+# comparing the live crop against the raw MNDWI mask that this anchor was
+# producing what looked like a straight edge, not a bug, just the wrong
+# point for a tight radius. This one sits on a visibly sharp S-bend a few
+# km upstream instead, still on the exact same documented flood corridor.
 HISTORICAL_EVENTS = {
     "AKOSOMBO-DAM-SPILLAGE-2023-09-15": {
         "name": "2023 Akosombo/Kpong Dam spillage",
         "masks_path": RISK_ENGINE_DATA_DIR / "dam_spillage_s2" / "AKOSOMBO-DAM-SPILLAGE-2023-09-15_masks.npz",
-        "lon": 0.427456, "lat": 6.0785368,
+        "lon": 0.393, "lat": 6.055,
         "phases": ["baseline", "peak", "recession"],
         "dates": {"baseline": "2022-12-29", "peak": "2023-10-15", "recession": "2023-11-29"},
     },
@@ -443,7 +451,12 @@ def flood_3d(
     region = route_engine.pick_region(lon, lat)
     dem, wc_int, bbox = geo_data.inundation_inputs(region)
     bbox = tuple(float(v) for v in bbox)
-    dem, wc_int, bbox = _sim_crop(dem, wc_int, bbox, lat, lon, region)
+    if not historical:
+        # _sim_crop's 5km window exists only to bound simulate_ponding()'s
+        # cost -- historical mode never calls it, so skipping this keeps
+        # the FULL regional dem/bbox available and lets radius_m go well
+        # past 5km without being clipped to an unrelated, smaller window.
+        dem, wc_int, bbox = _sim_crop(dem, wc_int, bbox, lat, lon, region)
     G = route_engine.load_graph(region)
 
     m_per_deg_lon = M_PER_DEG_LAT * np.cos(np.radians(lat))

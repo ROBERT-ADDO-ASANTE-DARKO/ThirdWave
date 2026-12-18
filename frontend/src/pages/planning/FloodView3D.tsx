@@ -15,6 +15,14 @@ import "./FloodView3D.css";
 // notes this screen's warning banner repeats.
 
 const RADIUS_OPTIONS = [300, 500, 800] as const;
+// Historical mode has no simulate_ponding() cost tied to radius_m (the
+// water is a precomputed mask, not a live CA run), so it can offer a much
+// wider view -- useful since a river's meander is a multi-km feature that
+// a <=800m radius often can't show as a visible curve at all (confirmed:
+// the default anchor used to sit right at a bend's apex, where even an
+// 800m crop reads as a flat line -- not a bug, just too tight a window).
+const HISTORICAL_RADIUS_OPTIONS = [500, 800, 2000, 4000] as const;
+const HISTORICAL_DEFAULT_RADIUS_M = 2000;
 const DEFAULT_ADDRESS = "Kwame Nkrumah Circle";
 
 const TERRAIN_LOW_COLOR: [number, number, number] = [142, 180, 120];
@@ -124,6 +132,7 @@ export function FloodView3D() {
     setSelectedPhase(ev.phases[0]);
     setAddressInput(ev.name);
     setGeocodeError(null);
+    setRadiusM(HISTORICAL_DEFAULT_RADIUS_M);
     setPoint({ lat: ev.lat, lon: ev.lon, label: ev.name });
   }, [waterMode, selectedEventId, historicalEvents]);
 
@@ -134,6 +143,7 @@ export function FloodView3D() {
       setSelectedPhase(ev.phases[0]);
       setAddressInput(ev.name);
       setGeocodeError(null);
+      setRadiusM(HISTORICAL_DEFAULT_RADIUS_M);
       setPoint({ lat: ev.lat, lon: ev.lon, label: ev.name });
     }
   }
@@ -250,14 +260,31 @@ export function FloodView3D() {
       ]
     : [];
 
-  const viewKey = point ? `${point.lat.toFixed(5)},${point.lon.toFixed(5)}` : "none";
-  const initialViewState = {
-    longitude: point?.lon ?? -0.2037,
-    latitude: point?.lat ?? 5.5642,
+  const DEFAULT_BEARING = 15;
+  const [viewState, setViewState] = useState({
+    longitude: -0.2037,
+    latitude: 5.5642,
     zoom: 16.2,
     pitch: 55,
-    bearing: 15,
-  };
+    bearing: DEFAULT_BEARING,
+  });
+
+  // Re-centers on a new point without resetting the zoom/pitch/bearing the
+  // user may have already dragged to -- a controlled viewState (not the
+  // old initialViewState + remount-by-key trick) is what makes that
+  // possible, and is also what the rotate buttons below write into.
+  useEffect(() => {
+    if (!point) return;
+    setViewState((vs) => ({ ...vs, longitude: point.lon, latitude: point.lat }));
+  }, [point]);
+
+  function rotateBy(deltaBearing: number) {
+    setViewState((vs) => ({ ...vs, bearing: vs.bearing + deltaBearing }));
+  }
+
+  function resetRotation() {
+    setViewState((vs) => ({ ...vs, bearing: DEFAULT_BEARING }));
+  }
 
   return (
     <>
@@ -337,7 +364,7 @@ export function FloodView3D() {
           <label className="f3-radius-row">
             <span>View radius</span>
             <select value={radiusM} onChange={(e) => setRadiusM(Number(e.target.value))}>
-              {RADIUS_OPTIONS.map((r) => (
+              {(waterMode === "historical" ? HISTORICAL_RADIUS_OPTIONS : RADIUS_OPTIONS).map((r) => (
                 <option key={r} value={r}>
                   {r}m
                 </option>
@@ -420,8 +447,24 @@ export function FloodView3D() {
           {sceneLoading && <p className="section-caption">Building scene…</p>}
 
           <div className="f3-scene-wrap" ref={sceneWrapRef}>
-            <DeckGL key={viewKey} initialViewState={initialViewState} controller={true} layers={layers} />
+            <DeckGL
+              viewState={viewState}
+              onViewStateChange={({ viewState: vs }) => setViewState(vs as typeof viewState)}
+              controller={true}
+              layers={layers}
+            />
             <FullscreenToggle targetRef={sceneWrapRef} />
+            <div className="f3-rotate-controls">
+              <button type="button" title="Rotate left" aria-label="Rotate left" onClick={() => rotateBy(-30)}>
+                ↺
+              </button>
+              <button type="button" title="Reset rotation" aria-label="Reset rotation" onClick={resetRotation}>
+                ⟲
+              </button>
+              <button type="button" title="Rotate right" aria-label="Rotate right" onClick={() => rotateBy(30)}>
+                ↻
+              </button>
+            </div>
             <div className="f3-scene-legend">
               {scene?.water_source === "historical_event" ? (
                 <span>🟦 Observed flood extent (Sentinel-2 MNDWI, lower bound)</span>
