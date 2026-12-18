@@ -56,9 +56,10 @@ pick_region() itself already documents). `coverage` in the response is
 that resolved region name, so the frontend can show which district's grid
 is behind the current view.
 
-Building-fetch (Overpass) and the CA simulation are independent (one
-network-bound, one CPU-bound) and run concurrently rather than
-sequentially -- same "don't let independent slow calls sum" fix as
+Building-fetch (a pre-extracted local GeoParquet index when built, else
+live Overpass -- see BUILDINGS_INDEX_PATH) and the CA simulation are
+independent (one I/O-bound, one CPU-bound) and run concurrently rather
+than sequentially -- same "don't let independent slow calls sum" fix as
 road_closure_score.py's rainfall-prefetch concurrency.
 """
 
@@ -112,6 +113,56 @@ ITERATIONS = 250
 UPSCALE = 8
 M_PER_DEG_LAT = 111_320.0
 
+# Pre-extracted buildings for every area this router can ever serve
+# (risk_engine/build_local_buildings_index.py, run once offline -- see
+# that script's docstring for why a per-request pyrosm/Overpass query
+# isn't good enough: an earlier attempt at a live per-request local-PBF
+# query was reverted for taking over two minutes on a cold bbox, well
+# past the frontend's 30s timeout). Not committed (regenerable from the
+# same gitignored risk_engine/cache/ghana-latest.osm.pbf extract
+# gem15_3d_terrain_plot.py uses). None of this is required for the app to
+# run -- _fetch_local_buildings() falls back to live Overpass when this
+# file hasn't been built.
+BUILDINGS_INDEX_PATH = Path(__file__).parent.parent.parent / "risk_engine" / "cache" / "ghana_buildings_coverage.parquet"
+_buildings_gdf = None  # lazy-loaded once, not at import time (keeps a
+# backend that never touches /flood-3d from paying this file's load cost)
+
+
+def _load_buildings_index():
+    global _buildings_gdf
+    if _buildings_gdf is None and BUILDINGS_INDEX_PATH.exists():
+        import geopandas as gpd
+
+        gdf = gpd.read_parquet(BUILDINGS_INDEX_PATH)
+        _ = gdf.sindex  # build the spatial index now, not on the first request
+        _buildings_gdf = gdf
+    return _buildings_gdf
+
+
+def _fetch_buildings_from_index(lat: float, lon: float, radius_m: int) -> list[list[list[float]]] | None:
+    """In-memory spatial-index alternative to the live Overpass query
+    below. Returns None (not []) when the index hasn't been built, so the
+    caller falls back to Overpass instead of silently reporting zero
+    buildings for an area that may well have some. Unlike a per-request
+    PBF scan, a bbox query against an already-loaded, already-indexed
+    GeoDataFrame is reliably fast (milliseconds) regardless of OS page
+    cache state."""
+    gdf = _load_buildings_index()
+    if gdf is None:
+        return None
+    dlat = radius_m / M_PER_DEG_LAT
+    dlon = radius_m / (M_PER_DEG_LAT * np.cos(np.radians(lat)))
+    sub = gdf.cx[lon - dlon : lon + dlon, lat - dlat : lat + dlat]
+    buildings = []
+    for geom in sub.geometry:
+        polys = geom.geoms if geom.geom_type == "MultiPolygon" else [geom]
+        for poly in polys:
+            coords = list(poly.exterior.coords)
+            if len(coords) >= 3:
+                buildings.append([[c[0], c[1]] for c in coords])
+    return buildings
+
+
 # (lower_m, upper_m, representative_elevation_m, color_rgba)
 DEPTH_BINS = [
     (0.02, 0.15, 0.10, [130, 190, 230, 160]),
@@ -122,6 +173,10 @@ DEPTH_BINS = [
 
 @lru_cache(maxsize=64)
 def _fetch_local_buildings(lat: float, lon: float, radius_m: int) -> list[list[list[float]]]:
+    local = _fetch_buildings_from_index(lat, lon, radius_m)
+    if local is not None:
+        return local
+
     # Client timeout (20s) is deliberately SHORTER than the frontend's own
     # /flood-3d timeout (30s, see frontend/src/api/flood3d.ts) -- Overpass
     # being slow/down (a recurring, documented issue with this public
