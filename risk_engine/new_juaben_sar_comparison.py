@@ -18,6 +18,16 @@ scene lands on the actual flood dates (heavy rain Sept 30 - Oct 3, 2022;
 river overflow peaked ~Oct 2), so "peak" here is the nearest same-orbit
 scene, 6 days after. Read margins as indicative.
 
+A second, likely bigger caveat (see EVENT["known_limitation"] below):
+Sentinel-2 true color over this AOI (data/akwadum_s2_truecolor_recession.png)
+shows dense, closed forest/vegetation canopy across the whole floodplain --
+no open channel is visible even optically. Sentinel-1's C-band (~5.6cm
+wavelength) interacts mostly with the top of a canopy and barely
+penetrates to a water surface underneath closed, leafy vegetation, unlike
+longer-wavelength L-band SAR (ALOS PALSAR, NISAR), which is what's
+actually used for flooded-forest mapping. So this result (0.0 km2
+detected) may reflect a structural blind spot, not just the revisit gap.
+
 Usage
 ─────
     python3 new_juaben_sar_comparison.py
@@ -42,6 +52,18 @@ EVENT = {
     "baseline": "2022-09-27",   # nearest same-orbit scene before the Sept 30 - Oct 3 rain spell
     "peak": "2022-10-09",       # nearest same-orbit scene after the Oct 2-3 peak (6 days later -- no earlier scene)
     "recession": "2022-10-21",  # ~12 days after that
+    "known_limitation": "Detected 0.0 km2 -- a FALSE NEGATIVE almost certainly driven by two compounding "
+        "factors, not evidence this river-overflow event didn't happen. (1) Same revisit-gap issue as the "
+        "Sept 2026 Weija event: the nearest same-orbit scene lands 6 days after the Oct 2-3 peak, by which "
+        "point a river flood (which recedes faster than a reservoir spillage) may have already dropped. "
+        "(2) Sentinel-2 true color over this AOI (akwadum_s2_truecolor_recession.png) shows dense, closed "
+        "forest/vegetation canopy across the whole floodplain, with no open channel visible even optically. "
+        "Sentinel-1's C-band (~5.6cm) wavelength interacts mostly with the canopy top and has little "
+        "penetration to a water surface underneath closed canopy -- unlike longer-wavelength L-band SAR "
+        "(ALOS PALSAR, NISAR), the actual tool used for flooded-forest mapping. So unlike the Weija events "
+        "(open floodplain, a genuine revisit-gap-only limitation), this site may be structurally invisible "
+        "to C-band VV change detection regardless of timing -- closer to Kwame Nkrumah Circle's "
+        "street-drainage case (SAR structurally can't see it) than to a simple missed-the-right-day problem.",
 }
 
 

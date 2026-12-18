@@ -18,7 +18,8 @@
       "new_flood_at_peak_km2": 0.0,
       "receded_by_recession_km2": 0.0,
       "still_flooded_at_recession_km2": 0.0,
-      "method": "Sentinel-1 RTC (calibrated gamma0) VV change detection: >|3|dB drop baseline->peak, pre-existing water excluded (adaptive: max of -17 dB and the baseline's 8th percentile), blobs <8px removed. Rain-wetted soil also darkens VV -- read margins as indicative, not a surveyed flood line."
+      "method": "Sentinel-1 RTC (calibrated gamma0) VV change detection: >|3|dB drop baseline->peak, pre-existing water excluded (adaptive: max of -17 dB and the baseline's 8th percentile), blobs <8px removed. Rain-wetted soil also darkens VV -- read margins as indicative, not a surveyed flood line.",
+      "known_limitation": "Detected 0.0 km2 -- a FALSE NEGATIVE almost certainly driven by two compounding factors, not evidence this river-overflow event didn't happen. (1) Same revisit-gap issue as the Sept 2026 Weija event: the nearest same-orbit scene lands 6 days after the Oct 2-3 peak, by which point a river flood (which recedes faster than a reservoir spillage) may have already dropped. (2) Sentinel-2 true color over this AOI (akwadum_s2_truecolor_recession.png) shows dense, closed forest/vegetation canopy across the whole floodplain, with no open channel visible even optically. Sentinel-1's C-band (~5.6cm) wavelength interacts mostly with the canopy top and has little penetration to a water surface underneath closed canopy -- unlike longer-wavelength L-band SAR (ALOS PALSAR, NISAR), the actual tool used for flooded-forest mapping. So unlike the Weija events (open floodplain, a genuine revisit-gap-only limitation), this site may be structurally invisible to C-band VV change detection regardless of timing -- closer to Kwame Nkrumah Circle's street-drainage case (SAR structurally can't see it) than to a simple missed-the-right-day problem."
     }
   ]
 }
