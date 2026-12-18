@@ -18,9 +18,14 @@
     "peak": 99.3,
     "recession": 29.8
   },
-  "baseline_open_water_km2": 1.78,
-  "new_flood_at_peak_km2": 0.0,
-  "receded_by_recession_km2": 0.0,
-  "still_flooded_at_recession_km2": 0.0,
-  "note": "new_flood is a LOWER BOUND: 99% of the AOI was cloud-masked in the peak scene, so flooding under those clouds is not counted. Optical complements the SAR result in dam_spillage_sar/ (radar had no cloud issue but noisier margins); where both are clear they should broadly agree."
+  "cloud_filled_km2": {
+    "baseline": 1.1,
+    "peak": 2.51,
+    "recession": 1.2
+  },
+  "baseline_open_water_km2": 2.88,
+  "new_flood_at_peak_km2": 0.54,
+  "receded_by_recession_km2": 0.44,
+  "still_flooded_at_recession_km2": 0.1,
+  "note": "Cloud gaps in the optical scene are filled from Sentinel-1 SAR change detection (dam_spillage_sar/WEIJA-DAM-FLOOD-2020-10-11_sar_masks.npz, scene dates: baseline 2020-10-07, peak 2020-10-13, recession 2020-10-31) -- baseline +1.10 km2, peak +2.51 km2, recession +1.20 km2 added this way. Remaining cloud gap (no SAR fill available there either) is still a LOWER BOUND: baseline 0.0%, peak 0.0%, recession 0.0% of the AOI."
 }

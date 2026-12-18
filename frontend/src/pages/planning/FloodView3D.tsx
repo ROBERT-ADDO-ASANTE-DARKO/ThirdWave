@@ -488,8 +488,9 @@ export function FloodView3D() {
                   </p>
                   <p className="section-caption">
                     This is Sentinel-2 MNDWI water classification, not a depth model — extent only, at true scale, no
-                    vertical exaggeration. Cloud-masked pixels are excluded, so the "peak" extent especially is a
-                    lower bound, not the full flooded area.
+                    vertical exaggeration. Cloud-masked pixels in the optical scene are filled in from Sentinel-1
+                    radar (not blocked by cloud) where available; any remaining gap is still a lower bound, not the
+                    full flooded area.
                   </p>
                 </>
               ) : (

@@ -10,9 +10,10 @@ Water Index):
 
     MNDWI = (Green_B03 - SWIR_B11) / (Green_B03 + SWIR_B11)      water: MNDWI > MNDWI_THR
 
-Only Akosombo is done here. Checked scene-by-scene: the 2026 Weija spillage
-has no usable low-cloud Sentinel-2 scene near its (short, flashy) peak --
-2026-05-27 itself is 92% cloud -- so radar is the only option there.
+Covers Akosombo and the 2017/2020 Weija events (see run()). Checked
+scene-by-scene: the 2026 Weija spillages have no usable low-cloud
+Sentinel-2 scene near their (short, flashy) peaks -- 2026-05-27 itself is
+92% cloud -- so radar is the only option for those two.
 
 For Akosombo, the peak and recession windows have near-clear passes, but
 the immediate pre-flood period (Aug-Sep 2023) is uniformly ~85-99% cloud
@@ -28,10 +29,16 @@ read as noise near the margins.
     recession                  2023-11-29   ~5%  cloud   (one day off the SAR script's recession date)
 
 Cloud honesty: every scene has SOME cloud. Cloudy / cloud-shadow pixels
-(from the L2A SCL band) are masked to NaN and excluded, and the
-cloud-masked fraction of the AOI is reported per scene. Where cloud
-obscured part of the AOI at peak, the detected new-flood area is a LOWER
-BOUND, not a full extent -- stated in the output.
+(from the L2A SCL band) are masked to NaN, and the cloud-masked fraction
+of the AOI is reported per scene (aoi_cloud_masked_pct). Those gaps are
+no longer simply excluded, though -- see _sar_fill(): wherever
+dam_spillage_sar_comparison.py has already been run for the same event,
+its independent Sentinel-1 SAR estimate (cloud-proof, but noisier) is
+used to patch the specific pixels MNDWI couldn't see through cloud,
+reported per scene as cloud_filled_km2. Only pixels with NO usable scene
+from EITHER sensor remain a true LOWER BOUND -- stated in the output's
+`note` field, which reports that remaining gap, not the original
+(pre-fill) cloud fraction.
 
 Usage
 -----
@@ -47,6 +54,7 @@ from pathlib import Path
 
 import numpy as np
 from scipy import ndimage
+from PIL import Image
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -61,6 +69,7 @@ log = logging.getLogger(__name__)
 
 HERE = Path(__file__).parent
 OUT_DIR = HERE / "data" / "dam_spillage_s2"
+SAR_OUT_DIR = HERE / "data" / "dam_spillage_sar"
 
 RES_DEG = 0.00045                    # ~50 m; finer than the SAR grid, to use S2's resolution
 MNDWI_THR = 0.0                      # standard MNDWI open-water cutoff
@@ -163,6 +172,40 @@ def _despeckle(mask: np.ndarray) -> np.ndarray:
     return np.isin(labels, keep) if keep else np.zeros_like(mask)
 
 
+def _sar_fill(phase: str, event_id: str, out_shape) -> np.ndarray | None:
+    """SAR's own best absolute-water estimate for `phase`, resampled onto
+    the MNDWI grid (`out_shape`) -- used to patch pixels Sentinel-2
+    couldn't see through cloud. Returns None if dam_spillage_sar_comparison.py
+    hasn't been run for this event (opportunistic: events without a SAR
+    run keep the old MNDWI-only, cloud-excluded behavior unchanged).
+
+    SAR has no notion of "the unmodified baseline/peak/recession scene",
+    only a change-detection delta against its own baseline -- so each
+    phase maps to SAR's own best absolute-water read for that date:
+      baseline  -> baseline_water
+      peak      -> baseline_water | new_at_peak
+      recession -> baseline_water | still_flooded
+    """
+    masks_path = SAR_OUT_DIR / f"{event_id}_sar_masks.npz"
+    if not masks_path.exists():
+        return None
+    d = np.load(masks_path)
+    if phase == "baseline":
+        sar_mask = d["baseline_water"]
+    elif phase == "peak":
+        sar_mask = d["baseline_water"] | d["new_at_peak"]
+    else:
+        sar_mask = d["baseline_water"] | d["still_flooded"]
+
+    # Nearest-neighbor only -- this is a hard boolean mask (same rule
+    # backend/routers/flood3d.py's _historical_water_records follows),
+    # never bilinear.
+    up = Image.fromarray(sar_mask.astype(np.uint8) * 255).resize(
+        (out_shape[1], out_shape[0]), Image.Resampling.NEAREST,
+    )
+    return np.array(up) > 0
+
+
 def run_event(catalog, *, bbox, scenes, event_id, title, out_name, baseline_is_dry_season_ref=True, search_days=3):
     mndwi, dates, cloud = {}, {}, {}
     for phase, date in scenes.items():
@@ -172,28 +215,72 @@ def run_event(catalog, *, bbox, scenes, event_id, title, out_name, baseline_is_d
     px_km2 = _pixel_area_km2(bbox, shape_rc)
 
     w = {p: _water(mndwi[p]) for p in SCENES}
-    both_bp = np.isfinite(mndwi["baseline"]) & np.isfinite(mndwi["peak"])
-    both_pr = np.isfinite(mndwi["peak"]) & np.isfinite(mndwi["recession"])
+    valid = {p: np.isfinite(mndwi[p]) for p in SCENES}
+
+    # Hybrid cloud-gap fill: wherever Sentinel-2 was cloud-masked, patch in
+    # Sentinel-1 SAR's own (cloud-proof, but noisier) water estimate for
+    # that phase -- see _sar_fill(). Only ADDS water inside cloud-masked
+    # pixels; a real MNDWI detection is never overridden. Pixels SAR fills
+    # also get promoted from "unknown" to "valid", so they count toward
+    # new_flood/receded/still_flooded below instead of being silently
+    # excluded like every other cloud-masked pixel still is.
+    cloud_filled_km2 = {}
+    sar_scene_dates = None
+    for phase in SCENES:
+        cloud_mask = ~valid[phase]
+        if not cloud_mask.any():
+            continue
+        fill = _sar_fill(phase, event_id, w[phase].shape)
+        if fill is None:
+            continue
+        added = cloud_mask & fill & ~w[phase]
+        w[phase] = w[phase] | (cloud_mask & fill)
+        valid[phase] = valid[phase] | cloud_mask
+        cloud_filled_km2[phase] = round(float(added.sum() * px_km2), 2)
+        if sar_scene_dates is None:
+            d = np.load(SAR_OUT_DIR / f"{event_id}_sar_masks.npz")
+            sar_scene_dates = {p: str(d[f"scene_date_{p}"]) for p in ("baseline", "peak", "recession")}
+
+    both_bp = valid["baseline"] & valid["peak"]
+    both_pr = valid["peak"] & valid["recession"]
 
     new_flood = _despeckle(w["peak"] & ~w["baseline"] & both_bp)
     receded = new_flood & both_pr & ~w["recession"]
     still_flooded = new_flood & both_pr & w["recession"]
 
     baseline_label = "dry-season reference water" if baseline_is_dry_season_ref else "pre-event baseline water"
+    remaining_cloud_pct = {p: round(float((~valid[p]).mean()) * 100, 1) for p in SCENES}
+
+    def _per_phase(d, unit):
+        return ", ".join(f"{p} +{d[p]:.2f}{unit}" for p in ("baseline", "peak", "recession") if p in d)
+
+    if cloud_filled_km2:
+        note = (
+            "Cloud gaps in the optical scene are filled from Sentinel-1 SAR change detection "
+            f"(dam_spillage_sar/{event_id}_sar_masks.npz, scene dates: "
+            f"{', '.join(f'{p} {sar_scene_dates[p]}' for p in ('baseline', 'peak', 'recession'))}) -- "
+            f"{_per_phase(cloud_filled_km2, ' km2')} added this way. Remaining cloud gap (no SAR fill "
+            f"available there either) is still a LOWER BOUND: "
+            f"{', '.join(f'{p} {remaining_cloud_pct[p]:.1f}%' for p in ('baseline', 'peak', 'recession'))} of the AOI."
+        )
+    else:
+        note = (
+            f"new_flood is a LOWER BOUND: {cloud['peak']*100:.0f}% of the AOI was cloud-masked "
+            "in the peak scene, so flooding under those clouds is not counted. No Sentinel-1 SAR "
+            "masks found for this event (run dam_spillage_sar_comparison.py first) to fill the gap."
+        )
     summary = {
         "event_id": event_id,
         "sensor": "Sentinel-2 L2A, MNDWI = (B03-B11)/(B03+B11), water > %.2f" % MNDWI_THR,
         "bbox": list(bbox), "resolution_deg": RES_DEG,
         "scene_dates": dates,
         "aoi_cloud_masked_pct": {p: round(cloud[p] * 100, 1) for p in scenes},
+        "cloud_filled_km2": cloud_filled_km2,
         "baseline_open_water_km2": round(float(w["baseline"].sum()) * px_km2, 2),
         "new_flood_at_peak_km2": round(float(new_flood.sum()) * px_km2, 2),
         "receded_by_recession_km2": round(float(receded.sum()) * px_km2, 2),
         "still_flooded_at_recession_km2": round(float(still_flooded.sum()) * px_km2, 2),
-        "note": f"new_flood is a LOWER BOUND: {cloud['peak']*100:.0f}% of the AOI was cloud-masked "
-                "in the peak scene, so flooding under those clouds is not counted. "
-                "Optical complements the SAR result in dam_spillage_sar/ (radar had no cloud issue "
-                "but noisier margins); where both are clear they should broadly agree.",
+        "note": note,
     }
 
     fig, axes = plt.subplots(2, 3, figsize=(15, 9))

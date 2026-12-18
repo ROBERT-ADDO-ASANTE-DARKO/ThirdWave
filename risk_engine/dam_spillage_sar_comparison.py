@@ -270,6 +270,21 @@ def run_event(catalog, ev: dict) -> dict:
     fig.savefig(out_png, dpi=110)
     plt.close(fig)
     log.info("  saved -> %s", out_png)
+
+    # Persist the per-pixel boolean masks -- discarded after the comparison
+    # PNG/summary.json until now. dam_spillage_s2_mndwi.py's hybrid cloud-
+    # gap fill reads these to patch Sentinel-2 MNDWI's cloud-masked pixels
+    # with SAR's own (cloud-proof, but noisier) water estimate -- see that
+    # module's _sar_fill().
+    masks_path = OUT_DIR / f"{ev['event_id']}_sar_masks.npz"
+    np.savez_compressed(
+        masks_path,
+        baseline_water=baseline_water, new_at_peak=new_at_peak, still_flooded=still_flooded,
+        bbox=np.array(bbox, dtype=np.float64), pixel_deg=np.float64(PIXEL_DEG),
+        scene_date_baseline=scene_dates["baseline"], scene_date_peak=scene_dates["peak"],
+        scene_date_recession=scene_dates["recession"],
+    )
+    log.info("  saved -> %s", masks_path)
     return summary
 
 
