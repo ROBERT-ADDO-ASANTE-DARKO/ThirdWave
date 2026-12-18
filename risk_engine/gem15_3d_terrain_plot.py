@@ -7,6 +7,14 @@ Standalone investigation script, not wired into the production pipeline.
 Reuses _read_gem15_window()/_make_transform() unchanged so this renders
 exactly the same elevation values the scoring pipeline actually reads.
 
+render(..., show_buildings=True) extrudes OSM building footprints onto the
+terrain (landmark-scale crops only -- see GHANA_EXTRACT_PATH's own
+comment). Buildings come from a local Geofabrik Ghana extract when
+downloaded (fast, reliable), falling back to live Overpass otherwise (the
+public instances were down/rate-limited across every mirror tried for an
+extended stretch of this project's development, which is why the local
+extract is the preferred path).
+
 Usage
 -----
     python3 gem15_3d_terrain_plot.py
@@ -60,6 +68,39 @@ BUILDING_FILL_COLOR = (176 / 255, 164 / 255, 148 / 255, 0.92)  # matches
 # static renders and the live 3D view read as the same visual language.
 BUILDING_LINE_COLOR = (120 / 255, 110 / 255, 95 / 255, 1.0)  # matches that
 # same file's BUILDING_LINE_COLOR.
+
+# Geofabrik's Ghana country extract (not committed -- see .gitignore's
+# risk_engine/cache/ rule -- download with:
+#   curl -L -o cache/ghana-latest.osm.pbf https://download.geofabrik.de/africa/ghana-latest.osm.pbf
+# ~110MB). Primary building source when present: a local pyrosm query
+# against this file is both faster and far more reliable than the public
+# Overpass instances below, which were down/rate-limited across every
+# mirror tried (overpass-api.de, kumi.systems, osm.ch, nchc.org.tw,
+# private.coffee) for an extended stretch this session. Live Overpass
+# stays as the fallback for anyone who hasn't downloaded the extract.
+GHANA_EXTRACT_PATH = HERE / "cache" / "ghana-latest.osm.pbf"
+
+
+def _fetch_bbox_buildings_local(bbox) -> list[list[list[float]]] | None:
+    """Building footprints from the local Ghana extract -- returns None
+    (not []) when the extract file isn't present, so the caller can fall
+    back to live Overpass instead of silently reporting zero buildings for
+    an area that may well have some."""
+    if not GHANA_EXTRACT_PATH.exists():
+        return None
+    from pyrosm import OSM
+
+    minlon, minlat, maxlon, maxlat = bbox
+    osm = OSM(str(GHANA_EXTRACT_PATH), bounding_box=[minlon, minlat, maxlon, maxlat])
+    gdf = osm.get_buildings()
+    buildings = []
+    for geom in gdf.geometry:
+        polys = geom.geoms if geom.geom_type == "MultiPolygon" else [geom]
+        for poly in polys:
+            coords = list(poly.exterior.coords)
+            if len(coords) >= 3:
+                buildings.append([[lon, lat] for lon, lat in coords])
+    return buildings
 
 
 def _fetch_bbox_buildings(bbox) -> list[list[list[float]]]:
@@ -179,9 +220,13 @@ def render(bbox, title: str, out_png: Path, vert_exag: float = 0.00015, show_bui
     n_buildings = 0
     if show_buildings:
         lat0 = (minlat + maxlat) / 2
-        buildings = _fetch_bbox_buildings(bbox)
+        buildings = _fetch_bbox_buildings_local(bbox)
+        source = "local Ghana extract"
+        if buildings is None:
+            buildings = _fetch_bbox_buildings(bbox)
+            source = "live Overpass"
         n_buildings = len(buildings)
-        log.info("fetched %d OSM building footprints", n_buildings)
+        log.info("fetched %d OSM building footprints (%s)", n_buildings, source)
         if buildings:
             def elev_at(lon, lat):
                 col = int(np.clip((lon - minlon) / (maxlon - minlon) * (cols - 1), 0, cols - 1))

@@ -111,8 +111,10 @@ docstring for why this replaced Copernicus DEM GLO-30), and OpenStreetMap/
 Overpass. They're not needed to run the app,
 only to recompute it. They need a few extra packages not in
 `requirements.txt`: `pystac-client`, `planetary-computer`, `torch` (for the
-SAR2SAR despeckling step), `matplotlib` (diagnostics), and for the Amsterdam rehearsal
-`pyswmm`, `swmm-toolkit`, `pyproj`, `scipy`. Entry points:
+SAR2SAR despeckling step), `matplotlib` (diagnostics), `pyrosm` (local OSM
+building-footprint extracts, used by `gem15_3d_terrain_plot.py`'s
+`show_buildings` option -- see that module's docstring), and for the
+Amsterdam rehearsal `pyswmm`, `swmm-toolkit`, `pyproj`, `scipy`. Entry points:
 `geospatial_vulnerability.py` (assembly-level scoring), `risk_grid.py`
 (fine 500m grid), `build_road_network.py` (routing graph),
 `precompute_inundation_inputs.py` (pluvial simulator inputs),
