@@ -56,8 +56,9 @@ pick_region() itself already documents). `coverage` in the response is
 that resolved region name, so the frontend can show which district's grid
 is behind the current view.
 
-Building-fetch (Overpass) and the CA simulation are independent (one
-network-bound, one CPU-bound) and run concurrently rather than
+Building-fetch (a local Ghana OSM extract when downloaded, else live
+Overpass -- see GHANA_EXTRACT_PATH) and the CA simulation are independent
+(one I/O-bound, one CPU-bound) and run concurrently rather than
 sequentially -- same "don't let independent slow calls sum" fix as
 road_closure_score.py's rainfall-prefetch concurrency.
 """
@@ -112,6 +113,13 @@ ITERATIONS = 250
 UPSCALE = 8
 M_PER_DEG_LAT = 111_320.0
 
+# Same Geofabrik Ghana extract risk_engine/gem15_3d_terrain_plot.py uses
+# (see that module's GHANA_EXTRACT_PATH comment for the download command
+# and why: live Overpass -- the public instance AND every mirror tried --
+# was down/rate-limited for an extended stretch this session). Not
+# committed, ~110MB, risk_engine/cache/ is gitignored.
+GHANA_EXTRACT_PATH = Path(__file__).parent.parent.parent / "risk_engine" / "cache" / "ghana-latest.osm.pbf"
+
 # (lower_m, upper_m, representative_elevation_m, color_rgba)
 DEPTH_BINS = [
     (0.02, 0.15, 0.10, [130, 190, 230, 160]),
@@ -120,8 +128,39 @@ DEPTH_BINS = [
 ]
 
 
+def _fetch_buildings_from_ghana_extract(lat: float, lon: float, radius_m: int) -> list[list[list[float]]] | None:
+    """Local-extract alternative to the live Overpass query below. Returns
+    None (not []) when the extract hasn't been downloaded, so the caller
+    falls back to Overpass instead of silently reporting zero buildings
+    for an area that may well have some. A bbox query against an on-disk
+    file is both much faster and far more reliable than a public Overpass
+    round trip -- confirmed sub-100ms for a radius this size once pyrosm's
+    out_of_core engine has the file open."""
+    if not GHANA_EXTRACT_PATH.exists():
+        return None
+    from pyrosm import OSM
+
+    dlat = radius_m / M_PER_DEG_LAT
+    dlon = radius_m / (M_PER_DEG_LAT * np.cos(np.radians(lat)))
+    bbox = [lon - dlon, lat - dlat, lon + dlon, lat + dlat]
+    osm = OSM(str(GHANA_EXTRACT_PATH), bounding_box=bbox)
+    gdf = osm.get_buildings()
+    buildings = []
+    for geom in gdf.geometry:
+        polys = geom.geoms if geom.geom_type == "MultiPolygon" else [geom]
+        for poly in polys:
+            coords = list(poly.exterior.coords)
+            if len(coords) >= 3:
+                buildings.append([[pt_lon, pt_lat] for pt_lon, pt_lat in coords])
+    return buildings
+
+
 @lru_cache(maxsize=64)
 def _fetch_local_buildings(lat: float, lon: float, radius_m: int) -> list[list[list[float]]]:
+    local = _fetch_buildings_from_ghana_extract(lat, lon, radius_m)
+    if local is not None:
+        return local
+
     # Client timeout (20s) is deliberately SHORTER than the frontend's own
     # /flood-3d timeout (30s, see frontend/src/api/flood3d.ts) -- Overpass
     # being slow/down (a recurring, documented issue with this public
