@@ -27,9 +27,3 @@ planetary-computer
 odc-stac
 rasterio
 matplotlib
-
-# Only on the lazy-import path inside flood3d.py's
-# _fetch_buildings_from_ghana_extract() -- skipped entirely (falls back to
-# live Overpass) unless risk_engine/cache/ghana-latest.osm.pbf has been
-# downloaded, so a deployment that hasn't done that can still skip this.
-pyrosm
