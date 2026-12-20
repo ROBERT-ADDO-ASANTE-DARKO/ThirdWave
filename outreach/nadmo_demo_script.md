@@ -78,7 +78,40 @@ Nkrumah Circle or Kaneshie — and:
 3. Use the rotate controls to show the terrain from a couple of angles
    — it reads as a real, inspectable 3D scene, not a static image.
 
-## 4. Citizen reporting (2-3 minutes)
+## 4. GARID site cross-reference — their own data, validated independently (2-3 minutes)
+
+This is the strongest bridge into the ask, because it isn't a demo of our
+own data — it's an audit against something GARID published themselves.
+
+- Open the 3D Flood View, use the new "GARID site" picker, and jump
+  straight to the Old Fadama/Korle Lagoon cluster.
+- Explain what happened: we took GARID's own published Google Earth
+  project (25 planned drainage, solid-waste, and community-upgrading
+  sites across the Odaw Basin) and cross-referenced each one against
+  ThirdWave's own risk grid and its independent historical-flood log —
+  without ever seeing GARID's own site-selection rationale.
+- Three honest findings worth saying out loud:
+  1. 8 of GARID's drainage/dredging/bridge sites score High on ThirdWave's
+     own grid, and 12 of the 25 sites overall land within 1.5km of a
+     real, previously-documented flood (almost all on the Old
+     Fadama/Korle Lagoon/Kwame Nkrumah Circle corridor) — two
+     independent methods agreeing GARID picked the right corridor.
+  2. GARID's own site list surfaced a real coverage gap in ThirdWave:
+     13 of these 25 sites originally fell entirely outside the modeled
+     pilot area, which is why the grid was extended to 4 more assemblies
+     (Ga East, Ga Central, Ga North, Okaikwei North) specifically so
+     every GARID site could be scored properly.
+  3. One honest open question, worth raising if it fits naturally: the
+     3 proposed detention ponds and the solid-waste transfer station all
+     score Low and sit ~5km from any documented flood — plausible if
+     they're deliberately sited upstream to intercept runoff before it
+     reaches the high-risk zone downstream, but we can't confirm design
+     intent from public data alone.
+- Land it on: "We did all of this from your own public KML export —
+  imagine what we could show with your actual drainage network data."
+  That line sets up the ask directly.
+
+## 5. Citizen reporting (2-3 minutes)
 
 Flip to the citizen app (or describe it if not installed on the demo
 device): photo-validated incident reports, corroborated against SAR/news
@@ -87,7 +120,7 @@ government map clusters. This is the piece that doesn't require NADMO to
 have sensors everywhere — citizens become the sensor network in
 underinstrumented areas.
 
-## 5. The ask (2 minutes)
+## 6. The ask (2 minutes)
 
 This is the actual point of the meeting, so don't bury it:
 
@@ -123,7 +156,13 @@ This is the actual point of the meeting, so don't bury it:
   "FloodWatch Ghana" repo, floodwatchgh.com) but none are officially
   used by NADMO and at least one explicitly uses synthetic demo data —
   ThirdWave's differentiator is real data sources end-to-end plus
-  documented, honest validation against real historical events.
+  documented, honest validation against real historical events. Worth
+  adding, if it fits naturally: this meeting itself — an active
+  GARID/NADMO data conversation, started from ThirdWave's own outreach —
+  is further than this project has confirmed any of those other efforts
+  getting. Don't overstate it as a fact about what they haven't done
+  (that was never actually checked), just that it's a concrete step
+  this project has taken that the others don't visibly show.
 
 ## Before the actual meeting
 
