@@ -114,7 +114,14 @@ only to recompute it. They need a few extra packages not in
 SAR2SAR despeckling step), `matplotlib` (diagnostics), `pyrosm` (local OSM
 building-footprint extracts, used by `gem15_3d_terrain_plot.py`'s
 `show_buildings` option -- see that module's docstring), and for the
-Amsterdam rehearsal `pyswmm`, `swmm-toolkit`, `pyproj`, `scipy`. Entry points:
+Amsterdam rehearsal `pyswmm`, `swmm-toolkit`, `pyproj`, `scipy`. The NISAR
+capability rehearsals (`nisar_sar_comparison.py`'s shared machinery, used
+by `kaziranga_nisar_proxy.py` -- not a Ghana event -- and
+`samreboi_nisar_proxy.py` -- a Ghana event, but see its own docstring for
+why it's not a clean before/during/after) additionally need `asf_search`
+and `h5py`, plus a free NASA Earthdata Login (`EARTHDATA_USERNAME`/
+`EARTHDATA_PASSWORD` env vars) and ~7 GB of disk per date (3 dates per
+event). Entry points:
 `geospatial_vulnerability.py` (assembly-level scoring), `risk_grid.py`
 (fine 500m grid), `build_road_network.py` (routing graph),
 `precompute_inundation_inputs.py` (pluvial simulator inputs),
