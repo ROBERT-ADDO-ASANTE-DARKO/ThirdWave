@@ -119,7 +119,7 @@ def _get_top_risk_zones(n: int = 5, level_filter: str | None = None) -> dict:
 
 
 def _get_assembly_comparison() -> dict:
-    """Pilot's 7 assemblies plus the 3 extended-coverage regions' 9
+    """Pilot's 11 assemblies plus the 3 extended-coverage regions' 9
     assemblies (Madina, Ayawaso West, and Lower Volta's 7), each tagged
     with `coverage` so a caller/Claude can tell a full-fidelity pilot
     figure from a reduced-fidelity extended one -- same distinction the
@@ -141,7 +141,7 @@ def _get_assembly_comparison() -> dict:
 
 
 def _get_drain_priority(n: int = 5) -> dict:
-    """Pilot's 1013-cell grid plus the 3 extended-coverage regions' grids,
+    """Pilot's 2200-cell grid plus the 3 extended-coverage regions' grids,
     merged into one list and sorted by closest building-to-waterway
     distance -- every region has its own real channel-encroachment index
     computed the same way, so this is a straightforward merge, not a

@@ -40,12 +40,12 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s  %(message)s", datef
 log = logging.getLogger(__name__)
 
 HERE = Path(__file__).parent
-GRID_N = 180  # coarser than the production 1013-cell grid -- plenty for a visual, keeps the render fast
+GRID_N = 180  # coarser than the production 2200-cell grid -- plenty for a visual, keeps the render fast
 
-# Pilot district's overall extent (union of the 7 risk_zones.json zones,
+# Pilot district's overall extent (union of the 11 risk_zones.json zones,
 # same bbox diff_gem15_all_zones.py uses), padded slightly.
 _PILOT_PAD = 0.01
-PILOT_BBOX = (-0.427612 - _PILOT_PAD, 5.469727 - _PILOT_PAD, -0.175360 + _PILOT_PAD, 5.613871 + _PILOT_PAD)
+PILOT_BBOX = (-0.427612 - _PILOT_PAD, 5.469727 - _PILOT_PAD, -0.175110 + _PILOT_PAD, 5.808257 + _PILOT_PAD)
 
 # Same Overpass instance/retry spirit as backend/routers/flood3d.py's
 # _fetch_local_buildings -- that one fails fast (no retry) because it's on

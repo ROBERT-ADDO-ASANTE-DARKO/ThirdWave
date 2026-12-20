@@ -131,11 +131,13 @@ def render():
 
     scope = st.radio(
         "Coverage",
-        ["Pilot district (7 assemblies)", "Extended coverage (10 districts)", "Lower Volta basin (7 districts)"],
+        ["Pilot district (11 assemblies)", "Extended coverage (10 districts)", "Lower Volta basin (7 districts)"],
         horizontal=True,
-        help="Pilot district is the MVP's actual scope (spec Section 2.1), now 7 assemblies after "
-             "extending to Weija Gbawe (documented recurring dam-release flooding -- see project "
-             "notes). Extended coverage adds 3 more districts with documented flood history "
+        help="Pilot district is the MVP's actual scope (spec Section 2.1), now 11 assemblies after "
+             "extending to Weija Gbawe (documented recurring dam-release flooding) and, more recently, "
+             "Ga Central/East/North + Okaikwei North Municipal (added to cross-reference GARID's "
+             "published flood-mitigation project sites -- see project notes). Extended coverage adds "
+             "3 more districts with documented flood history "
              "(Ga South, Tema, Ashaiman), added for regional context -- not part of the MVP pilot deliverable. "
              "Lower Volta basin is a separate, non-contiguous region (~150km away, spanning 3 regions) added "
              "for the 2023 Akosombo/Kpong dam-spillage flood history -- full pilot-grade treatment (fine grid, "

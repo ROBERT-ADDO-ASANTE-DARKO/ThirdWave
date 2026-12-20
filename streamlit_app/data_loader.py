@@ -22,7 +22,7 @@ DATA_DIR = Path(__file__).parent.parent / "risk_engine" / "data"
 
 @st.cache_data
 def load_assembly_scores() -> pd.DataFrame:
-    """The 7-assembly pilot vulnerability scores (geospatial_vulnerability.py output)."""
+    """The 11-assembly pilot vulnerability scores (geospatial_vulnerability.py output)."""
     raw = json.loads((DATA_DIR / "pilot_zone_vulnerability.json").read_text())
     rows = []
     for name, r in raw.items():

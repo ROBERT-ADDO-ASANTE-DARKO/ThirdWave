@@ -3,7 +3,7 @@ route_engine.py — Phase 4 feature #5, Safer Routing During Heavy Rainfall.
 
 Ported from streamlit_app/features/citizen_routing.py, same precomputed
 graph (risk_engine/build_road_network.py: OSMnx road network + risk-weighted
-edge costs from the 1013-cell grid) and same two-shortest-paths logic
+edge costs from the 2200-cell grid) and same two-shortest-paths logic
 (networkx Dijkstra: fastest-by-distance vs. risk-weighted-by-vulnerability).
 
 Named route_engine.py rather than routing.py on purpose -- routers/routing.py
@@ -14,7 +14,7 @@ routers/forecast.py (see project history); renamed before that happened here.
 
 Dropped from the port: OSMnx's ox.distance.nearest_nodes(), which would
 pull OSMnx (and its native-dependency chain) into the backend's runtime
-requirements just to snap one lat/lon to the nearest graph node. 22,552
+requirements just to snap one lat/lon to the nearest graph node. 52,675
 nodes is small enough that a vectorized numpy haversine over every node,
 done fresh per request, is both simpler and fast enough -- no spatial index
 needed.

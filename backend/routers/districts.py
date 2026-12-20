@@ -7,11 +7,16 @@ workflow).
 
 Three coverage scopes, all backed by real risk_engine/ output, nothing
 fabricated to fill a gap:
-  - /pilot: the 7-assembly MVP pilot scope (geo_data.py's
-    assembly_scores()/assembly_geometries()), full component breakdown.
-  - /extended: 11 districts (7 pilot + Ayawaso West, Ga South, Tema,
-    Ashaiman), added for regional context, not part of the MVP pilot
-    deliverable. Minimal field set -- see
+  - /pilot: the 11-assembly MVP pilot scope (geo_data.py's
+    assembly_scores()/assembly_geometries()) -- the original 7, plus Ga
+    Central/East/North and Okaikwei North Municipal (added to
+    cross-reference GARID's published flood-mitigation project sites,
+    several of which fell outside every previously-scored assembly) --
+    full component breakdown.
+  - /extended: a separate 11 districts (the original 7 pilot assemblies
+    + Ayawaso West, Ga South, Tema, Ashaiman), added for regional
+    context, not part of the MVP pilot deliverable. Minimal field set --
+    see
     geo_data.extended_assembly_scores()'s docstring.
   - /lower-volta: 7 Lower Volta basin districts, a separate,
     non-contiguous region added for the 2023 Akosombo/Kpong dam-spillage

@@ -7,8 +7,8 @@ instead of @st.cache_data (no Streamlit runtime here) -- same effect
 (load from disk once, reuse the in-memory object after), different
 decorator.
 
-Phase 1 simplification, noted rather than silently dropped: only the 7
-pilot-district assemblies and the 1013-cell pilot grid get the FULL
+Phase 1 simplification, noted rather than silently dropped: only the 11
+pilot-district assemblies and the 2200-cell pilot grid get the FULL
 scoring pipeline (contributing_factors, confidence) here. Three
 extended-coverage regions -- Ayawaso West (covers East Legon),
 La-Nkwantanang-Madina, and Lower Volta (Ada East/West, South/North/
@@ -52,7 +52,7 @@ def risk_zones() -> list[dict]:
 
 @lru_cache(maxsize=1)
 def pilot_risk_grid() -> list[dict]:
-    """The full 1013-cell pilot grid with each component score as a flat
+    """The full 2200-cell pilot grid with each component score as a flat
     numeric field (water_occ_pct/low_elev_frac_pct/impervious_pct/...) --
     same file streamlit_app/data_loader.load_risk_grid_gdf() reads. Unlike
     risk_zones()'s contributing_factors (human-readable text + value,
@@ -175,7 +175,7 @@ def grid_thresholds() -> dict:
 
 @lru_cache(maxsize=1)
 def assembly_scores() -> list[dict]:
-    """The 7-assembly pilot vulnerability scores -- same file and shape as
+    """The 11-assembly pilot vulnerability scores -- same file and shape as
     streamlit_app/data_loader.load_assembly_scores(), just a plain list of
     dicts here instead of a pandas DataFrame (this backend has no other use
     for pandas, so not worth adding as a dependency for one table)."""
@@ -724,7 +724,7 @@ def _confirm_extended_assembly(lon: float, lat: float, claimed_assembly: str) ->
 
 
 def assign_district(lon: float, lat: float) -> str | None:
-    """Point-in-polygon against the 7 pilot assemblies, falling back to
+    """Point-in-polygon against the 11 pilot assemblies, falling back to
     the Ayawaso West, Madina, and Lower Volta extended-coverage grids so a
     report submitted from East Legon, Madina, or the Lower Volta region
     gets tagged with its real district instead of silently None.
@@ -950,7 +950,7 @@ def geocode_address(address: str) -> dict:
 @lru_cache(maxsize=1)
 def _known_landmarks() -> list[str]:
     """Seed list for suggest_places()'s local/instant match -- assembled
-    from dicts this backend already has (assembly_scores()'s 7 pilot
+    from dicts this backend already has (assembly_scores()'s 11 pilot
     names, _ASSEMBLY_NAME_ALIASES'/_ASSEMBLY_EVIDENCE_IMAGES' keys/values)
     rather than retyped by hand, so it can't silently drift out of sync
     with them, plus a short hand-picked list of well-known Accra

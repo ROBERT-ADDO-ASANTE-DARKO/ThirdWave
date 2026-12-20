@@ -8,7 +8,7 @@
           -0.437612304999968
         ],
         [
-          5.62267089800009,
+          5.818256702999983,
           -0.165109862999818
         ]
       ],
@@ -21,8 +21,8 @@
         },
         "dem_elevation": {
           "file": "dem_elevation.png",
-          "min_m": 0.0,
-          "max_m": 110.6,
+          "min_m": -0.3,
+          "max_m": 278.8,
           "legend": "Copernicus DEM 30m elevation (green = low-lying/flood-prone, brown = higher ground)"
         },
         "worldcover": {

@@ -1,7 +1,7 @@
 # ThirdWave
 
 A flood early-warning system for Accra, Ghana. ThirdWave fuses free satellite
-data into an explainable flood-vulnerability score for a 7-assembly pilot
+data into an explainable flood-vulnerability score for an 11-assembly pilot
 district, and puts it in front of the two people who need it during a
 storm: the government officer deciding where to send a pump crew, and the
 resident deciding whether to leave.
@@ -16,7 +16,7 @@ tools that say plainly what they are and aren't.
 
 ```
 Sentinel-1 SAR ──┐
-GEM-15 DTM ──────┼──► Fusion engine ──► Risk zones (1013 cells) ──┬──► Government console
+GEM-15 DTM ──────┼──► Fusion engine ──► Risk zones (2200 cells) ──┬──► Government console
 ESA WorldCover ──┤     (offline,          score + factors        │      dashboard · simulators · AI chat
 OSM ─────────────┘      precomputed)                             └──► Citizen app
                                                                         alerts · routing · reporting
@@ -126,7 +126,9 @@ event). Entry points:
 (fine 500m grid), `build_road_network.py` (routing graph),
 `precompute_inundation_inputs.py` (pluvial simulator inputs),
 `extended_coverage.py` / `lower_volta_coverage.py` (the two extended-coverage
-regions described above).
+regions described above), `garid_sites_risk_crossref.py` (cross-references
+GARID's published project sites against the pilot risk grid -- the analysis
+that motivated extending the pilot to the 4 newest assemblies above).
 
 ## Project structure
 
@@ -146,10 +148,15 @@ ui_prototype/          An earlier static HTML mockup of the risk map
 
 ## Pilot scope
 
-7 assemblies: Accra Metropolis, Korle Klottey, Ablekuma Central/North/West,
+11 assemblies: Accra Metropolis, Korle Klottey, Ablekuma Central/North/West,
 Ayawaso Central, and Weija Gbawe (added after 3 documented dam-release
-floods there in 2022, 2025, and 2026 — see `historical_flood_events.json`)
-— 1013 scored zones on a ~500m grid. Extended-coverage scoring for 3
+floods there in 2022, 2025, and 2026 — see `historical_flood_events.json`),
+plus Ga Central Municipal, Ga East, Ga North Municipal, and Okaikwei North
+Municipal (added to cross-reference GARID's published flood-mitigation
+project sites — `garid_sites_risk_crossref.py` — several of which,
+including all 3 proposed detention ponds, fell outside every previously-
+scored assembly) — 2200 scored zones on a ~500m grid. Extended-coverage
+scoring for 3
 further districts with documented flood history (Ga South, Tema, Ashaiman)
 is included for regional context, not as part of the MVP pilot deliverable.
 

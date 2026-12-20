@@ -1,58 +1,90 @@
 {
   "Ablekuma Central Municipal": {
     "zone_id": "ablekuma_central_municipal",
-    "vulnerability_score": 30.4,
-    "rainfall_6h_warning_mm": 51.8,
-    "rainfall_6h_critical_mm": 95.0,
-    "river_level_warning_m": 3.64,
-    "river_level_critical_m": 4.54
+    "vulnerability_score": 28.0,
+    "rainfall_6h_warning_mm": 52.4,
+    "rainfall_6h_critical_mm": 96.1,
+    "river_level_warning_m": 3.66,
+    "river_level_critical_m": 4.58
   },
   "Ablekuma North Municipal": {
     "zone_id": "ablekuma_north_municipal",
-    "vulnerability_score": 24.8,
-    "rainfall_6h_warning_mm": 53.3,
-    "rainfall_6h_critical_mm": 97.7,
-    "river_level_warning_m": 3.7,
-    "river_level_critical_m": 4.63
+    "vulnerability_score": 23.3,
+    "rainfall_6h_warning_mm": 53.7,
+    "rainfall_6h_critical_mm": 98.5,
+    "river_level_warning_m": 3.72,
+    "river_level_critical_m": 4.65
   },
   "Ablekuma West Municipal": {
     "zone_id": "ablekuma_west_municipal",
+    "vulnerability_score": 29.8,
+    "rainfall_6h_warning_mm": 52.0,
+    "rainfall_6h_critical_mm": 95.2,
+    "river_level_warning_m": 3.64,
+    "river_level_critical_m": 4.55
+  },
+  "Accra Metropolis": {
+    "zone_id": "accra_metropolis",
     "vulnerability_score": 31.3,
     "rainfall_6h_warning_mm": 51.5,
     "rainfall_6h_critical_mm": 94.5,
     "river_level_warning_m": 3.62,
     "river_level_critical_m": 4.53
   },
-  "Accra Metropolis": {
-    "zone_id": "accra_metropolis",
-    "vulnerability_score": 35.0,
-    "rainfall_6h_warning_mm": 50.6,
-    "rainfall_6h_critical_mm": 92.7,
-    "river_level_warning_m": 3.58,
-    "river_level_critical_m": 4.47
-  },
   "Ayawaso Central Municipal": {
     "zone_id": "ayawaso_central_municipal",
-    "vulnerability_score": 26.9,
-    "rainfall_6h_warning_mm": 52.7,
-    "rainfall_6h_critical_mm": 96.7,
-    "river_level_warning_m": 3.68,
-    "river_level_critical_m": 4.6
+    "vulnerability_score": 23.4,
+    "rainfall_6h_warning_mm": 53.7,
+    "rainfall_6h_critical_mm": 98.4,
+    "river_level_warning_m": 3.72,
+    "river_level_critical_m": 4.65
   },
   "Korle Klottey Municipal": {
     "zone_id": "korle_klottey_municipal",
-    "vulnerability_score": 26.8,
-    "rainfall_6h_warning_mm": 52.8,
-    "rainfall_6h_critical_mm": 96.7,
-    "river_level_warning_m": 3.68,
-    "river_level_critical_m": 4.6
+    "vulnerability_score": 24.1,
+    "rainfall_6h_warning_mm": 53.5,
+    "rainfall_6h_critical_mm": 98.1,
+    "river_level_warning_m": 3.71,
+    "river_level_critical_m": 4.64
   },
   "Weija Gbawe Municipal": {
     "zone_id": "weija_gbawe_municipal",
-    "vulnerability_score": 21.5,
-    "rainfall_6h_warning_mm": 54.2,
-    "rainfall_6h_critical_mm": 99.4,
-    "river_level_warning_m": 3.74,
-    "river_level_critical_m": 4.68
+    "vulnerability_score": 20.0,
+    "rainfall_6h_warning_mm": 54.6,
+    "rainfall_6h_critical_mm": 100.1,
+    "river_level_warning_m": 3.76,
+    "river_level_critical_m": 4.7
+  },
+  "Ga Central Municipal": {
+    "zone_id": "ga_central_municipal",
+    "vulnerability_score": 19.6,
+    "rainfall_6h_warning_mm": 54.7,
+    "rainfall_6h_critical_mm": 100.3,
+    "river_level_warning_m": 3.76,
+    "river_level_critical_m": 4.71
+  },
+  "Ga East": {
+    "zone_id": "ga_east",
+    "vulnerability_score": 18.0,
+    "rainfall_6h_warning_mm": 55.1,
+    "rainfall_6h_critical_mm": 101.1,
+    "river_level_warning_m": 3.78,
+    "river_level_critical_m": 4.73
+  },
+  "Ga North Municipal": {
+    "zone_id": "ga_north_municipal",
+    "vulnerability_score": 15.2,
+    "rainfall_6h_warning_mm": 55.9,
+    "rainfall_6h_critical_mm": 102.5,
+    "river_level_warning_m": 3.82,
+    "river_level_critical_m": 4.77
+  },
+  "Okaikwei North Municipal": {
+    "zone_id": "okaikwei_north_municipal",
+    "vulnerability_score": 14.6,
+    "rainfall_6h_warning_mm": 56.1,
+    "rainfall_6h_critical_mm": 102.8,
+    "river_level_warning_m": 3.82,
+    "river_level_critical_m": 4.78
   }
 }
