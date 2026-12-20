@@ -39,6 +39,15 @@ out-of-coverage handling is kept so a *future* GARID site/region that
 still falls outside the (now 11-assembly) grid gets reported honestly
 instead of silently dropped or guessed at.
 
+Each site is also matched against data/historical_flood_events.json (this
+project's own hindsight-curated, news-sourced flood log) for the nearest
+documented event and its distance -- 12 of 25 sites land within 1.5km of
+one, almost all clustered on the Old Fadama/Korle Lagoon/Kwame Nkrumah
+Circle corridor, Accra's most-repeated flood site. See HISTORICAL_HIT_KM's
+own comment for why 1.5km, and the JSON's "note" field for the full
+reading (including how this lines up with the detention-pond/upstream-
+siting hypothesis above).
+
 Usage
 -----
     python3 garid_sites_risk_crossref.py
@@ -47,6 +56,7 @@ Usage
 from __future__ import annotations
 
 import json
+import math
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -63,8 +73,17 @@ HERE = Path(__file__).parent
 KML_PATH = HERE / "data" / "GARID SITES.kml"
 GRID_PATH = HERE / "data" / "pilot_risk_grid.geojson"
 BOUNDARY_PATH = HERE / "data" / "pilot_district_boundary.geojson"
+HISTORICAL_EVENTS_PATH = HERE / "data" / "historical_flood_events.json"
 OUT_JSON = HERE / "data" / "garid_sites_risk_crossref.json"
 OUT_PNG = HERE / "data" / "garid_sites_risk_crossref.png"
+
+# A site counts as "in" a documented flood's corridor, not just "in the
+# same district", below this distance -- chosen from the actual gap in the
+# data: the Old Fadama/Korle Lagoon/Kwame Nkrumah Circle corridor sites
+# all land under 1.4km from a logged event, while the next-nearest cluster
+# (Achimota 1995, Alajo, Weija, Madina/Pantang) is 2.4km+ away -- same
+# district, not the same site.
+HISTORICAL_HIT_KM = 1.5
 
 NS = {"kml": "http://www.opengis.net/kml/2.2"}
 
@@ -186,16 +205,50 @@ def _rep_point(geom) -> tuple[float, float]:
     return c.x, c.y
 
 
+def _haversine_km(lon1: float, lat1: float, lon2: float, lat2: float) -> float:
+    r = 6371.0
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    dphi = math.radians(lat2 - lat1)
+    dlmb = math.radians(lon2 - lon1)
+    a = math.sin(dphi / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dlmb / 2) ** 2
+    return 2 * r * math.asin(math.sqrt(a))
+
+
+def load_historical_events() -> list[dict]:
+    """Geocoded events only -- several entries in historical_flood_events.json
+    are deliberately left with lon/lat=null where the source named no specific
+    site (see that file's own description), so they can't be distance-ranked."""
+    data = json.loads(HISTORICAL_EVENTS_PATH.read_text(encoding="utf-8"))
+    return [e for e in data["events"] if e.get("lon") is not None]
+
+
+def _nearest_historical_event(lon: float, lat: float, events: list[dict]) -> dict:
+    if not events:
+        return {"nearest_historical_event": None, "historical_event_km": None, "near_documented_flood": False}
+    best = min(events, key=lambda e: _haversine_km(lon, lat, e["lon"], e["lat"]))
+    d = round(_haversine_km(lon, lat, best["lon"], best["lat"]), 2)
+    return {
+        "nearest_historical_event": {
+            "event_id": best["event_id"], "name": best["name"], "date": best["date"],
+            "location_name": best["location_name"],
+        },
+        "historical_event_km": d,
+        "near_documented_flood": d <= HISTORICAL_HIT_KM,
+    }
+
+
 def main() -> None:
     sites = parse_kml_sites(KML_PATH)
     grid = gpd.read_file(GRID_PATH)
     boundary = unary_union(gpd.read_file(BOUNDARY_PATH).geometry)
+    historical_events = load_historical_events()
 
     results = []
     for s in sites:
         lon, lat = _rep_point(s["geometry"])
         in_pilot_boundary = bool(boundary.intersects(s["geometry"]))
         sc = _site_score(s["geometry"], grid)
+        hist = _nearest_historical_event(lon, lat, historical_events)
         results.append({
             "name": s["name"],
             "category": s["category"],
@@ -203,10 +256,12 @@ def main() -> None:
             "lon": round(lon, 6), "lat": round(lat, 6),
             "in_pilot_boundary": in_pilot_boundary,
             **sc,
+            **hist,
         })
 
     scored = [r for r in results if r["score"] is not None]
     out_of_coverage = [r for r in results if r["score"] is None]
+    near_flood = [r for r in results if r["near_documented_flood"]]
     scored.sort(key=lambda r: -r["score"])
 
     print(f"\n{len(sites)} GARID sites parsed from {KML_PATH.name}\n")
@@ -219,11 +274,17 @@ def main() -> None:
             reason = "outside pilot boundary" if not r["in_pilot_boundary"] else "inside boundary but no grid cell overlap"
             print(f"  {r['name']:<45} ({r['lat']:.4f}N, {r['lon']:.4f}E) -- {reason}")
 
+    print(f"\n{len(near_flood)} site(s) within {HISTORICAL_HIT_KM}km of a documented historical flood:")
+    for r in sorted(near_flood, key=lambda r: r["historical_event_km"]):
+        ev = r["nearest_historical_event"]
+        print(f"  {r['name'][:45]:<45} {r['historical_event_km']:>5.2f}km -> {ev['event_id']} ({ev['date']})")
+
     summary = {
         "source_kml": KML_PATH.name,
         "num_sites": len(sites),
         "num_scored": len(scored),
         "num_out_of_coverage": len(out_of_coverage),
+        "num_near_documented_flood": len(near_flood),
         "sites": results,
         "note": (
             "Scores come from this project's own pilot_risk_grid.geojson (500m cells, "
@@ -235,13 +296,23 @@ def main() -> None:
             "a genuine siting gap on its own. The pilot grid originally stopped at lat 5.6127 (the "
             "7 original assemblies), which put 13 of these 25 sites OUT_OF_COVERAGE; the grid was "
             "extended to 4 more assemblies (Ga East, Ga Central, Ga North, Okaikwei North) "
-            "specifically so every site here would get a real score instead of a gap."
+            "specifically so every site here would get a real score instead of a gap. "
+            f"nearest_historical_event/historical_event_km/near_documented_flood come from "
+            f"data/historical_flood_events.json (this project's own hindsight-curated, "
+            f"news-sourced log, not an official hydrological record); near_documented_flood is "
+            f"true within {HISTORICAL_HIT_KM}km, chosen from a real gap in the data -- the Old "
+            "Fadama/Korle Lagoon/Kwame Nkrumah Circle corridor sites all land under 1.4km from a "
+            "logged event, the next-nearest cluster (Achimota 1995, Alajo, Weija, Madina/Pantang) "
+            "is 2.4km+ away. The 3 detention ponds and the transfer station -- already flagged "
+            "above as plausibly sited upstream on purpose -- are also the ones with no documented "
+            "flood nearby at all (nearest is ~5km), which is independent, if circumstantial, "
+            "support for that reading."
         ),
     }
     OUT_JSON.write_text(json.dumps(summary, indent=2))
     print(f"\nSaved -> {OUT_JSON}")
 
-    _plot(results, grid, boundary)
+    _plot(results, grid, boundary, historical_events)
 
 
 DARK, CARD, BORDER = "#0d1117", "#161b22", "#30363d"
@@ -254,7 +325,7 @@ CAT_COLORS = {
 }
 
 
-def _plot(results, grid, boundary) -> None:
+def _plot(results, grid, boundary, historical_events) -> None:
     fig, ax = plt.subplots(figsize=(11, 10), facecolor=DARK)
     ax.set_facecolor(CARD)
     for spine in ax.spines.values():
@@ -266,11 +337,36 @@ def _plot(results, grid, boundary) -> None:
     grid.plot(column="score", ax=ax, cmap=cmap, norm=norm, edgecolor=BORDER, linewidth=0.2, alpha=0.85)
     gpd.GeoSeries([boundary]).boundary.plot(ax=ax, color=TEXT, linewidth=1.2)
 
+    # Historical events drawn first/behind -- GARID site markers (zorder=5)
+    # sit on top so a near-exact overlap (e.g. Old Fadama) doesn't hide the
+    # site marker under the event star. Only events inside the mapped area
+    # are plotted: several logged events are in the Volta/Eastern regions,
+    # 100+km away (Akosombo, Kpetoe, Akwadum, the Volta-wide 2026 floods) --
+    # real nearest-event candidates for the JSON's distance field, but
+    # plotting them here would blow out the axis scale and shrink the
+    # entire pilot area to a speck. Padding matches boundary.bounds, not a
+    # fixed radius, so this stays correct if the boundary grows again.
+    minx, miny, maxx, maxy = boundary.bounds
+    pad_x, pad_y = (maxx - minx) * 0.15, (maxy - miny) * 0.15
+    mapped_events = [
+        ev for ev in historical_events
+        if minx - pad_x <= ev["lon"] <= maxx + pad_x and miny - pad_y <= ev["lat"] <= maxy + pad_y
+    ]
+    for ev in mapped_events:
+        ax.scatter(ev["lon"], ev["lat"], marker="*", s=140, color=TEXT,
+                   edgecolor=DARK, linewidth=0.6, alpha=0.65, zorder=3)
+
     for r in results:
         color = CAT_COLORS[r["category"]]
         if r["score"] is None:
             ax.scatter(r["lon"], r["lat"], marker="x", s=90, color=TEXT, linewidth=2.2, zorder=5)
         else:
+            # A thin red ring marks sites within HISTORICAL_HIT_KM of a
+            # logged historical flood -- not just "same district", the
+            # same corridor (see HISTORICAL_HIT_KM's own comment).
+            if r["near_documented_flood"]:
+                ax.scatter(r["lon"], r["lat"], marker="o", s=160, facecolor="none",
+                           edgecolor="#ff5252", linewidth=1.6, zorder=4)
             ax.scatter(r["lon"], r["lat"], marker="o", s=60, color=color,
                        edgecolor=DARK, linewidth=0.8, zorder=5)
 
@@ -286,6 +382,12 @@ def _plot(results, grid, boundary) -> None:
                for k, c in CAT_COLORS.items()]
     handles.append(plt.Line2D([0], [0], marker="x", color=TEXT, linestyle="none",
                                markersize=9, label="outside risk-grid coverage"))
+    handles.append(plt.Line2D([0], [0], marker="*", color=TEXT, linestyle="none",
+                               markersize=11, alpha=0.65,
+                               label=f"documented historical flood, this area ({len(mapped_events)} of {len(historical_events)} total)"))
+    handles.append(plt.Line2D([0], [0], marker="o", color="none", markerfacecolor="none",
+                               markeredgecolor="#ff5252", markersize=10, markeredgewidth=1.6,
+                               label=f"GARID site within {HISTORICAL_HIT_KM}km of one"))
     ax.legend(handles=handles, loc="lower left", fontsize=7.5, facecolor=DARK,
               edgecolor=BORDER, labelcolor=TEXT)
 

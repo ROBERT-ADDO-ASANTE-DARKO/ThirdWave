@@ -63,6 +63,7 @@ than sequentially -- same "don't let independent slow calls sum" fix as
 road_closure_score.py's rainfall-prefetch concurrency.
 """
 
+import json
 from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 from pathlib import Path
@@ -107,6 +108,17 @@ HISTORICAL_EVENTS = {
         "dates": {"baseline": "2022-12-29", "peak": "2023-10-15", "recession": "2023-11-29"},
     },
 }
+
+# GARID (Greater Accra Resilient and Integrated Development project) sites,
+# for jumping the 3D Flood View straight to one instead of typing an address
+# -- same selectable-point pattern as HISTORICAL_EVENTS above, but read live
+# from risk_engine/garid_sites_risk_crossref.py's own output rather than a
+# hardcoded dict, since there are 25 of them (score/level included so the
+# frontend can show that context without a second round trip). That
+# script's docstring has the full provenance: a KML the user exported from
+# GARID's own published Google Earth project, cross-referenced against this
+# project's risk grid -- not GARID's own site-selection methodology.
+GARID_SITES_PATH = RISK_ENGINE_DATA_DIR / "garid_sites_risk_crossref.json"
 
 OVERPASS_URL = "https://overpass-api.de/api/interpreter"
 ITERATIONS = 250
@@ -492,6 +504,27 @@ def flood_3d_historical_events():
             {"id": eid, "name": info["name"], "lon": info["lon"], "lat": info["lat"],
              "phases": info["phases"], "dates": info["dates"]}
             for eid, info in HISTORICAL_EVENTS.items()
+        ],
+    }
+
+
+@router.get("/garid-sites")
+def flood_3d_garid_sites():
+    """Empty list (not a 404) if garid_sites_risk_crossref.py hasn't been
+    run yet -- same non-fatal-if-missing contract as BUILDINGS_INDEX_PATH
+    above, so a backend that's never seen that script still serves this
+    route cleanly and the frontend's site picker just stays empty."""
+    if not GARID_SITES_PATH.exists():
+        return {"sites": []}
+    data = json.loads(GARID_SITES_PATH.read_text())
+    return {
+        "sites": [
+            {
+                "name": s["name"], "category": s["category"],
+                "lon": s["lon"], "lat": s["lat"],
+                "score": s["score"], "level": s["level"],
+            }
+            for s in data["sites"]
         ],
     }
 

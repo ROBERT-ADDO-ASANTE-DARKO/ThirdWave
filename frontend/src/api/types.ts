@@ -506,6 +506,26 @@ export interface Flood3DHistoricalEventsResponse {
   events: Flood3DHistoricalEvent[];
 }
 
+// backend/routers/flood3d.py's GET /flood-3d/garid-sites -- GARID (Greater
+// Accra Resilient and Integrated Development project) sites, for jumping
+// the 3D Flood View straight to one instead of typing an address. score/
+// level come from this project's own risk grid (risk_engine/
+// garid_sites_risk_crossref.py), not from GARID's own site-selection
+// methodology -- score is null for the rare site outside the risk grid's
+// modeled extent.
+export interface Flood3DGaridSite {
+  name: string;
+  category: string;
+  lon: number;
+  lat: number;
+  score: number | null;
+  level: Level | null;
+}
+
+export interface Flood3DGaridSitesResponse {
+  sites: Flood3DGaridSite[];
+}
+
 // backend/routers/flood3d.py's GET /flood-3d/frames -- the "Play rise"
 // animation. One water-layer record set per CA snapshot; ground/buildings/
 // roads don't change between frames so they aren't repeated here.

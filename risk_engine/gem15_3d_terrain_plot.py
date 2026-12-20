@@ -181,7 +181,8 @@ ASUOGYAMAN_BBOX = (
 )
 
 
-def render(bbox, title: str, out_png: Path, vert_exag: float = 0.00015, show_buildings: bool = False):
+def render(bbox, title: str, out_png: Path, vert_exag: float = 0.00015, show_buildings: bool = False,
+           markers: list[tuple[float, float, str, str]] | None = None):
     minlon, minlat, maxlon, maxlat = bbox
     aspect = (maxlon - minlon) / (maxlat - minlat)
     cols = GRID_N
@@ -192,6 +193,11 @@ def render(bbox, title: str, out_png: Path, vert_exag: float = 0.00015, show_bui
     log.info("Fetching GEM-15 DTM for %s, %dx%d grid ...", title, rows, cols)
     elev = _read_gem15_window(bbox, shape, transform)
     log.info("elevation: min=%.1f max=%.1f median=%.1f", np.nanmin(elev), np.nanmax(elev), np.nanmedian(elev))
+
+    def elev_at(lon, lat):
+        col = int(np.clip((lon - minlon) / (maxlon - minlon) * (cols - 1), 0, cols - 1))
+        row = int(np.clip((maxlat - lat) / (maxlat - minlat) * (rows - 1), 0, rows - 1))
+        return float(elev[row, col])
 
     lons = np.linspace(minlon, maxlon, cols)
     lats = np.linspace(maxlat, minlat, rows)  # row 0 = north
@@ -228,15 +234,27 @@ def render(bbox, title: str, out_png: Path, vert_exag: float = 0.00015, show_bui
         n_buildings = len(buildings)
         log.info("fetched %d OSM building footprints (%s)", n_buildings, source)
         if buildings:
-            def elev_at(lon, lat):
-                col = int(np.clip((lon - minlon) / (maxlon - minlon) * (cols - 1), 0, cols - 1))
-                row = int(np.clip((maxlat - lat) / (maxlat - minlat) * (rows - 1), 0, rows - 1))
-                return float(elev[row, col])
-
             faces = _building_polys(buildings, lat0, elev_at)
             coll = Poly3DCollection(faces, facecolor=BUILDING_FILL_COLOR, edgecolor=BUILDING_LINE_COLOR, linewidths=0.3)
             coll.set_zorder(2)
             ax.add_collection3d(coll)
+
+    if markers:
+        # Small fixed lift above the terrain surface so a marker doesn't
+        # z-fight with plot_surface at its own exact elevation -- same
+        # computed_zorder=False + explicit zorder discipline as the
+        # buildings collection above, just a per-point offset instead of
+        # extruded geometry.
+        marker_lift = (np.nanmax(elev) - np.nanmin(elev)) * 0.01 + 2.0
+        seen_labels = set()
+        for lon, lat, color, label in markers:
+            z = elev_at(lon, lat) + marker_lift
+            ax.scatter(
+                [lon], [lat], [z], color=color, s=50, edgecolor="black", linewidth=0.5,
+                depthshade=False, zorder=3, label=(label if label not in seen_labels else None),
+            )
+            seen_labels.add(label)
+        ax.legend(loc="upper left", fontsize=8, framealpha=0.85)
 
     ax.set_zlabel("Elevation (m)")
     ax.set_xlabel("Longitude")
@@ -244,9 +262,10 @@ def render(bbox, title: str, out_png: Path, vert_exag: float = 0.00015, show_bui
     ax.view_init(elev=55, azim=-60)
     ax.set_box_aspect((aspect, 1, 0.35))
     buildings_note = f"  ·  {n_buildings} OSM buildings (estimated height)" if show_buildings else ""
+    markers_note = f"  ·  {len(markers)} GARID sites" if markers else ""
     fig.suptitle(
         f"{title} -- GEM-15 v1.1 bare-earth DTM\n"
-        f"min={np.nanmin(elev):.1f}m  max={np.nanmax(elev):.1f}m  median={np.nanmedian(elev):.1f}m{buildings_note}",
+        f"min={np.nanmin(elev):.1f}m  max={np.nanmax(elev):.1f}m  median={np.nanmedian(elev):.1f}m{buildings_note}{markers_note}",
         fontsize=13,
     )
     fig.tight_layout()
@@ -267,6 +286,19 @@ CIRCLE_BBOX = (
 )
 
 
+def _garid_markers() -> list[tuple[float, float, str, str]]:
+    """(lon, lat, color, category) for each GARID site already scored by
+    garid_sites_risk_crossref.py -- same CAT_COLORS/category labels as that
+    script's own 2D map, reused (not redefined) so the two stay visually
+    consistent. Requires that script to have been run at least once (its
+    data/garid_sites_risk_crossref.json committed to the repo)."""
+    import json
+    from garid_sites_risk_crossref import CAT_COLORS
+
+    data = json.loads((HERE / "data" / "garid_sites_risk_crossref.json").read_text())
+    return [(s["lon"], s["lat"], CAT_COLORS[s["category"]], s["category"]) for s in data["sites"]]
+
+
 def main():
     render(PILOT_BBOX, "Ablekuma Central pilot district", HERE / "data" / "gem15_pilot_3d_terrain.png")
     render(
@@ -277,6 +309,10 @@ def main():
         CIRCLE_BBOX, "Kwame Nkrumah Circle",
         HERE / "data" / "gem15_kwame_nkrumah_circle_3d_terrain.png", vert_exag=0.0002,
         show_buildings=True,
+    )
+    render(
+        PILOT_BBOX, "GARID project sites over the pilot district",
+        HERE / "data" / "gem15_garid_sites_3d_terrain.png", markers=_garid_markers(),
     )
 
 

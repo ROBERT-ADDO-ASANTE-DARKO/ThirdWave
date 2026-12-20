@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { DeckGL, PathLayer, PolygonLayer } from "deck.gl";
 import { geocodeAddress } from "../../api/geocode";
-import { fetchFlood3D, fetchFlood3DFrames, fetchFlood3DHistoricalEvents } from "../../api/flood3d";
-import type { Flood3DHistoricalEvent, Flood3DResponse, Flood3DWaterPolygon } from "../../api/types";
+import { fetchFlood3D, fetchFlood3DFrames, fetchFlood3DGaridSites, fetchFlood3DHistoricalEvents } from "../../api/flood3d";
+import type { Flood3DGaridSite, Flood3DHistoricalEvent, Flood3DResponse, Flood3DWaterPolygon } from "../../api/types";
 import { FullscreenToggle } from "../../components/FullscreenToggle";
 import { TopBar } from "../../components/TopBar";
 import { Card } from "../../components/ui";
@@ -24,6 +24,11 @@ const RADIUS_OPTIONS = [300, 500, 800] as const;
 const HISTORICAL_RADIUS_OPTIONS = [500, 800, 2000, 4000] as const;
 const HISTORICAL_DEFAULT_RADIUS_M = 2000;
 const DEFAULT_ADDRESS = "Kwame Nkrumah Circle";
+// GARID sites are specific small installations (a detention pond, a
+// bridge), not a multi-km feature like the historical event's river
+// meander -- the tightest rainfall-mode radius reads better here than the
+// default 500m.
+const GARID_DEFAULT_RADIUS_M = 300;
 
 const TERRAIN_LOW_COLOR: [number, number, number] = [142, 180, 120];
 const TERRAIN_HIGH_COLOR: [number, number, number] = [150, 115, 80];
@@ -73,6 +78,9 @@ export function FloodView3D() {
   const [selectedEventId, setSelectedEventId] = useState<string | null>(null);
   const [selectedPhase, setSelectedPhase] = useState<string | null>(null);
 
+  const [garidSites, setGaridSites] = useState<Flood3DGaridSite[]>([]);
+  const [selectedGaridSite, setSelectedGaridSite] = useState<Flood3DGaridSite | null>(null);
+
   const [scene, setScene] = useState<Flood3DResponse | null>(null);
   const [sceneLoading, setSceneLoading] = useState(false);
   const [sceneError, setSceneError] = useState<string | null>(null);
@@ -120,6 +128,15 @@ export function FloodView3D() {
       .catch(() => {});
   }, []);
 
+  // Non-fatal if this fails, or if garid_sites_risk_crossref.py has never
+  // been run (empty list) -- the site picker just stays empty, same
+  // contract as historical events above.
+  useEffect(() => {
+    fetchFlood3DGaridSites()
+      .then((res) => setGaridSites(res.sites))
+      .catch(() => {});
+  }, []);
+
   // Entering historical mode (or once the event list finishes loading
   // after the user already switched) defaults to the first event/phase
   // and jumps the view there -- the water mask is anchored to that
@@ -133,6 +150,7 @@ export function FloodView3D() {
     setAddressInput(ev.name);
     setGeocodeError(null);
     setRadiusM(HISTORICAL_DEFAULT_RADIUS_M);
+    setSelectedGaridSite(null);
     setPoint({ lat: ev.lat, lon: ev.lon, label: ev.name });
   }, [waterMode, selectedEventId, historicalEvents]);
 
@@ -144,11 +162,33 @@ export function FloodView3D() {
       setAddressInput(ev.name);
       setGeocodeError(null);
       setRadiusM(HISTORICAL_DEFAULT_RADIUS_M);
+      setSelectedGaridSite(null);
       setPoint({ lat: ev.lat, lon: ev.lon, label: ev.name });
     }
   }
 
   const selectedEvent = historicalEvents.find((e) => e.id === selectedEventId) ?? null;
+
+  // Jumping to a GARID site always means "show me the rainfall simulation
+  // here" -- the historical event mode's water mask is anchored to the
+  // 2023 Akosombo spillage's own location, so leaving historical mode on
+  // would just silently render no water at any GARID site.
+  function handleGaridSiteChange(indexStr: string) {
+    if (indexStr === "") {
+      setSelectedGaridSite(null);
+      return;
+    }
+    const site = garidSites[Number(indexStr)];
+    if (!site) return;
+    setSelectedGaridSite(site);
+    setWaterMode("simulation");
+    setSelectedEventId(null);
+    setSelectedPhase(null);
+    setAddressInput(site.name);
+    setGeocodeError(null);
+    setRadiusM(GARID_DEFAULT_RADIUS_M);
+    setPoint({ lat: site.lat, lon: site.lon, label: site.name });
+  }
 
   // Debounced: dragging the rainfall slider shouldn't fire a fresh
   // Overpass + CA-simulation round trip on every intermediate value.
@@ -346,7 +386,10 @@ export function FloodView3D() {
                 type="text"
                 placeholder={DEFAULT_ADDRESS}
                 value={addressInput}
-                onChange={(e) => setAddressInput(e.target.value)}
+                onChange={(e) => {
+                  setAddressInput(e.target.value);
+                  setSelectedGaridSite(null);
+                }}
                 onKeyDown={(e) => e.key === "Enter" && checkLocation()}
                 disabled={waterMode === "historical"}
               />
@@ -383,6 +426,23 @@ export function FloodView3D() {
               <option value="historical">Historical event (real satellite data)</option>
             </select>
           </label>
+
+          {garidSites.length > 0 && (
+            <label className="f3-radius-row">
+              <span>GARID site</span>
+              <select
+                value={selectedGaridSite ? garidSites.indexOf(selectedGaridSite) : ""}
+                onChange={(e) => handleGaridSiteChange(e.target.value)}
+              >
+                <option value="">— jump to a GARID project site —</option>
+                {garidSites.map((site, i) => (
+                  <option key={i} value={i}>
+                    {site.name} ({site.level ?? "unscored"})
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
 
           {waterMode === "simulation" ? (
             <label className="f3-rainfall-row">
@@ -510,6 +570,15 @@ export function FloodView3D() {
               )}
               {scene.n_buildings === 0 && (
                 <p className="section-caption">No OSM building footprints returned for this area/radius — try a larger radius.</p>
+              )}
+              {selectedGaridSite && (
+                <p className="section-caption">
+                  GARID site: {selectedGaridSite.category}
+                  {selectedGaridSite.level
+                    ? ` · ${selectedGaridSite.level} (score ${selectedGaridSite.score})`
+                    : " · outside this project's risk-grid coverage"}{" "}
+                  — score/level are this project's own risk grid, not GARID's own site-selection methodology.
+                </p>
               )}
             </Card>
           )}
