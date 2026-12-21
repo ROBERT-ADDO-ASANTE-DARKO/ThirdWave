@@ -86,6 +86,30 @@ SCENES = {
 }
 
 
+def _has_dn_offset(item) -> bool:
+    """True if this item's L2A processing baseline is >= 04.00, the point
+    ESA started subtracting 1000 (BOA_ADD_OFFSET) from stored reflectance
+    DN. Determined from the item's own `s2:processing_baseline` STAC tag,
+    NOT the `np.nanmax(band) > 100` heuristic this used to use -- confirmed
+    (while fixing the same bug in channel_encroachment_timeseries.py) that
+    raw L2A reflectance DN is in the thousands regardless of baseline, so
+    that heuristic was true for every scene and wrongly applied the -1000
+    correction to pre-04.00 scenes too. For this script specifically, every
+    SCENES date used by run() predates baseline 04.00 (Jan 2022) except
+    Akosombo's, which already lands >= 04.00 at every phase -- so this was
+    a uniform, same-direction bias within each event (not a cross-era jump
+    like the time series bug), but still wrong: it shifted the absolute
+    MNDWI_THR=0.0 cutoff for every pre-2022 scene."""
+    bp = item.properties.get("s2:processing_baseline")
+    if not bp:
+        return False
+    try:
+        parts = tuple(int(p) for p in bp.split("."))
+    except ValueError:
+        return False
+    return parts >= (4, 0)
+
+
 def _pixel_area_km2(bbox, shape_rc) -> float:
     minlon, minlat, maxlon, maxlat = bbox
     rows, cols = shape_rc
@@ -127,11 +151,11 @@ def _load_scene(catalog, bbox, date: str, search_days: int = 3):
         swir = ds["B11"].values.astype(np.float64)
         scl = ds["SCL"].values
 
-        # L2A processing baseline >= 04.00 stores reflectance as DN with a
-        # -1000 offset; ratios don't cancel an additive offset, so undo it.
-        if np.nanmax(green) > 100:
-            green = (green - 1000.0) / 10000.0
-            swir = (swir - 1000.0) / 10000.0
+        # Convert raw DN to reflectance; only subtract BOA_ADD_OFFSET's
+        # -1000 for scenes that actually have it (see _has_dn_offset).
+        offset = 1000.0 if _has_dn_offset(item) else 0.0
+        green = (green - offset) / 10000.0
+        swir = (swir - offset) / 10000.0
 
         denom = green + swir
         mndwi = np.where(np.abs(denom) > 1e-6, (green - swir) / denom, np.nan)

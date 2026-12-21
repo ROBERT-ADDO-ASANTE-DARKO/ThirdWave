@@ -14,18 +14,18 @@
     "recession": "2020-11-04"
   },
   "aoi_cloud_masked_pct": {
-    "baseline": 58.9,
-    "peak": 99.3,
-    "recession": 29.8
+    "baseline": 3.5,
+    "peak": 99.2,
+    "recession": 10.7
   },
   "cloud_filled_km2": {
-    "baseline": 1.1,
+    "baseline": 0.25,
     "peak": 2.51,
-    "recession": 1.2
+    "recession": 0.13
   },
-  "baseline_open_water_km2": 2.88,
-  "new_flood_at_peak_km2": 0.54,
-  "receded_by_recession_km2": 0.44,
-  "still_flooded_at_recession_km2": 0.1,
-  "note": "Cloud gaps in the optical scene are filled from Sentinel-1 SAR change detection (dam_spillage_sar/WEIJA-DAM-FLOOD-2020-10-11_sar_masks.npz, scene dates: baseline 2020-10-07, peak 2020-10-13, recession 2020-10-31) -- baseline +1.10 km2, peak +2.51 km2, recession +1.20 km2 added this way. Remaining cloud gap (no SAR fill available there either) is still a LOWER BOUND: baseline 0.0%, peak 0.0%, recession 0.0% of the AOI."
+  "baseline_open_water_km2": 2.21,
+  "new_flood_at_peak_km2": 0.98,
+  "receded_by_recession_km2": 0.19,
+  "still_flooded_at_recession_km2": 0.79,
+  "note": "Cloud gaps in the optical scene are filled from Sentinel-1 SAR change detection (dam_spillage_sar/WEIJA-DAM-FLOOD-2020-10-11_sar_masks.npz, scene dates: baseline 2020-10-07, peak 2020-10-13, recession 2020-10-31) -- baseline +0.25 km2, peak +2.51 km2, recession +0.13 km2 added this way. Remaining cloud gap (no SAR fill available there either) is still a LOWER BOUND: baseline 0.0%, peak 0.0%, recession 0.0% of the AOI."
 }
