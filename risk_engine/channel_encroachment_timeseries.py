@@ -99,6 +99,29 @@ SCL_EXCLUDE = {0, 1, 3, 8, 9, 10, 11}  # no-data, saturated, cloud shadow, cloud
 BUFFER_M = 100.0  # ~1 pixel at PIXEL_DEG resolution -- deliberately coarse, see module docstring
 
 
+def _has_dn_offset(item) -> bool:
+    """True if this item's L2A processing baseline is >= 04.00, the point
+    ESA started subtracting 1000 (BOA_ADD_OFFSET) from stored reflectance
+    DN. Determined from the item's own `s2:processing_baseline` STAC tag,
+    NOT the `np.nanmax(band) > 100` heuristic this function used to use --
+    confirmed by direct inspection that raw L2A reflectance DN is always
+    in the thousands (quantification value 10000) regardless of baseline,
+    so that heuristic was true for EVERY scene and applied the -1000
+    correction even to pre-04.00 scenes that never had it, inflating
+    their NDBI (same numerator, denominator shrunk by ~0.2) relative to
+    post-04.00 scenes. That's what produced the near-universal negative
+    NDBI trend across the whole grid once 04.00 scenes started appearing
+    around 2022 -- an artifact of this bug, not real encroachment change."""
+    bp = item.properties.get("s2:processing_baseline")
+    if not bp:
+        return False
+    try:
+        parts = tuple(int(p) for p in bp.split("."))
+    except ValueError:
+        return False
+    return parts >= (4, 0)
+
+
 def fetch_annual_ndbi(catalog, bbox, shape, year: int, max_scenes: int, max_cloud_pct: float):
     """One annual NDBI composite: per-pixel MEDIAN across up to max_scenes
     cloud-filtered L2A scenes within the calendar year, cloud/invalid
@@ -128,15 +151,11 @@ def fetch_annual_ndbi(catalog, bbox, shape, year: int, max_scenes: int, max_clou
             log.debug("  skip %s: %s", date, exc)
             continue
 
-        # L2A processing baseline >= 04.00 stores reflectance as DN with a
-        # -1000 offset; a ratio's numerator cancels that (both bands shift
-        # the same way) but the denominator does not, so undo it before
-        # dividing -- same fix dam_spillage_s2_mndwi.py applies, missed here
-        # at first because _read_s2_band (reused from sentinel2_crossvalidation.py)
-        # just returns raw DN and that sibling script also skips this step.
-        if np.nanmax(swir) > 100:
-            nir = (nir - 1000.0) / 10000.0
-            swir = (swir - 1000.0) / 10000.0
+        # Convert raw DN to reflectance; only subtract BOA_ADD_OFFSET's
+        # -1000 for scenes that actually have it (see _has_dn_offset).
+        offset = 1000.0 if _has_dn_offset(item) else 0.0
+        nir = (nir - offset) / 10000.0
+        swir = (swir - offset) / 10000.0
 
         denom = nir + swir
         with np.errstate(invalid="ignore", divide="ignore"):
