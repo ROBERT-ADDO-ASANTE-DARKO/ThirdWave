@@ -16,6 +16,14 @@
       "zoom": 18,
       "grid": "5x5 tiles stitched, ~760m x 760m coverage",
       "finding": "Correction to an earlier hypothesis in this project: the dark water feature here is man-made infrastructure (rectangular basins, likely a water treatment/settling facility tied to the Weija supply system), NOT a natural wetland/floodplain. This means the SAR-derived vulnerability score for this cell is likely picking up permanent infrastructure water, not transient flood risk -- worth a human sanity-check before trusting this cell's score the same way as Circle's."
+    },
+    {
+      "file": "korlebu_z18_stitched.jpg",
+      "location": "Korle Bu / Zoti cluster, Ablekuma Central Municipal (-0.22715, 5.5463) -- worst channel-encroachment finding in channel_encroachment_index.json (0.4m min building-to-waterway distance)",
+      "zoom": 18,
+      "grid": "9x10 tiles stitched, ~1280m x 1280m coverage -- same bbox as opensr_test_korlebu_lr.npz to 5 decimal places",
+      "finding": "Ground-truth check for opensr_modal_test.py's OpenSR (LDSR-S2) super-resolution test on this site, closing a thread that test left open. Two things confirmed by overlaying the actual OSM waterway line (the one channel_encroachment_index.py measures every building distance against) on this real imagery: (1) the OSM waterway line itself is accurate here, not a crude digitization -- it traces the real channel closely, including correctly capturing a genuine confluence of two channel arms upstream; (2) the extreme encroachment finding is visually real, not a tagging artifact -- dense informal structures are packed right up against both banks of a substantial (tens-of-metres-wide) channel. On OpenSR specifically: its sharpened ~2.5m/px channel edge is consistent with the real channel's position/shape in this ~0.5m/px ground truth -- no hallucination of a wrong location found -- but 2.5m/px still isn't fine enough to validate a sub-metre number like '0.4m' itself; that figure rests on OSM's building-footprint vectors (now corroborated), not on image resolution. See data/opensr_korlebu_groundtruth_comparison.png for the side-by-side (native S2 / OpenSR / Esri ground truth, all with the OSM waterway line overlaid) and data/opensr_test_korlebu_*.{png,npy,npz} for the original OpenSR test this follows up on.",
+      "computed_at": "2026-12-29"
     }
   ],
   "computed_at": "2026-08-30"
